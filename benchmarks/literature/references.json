@@ -1,0 +1,93 @@
+[
+  {
+    "id": "E2-5-1",
+    "doi": "10.1021/jacsau.5c01357",
+    "fig": "4D",
+    "seq": "GGGACGACCAAAATGGGAGCATTGGTCGTTGTAAAACTGCTTGGTCGTCCC",
+    "stems": [
+      [1, 51, 11],
+      [12, 23, 4],
+      [28, 37, 3]
+    ]
+  },
+  {
+    "id": "E2-5",
+    "doi": "10.1021/jacsau.5c01357",
+    "fig": "3B",
+    "seq": "GGGACGACCAAAATGGGAGCATTGGTCGACACTAGTCTGCTTGGTCGTCCC",
+    "stems": [
+      [1, 51, 11],
+      [12, 23, 4],
+      [28, 37, 3]
+    ]
+  },
+  {
+    "id": "E2-5-GC",
+    "doi": "10.1021/jacsau.5c01357",
+    "fig": "3D",
+    "seq": "GGGACGACCGAAATGGGAGCATTGGTCGACACTAGTCTGCTCGGTCGTCCC",
+    "stems": [
+      [1, 51, 11],
+      [12, 23, 4],
+      [28, 37, 3]
+    ]
+  },
+  {
+    "id": "E2-5-2GC",
+    "doi": "10.1021/jacsau.5c01357",
+    "fig": "3E",
+    "seq": "GGGACGACCGGAATGGGAGCATTGGTCGACACTAGTCTGCCCGGTCGTCCC",
+    "stems": [
+      [1, 51, 11],
+      [12, 23, 4],
+      [28, 37, 3]
+    ]
+  },
+  {
+    "id": "FKB-1",
+    "doi": "10.3390/s25020569",
+    "fig": "3a",
+    "seq": "CGAGCATAGGCAGAACTTACCACCAAGTGAGGGTGTACGGTGGCTTACGCTTGGTCGTAAGAGCGAGTCATTC",
+    "stems": [
+      [4, 11, 2],
+      [16, 61, 5],
+      [22, 55, 8]
+    ]
+  },
+  {
+    "id": "s25_Kana6-1",
+    "doi": "10.3390/ijms262211234",
+    "fig": "2",
+    "seq": "GACGACGAGGGCCTGAAACTTGCTGGAACGGTTAAAGTCGTC",
+    "stems": [
+      [1, 42, 6],
+      [12, 26, 2],
+      [15, 23, 1]
+    ],
+    "saltM": 0.305
+  },
+  {
+    "id": "s25_Kana6-5",
+    "doi": "10.3390/ijms262211234",
+    "fig": "2",
+    "seq": "GACGACGCAGTTGGCTTAGCGTAGGTAAAGGTCGATGTCGTC",
+    "stems": [
+      [1, 42, 6],
+      [7, 15, 2],
+      [16, 28, 3],
+      [20, 24, 1]
+    ],
+    "saltM": 0.305
+  },
+  {
+    "id": "Apt5",
+    "doi": "10.1038/s41598-021-83640-z",
+    "fig": "2A",
+    "seq": "GCGTAGATCGAGGCTATTAGGAGGTGGGATGCGTCAGGGC",
+    "stems": [
+      [2, 10, 2],
+      [21, 35, 2],
+      [24, 32, 2]
+    ]
+  }
+]
