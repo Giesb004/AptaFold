@@ -115,5 +115,200 @@
       [11, 70, 9],
       [31, 51, 4]
     ]
+  },
+  {
+    "id": "MMC1",
+    "fig": "4",
+    "seq": "CTTACGACCAGGGTTGGTTTCATCGGTGGTGTAATATGGTCGTAAG",
+    "doi": "10.1093/nar/gkaa849",
+    "stems": [
+      [1, 46, 10],
+      [21, 31, 3]
+    ]
+  },
+  {
+    "id": "MMC2",
+    "fig": "4",
+    "seq": "CTTACGACCAGGGTTGGTCTCATCGGTGGTGTAATATGGTCGTAAG",
+    "doi": "10.1093/nar/gkaa849",
+    "stems": [
+      [1, 46, 10],
+      [21, 31, 3]
+    ]
+  },
+  {
+    "id": "MMC3",
+    "fig": "4",
+    "seq": "CTTACGGCCAGGGTTGGTCTCATCGGTGGTGTAATATGGTCGTAAG",
+    "doi": "10.1093/nar/gkaa849",
+    "stems": [
+      [1, 46, 10],
+      [21, 31, 3]
+    ]
+  },
+  {
+    "id": "MMC4",
+    "fig": "4",
+    "seq": "CTTACGAAGCAGGTGGGTAGGATAGTGTGTGTGCTGTCGTCGTAAG",
+    "doi": "10.1093/nar/gkaa849",
+    "stems": [
+      [1, 46, 7],
+      [9, 38, 1],
+      [10, 36, 3]
+    ]
+  },
+  {
+    "id": "PDPN-A1",
+    "fig": "3A",
+    "seq": "ATCCAGAGTGACGCAGCATCACTAGTGCGCCAGGGGGACTGCTCGGGATTGCGGATACTGGACACGGTGGCTTAGT",
+    "doi": "10.3390/bios14100464",
+    "stems": [
+      [3, 61, 4],
+      [12, 53, 4],
+      [18, 49, 3],
+      [22, 45, 1],
+      [23, 41, 4],
+      [28, 36, 1],
+      [30, 34, 1]
+    ]
+  },
+  {
+    "id": "PDPN-A5",
+    "fig": "3A",
+    "seq": "ATCCAGAGTGACGCAGCATGCCAAAGGGTCTGCTCGGGATTGCGGAGAGGGCTTGGGGTGGACACGGTGGCTTAGT",
+    "doi": "10.3390/bios14100464",
+    "stems": [
+      [3, 70, 3],
+      [8, 65, 3],
+      [12, 60, 3],
+      [17, 55, 2],
+      [20, 52, 3],
+      [29, 46, 5]
+    ]
+  },
+  {
+    "id": "PDPN-A6",
+    "fig": "3A",
+    "seq": "ATCCAGAGTGACGCAGCACACCGAGGGGACTGCTCGGGATTGCGGATGAGGTAGCAAGTGGACACGGTGGCTTAGT",
+    "doi": "10.3390/bios14100464",
+    "stems": [
+      [12, 44, 4],
+      [21, 37, 5],
+      [53, 72, 3],
+      [57, 68, 1],
+      [59, 66, 2]
+    ]
+  },
+  {
+    "id": "PDPN-A77",
+    "fig": "3A",
+    "seq": "ATCCAGAGTGACGCAGCATGGGGGGAGAGTGTGGTCTGGCTTGGTGGGGTCTGGGGGCTGGACACGGTGGCTTAGT",
+    "doi": "10.3390/bios14100464",
+    "stems": [
+      [12, 22, 1],
+      [14, 20, 2],
+      [28, 68, 1],
+      [30, 66, 4],
+      [35, 61, 2],
+      [38, 58, 1],
+      [40, 56, 2]
+    ]
+  },
+  {
+    "id": "PDPN-A289",
+    "fig": "3A",
+    "seq": "ATCCAGAGTGACGCAGCACGGGTTTGGCGCCGGGCCTGGCGGGTGTAGCGTTTTTGGGTGGACACGGTGGCTTAGT",
+    "doi": "10.3390/bios14100464",
+    "stems": [
+      [12, 41, 3],
+      [16, 35, 2],
+      [19, 32, 3],
+      [47, 68, 1],
+      [49, 66, 3]
+    ]
+  },
+  {
+    "id": "PDPN-A1498",
+    "fig": "3A",
+    "seq": "ATCCAGAGTGACGCAGCATGCAGGGTTTGGCTTCGGGCCTGGCGGAGAGAGCGTGAGGTGGACACGGTGGCTTAGT",
+    "doi": "10.3390/bios14100464",
+    "stems": [
+      [13, 21, 3],
+      [29, 39, 3],
+      [43, 47, 1],
+      [50, 68, 1],
+      [52, 66, 4]
+    ]
+  },
+  {
+    "id": "AptFAP-A1",
+    "fig": "2A",
+    "seq": "AGCAGCACAGAGGTCAGATGGCGAAGCGTACCGGCTACCCAGTGACAGTCGCCGTGGGTCCCTATGCGTGCTACCGTGAA",
+    "doi": "10.3390/molecules28041682",
+    "stems": [
+      [4, 72, 4],
+      [8, 66, 2],
+      [11, 63, 3],
+      [15, 58, 1],
+      [18, 55, 7],
+      [25, 36, 3]
+    ],
+    "tempC": 37
+  },
+  {
+    "id": "AptFAP-A2",
+    "fig": "2B",
+    "seq": "AGCAGCACAGAGGTCAGATGGCCACATTAGTCTCACCACTACCTGCGTACCTACCGCCGCCCTATGCGTGCTACCGTGAA",
+    "doi": "10.3390/molecules28041682",
+    "stems": [
+      [2, 46, 4],
+      [9, 40, 2],
+      [12, 37, 3],
+      [16, 33, 4],
+      [56, 71, 2],
+      [58, 68, 3]
+    ],
+    "tempC": 37
+  },
+  {
+    "id": "AptFAP-A3",
+    "fig": "2C",
+    "seq": "AGCAGCACAGAGGTCAGATGGCCATCCCCCCGTCCGATGAGTGGTGCTCCTATGCGTTCCCCTATGCGTGCTACCGTGAA",
+    "doi": "10.3390/molecules28041682",
+    "stems": [
+      [1, 48, 4],
+      [6, 43, 3],
+      [17, 34, 5],
+      [52, 69, 6]
+    ],
+    "tempC": 37
+  },
+  {
+    "id": "AptFAP-A4",
+    "fig": "2D",
+    "seq": "AGCAGCACAGAGGTCAGATGCCGCAGGCAGCTGCCATTAGTCTCTATCCGTGACGGTATGCCTATGCGTGCTACCGTGAA",
+    "doi": "10.3390/molecules28041682",
+    "stems": [
+      [12, 35, 2],
+      [15, 33, 3],
+      [19, 29, 4],
+      [53, 77, 6],
+      [59, 68, 3]
+    ],
+    "tempC": 37
+  },
+  {
+    "id": "AptFAP-A5",
+    "fig": "2E",
+    "seq": "AGCAGCACAGAGGTCAGATGGCAGCTAAGCAGGCGGCTCACAAAACCATTCGCATGCGGCCCTATGCGTGCTACCGTGAA",
+    "doi": "10.3390/molecules28041682",
+    "stems": [
+      [4, 72, 5],
+      [21, 67, 3],
+      [24, 60, 2],
+      [29, 57, 3],
+      [33, 53, 3]
+    ],
+    "tempC": 37
   }
 ]

@@ -20,6 +20,9 @@ for r in data["rows"]:
     for w in r["windows"]:
         band = {s.structure: round(s.energy, 2)
                 for s in fc.subopt(round(100 * w["windowKcal"]))}
+        if w.get("error"):
+            assert len(band)>200 and w["match"] is None
+            continue
         assert len(band) == w["count"]
         assert (r["db"] in band) == w["match"]
     if r["id"] == "E2-5-1":

@@ -30,6 +30,8 @@ for (const start of [1, 5, 9, 13, 17]) {
             ],
   });
 }
+assert.equal(new Set(records.map((r) => r.seq)).size, records.length);
+assert.equal(new Set(records.map((r) => r.id)).size, records.length);
 const rows = [];
 for (const r of records) {
   const { seq, id } = r,
@@ -64,15 +66,26 @@ for (const r of records) {
   };
   const windows = [];
   for (const windowKcal of [1, 2]) {
-    const band = (await evaluate(cfg.saltM, cfg.tempC, windowKcal)).filter(
-      (s) => !s.kind.includes("outside"),
-    );
-    windows.push({
-      windowKcal,
-      count: band.length,
-      match: band.some((s) => s.exact),
-      distance: Math.min(...band.map((s) => s.distance)),
-    });
+    try {
+      const band = (await evaluate(cfg.saltM, cfg.tempC, windowKcal)).filter(
+        (s) => !s.kind.includes("outside"),
+      );
+      windows.push({
+        windowKcal,
+        count: band.length,
+        match: band.some((s) => s.exact),
+        distance: Math.min(...band.map((s) => s.distance)),
+      });
+    } catch (e) {
+      if (!e.message.startsWith("Over 200 structures.")) throw e;
+      windows.push({
+        windowKcal,
+        error: "limit exceeded",
+        count: null,
+        match: null,
+        distance: null,
+      });
+    }
   }
   rows.push({
     windows,
