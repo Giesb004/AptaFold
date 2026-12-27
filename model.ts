@@ -22,6 +22,7 @@ export const initial: Draft = {
 };
 export type Structure = { db: string; e?: number; kind: string };
 export type Apt = Draft & {
+  ctFile?: string;
   structures: Structure[];
   ensemble?: number;
   pairs?: Record<string, number>;

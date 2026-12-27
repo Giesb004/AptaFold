@@ -1,3 +1,4 @@
+import Mfold from "./Mfold";
 import Install from "./Install";
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -96,7 +97,17 @@ function App() {
     future = useRef<Project[]>([]),
     drag = useRef<any>(null),
     file = useRef<HTMLInputElement>(null);
-  const invalid = check(d);
+  const [external, source] = useState(!!a?.ctFile);
+  const [ctInput, setCTInput] = useState<File | null>(null);
+  const invalid = check(external ? { ...d, db: "", temp: "25", salt: "1" } : d);
+  function saveCT(v: Apt) {
+    const p = { ...project, list: [...list, v] };
+    commit(p);
+    open(list.length, p);
+    C(false);
+    T("Results");
+    if (innerWidth <= 900) L(false);
+  }
   function edit(p: Partial<Draft>) {
     draft({ ...d, ...p });
     error("");
@@ -113,7 +124,10 @@ function App() {
   }
   function open(i: number, p = project) {
     choose(i);
-    draft(p.list[i]);
+    const entry = p.list[i];
+    source(!!entry.ctFile);
+    setCTInput(null);
+    draft(entry.ctFile ? { ...entry, temp: "25", salt: "1" } : entry);
     reset();
   }
   function commit(p: Project, prev = project) {
@@ -182,6 +196,8 @@ function App() {
       }
   }, [project]);
   function add() {
+    source(false);
+    setCTInput(null);
     choose(list.length);
     draft({ ...initial, name: "Aptamer " + (list.length + 1), seq: "" });
     reset();
@@ -212,8 +228,9 @@ function App() {
             typeof v.name !== "string" ||
             !v.layouts ||
             Object.values(v.meta).some((t) => typeof t !== "string") ||
-            (!v.db && !Number.isFinite(v.ensemble)) ||
-            check(v) ||
+            (v.ctFile !== undefined && typeof v.ctFile !== "string") ||
+            (!v.db && !v.ctFile && !Number.isFinite(v.ensemble)) ||
+            check(v.ctFile ? { ...v, temp: "25", salt: "1" } : v) ||
             v.points.length !== v.seq.length ||
             !v.structures[v.index] ||
             !v.colors ||
@@ -246,7 +263,8 @@ function App() {
           });
           v.structures.forEach((t) => {
             if (
-              (!v.db && !Number.isFinite(t.e)) ||
+              ((t.e != null || (!v.db && !v.ctFile)) &&
+                !Number.isFinite(t.e)) ||
               t.db.length !== v.seq.length
             )
               throw Error();
@@ -380,7 +398,11 @@ function App() {
     select([]);
   }
   const pending =
-    a && ["seq", "db", "type", "temp", "salt"].some((k) => a[k] !== d[k]);
+    a &&
+    (a.ctFile
+      ? ["seq", "type", "db"]
+      : ["seq", "db", "type", "temp", "salt"]
+    ).some((k) => a[k] !== d[k]);
   const panel = (side: boolean) => {
     if (side) {
       L(!left);
@@ -393,6 +415,11 @@ function App() {
   const info = (
     <>
       <h2>Folding model</h2>
+      <p>
+        mfold runs on the external UNAFold website. Imported CT records preserve
+        file order and reported energies. Temperature and ion conditions are not
+        inferred. Zuker (2003), doi:10.1093/nar/gkg595.
+      </p>
       <p>
         ViennaRNA 2.8.0 · {params(a?.type || d.type)} · nearest-neighbor model.
         DNA uses Mathews 2004 and RNA uses Turner 2004.
@@ -426,7 +453,13 @@ function App() {
         type="file"
         onChange={async (e) => {
           const f = e.target.files?.[0];
-          if (f) read(await f.text());
+          if (f && /\.ct(?:\.txt)?$/i.test(f.name)) {
+            setCTInput(f);
+            source(true);
+            show("");
+            L(true);
+            if (innerWidth <= 900) R(false);
+          } else if (f) read(await f.text());
           file.current!.value = "";
         }}
       />
@@ -437,6 +470,7 @@ function App() {
         <button
           disabled={busy}
           className="workspace"
+          aria-label="Workspace"
           onClick={() => show("Workspace")}
         >
           <I.FolderOpen />
@@ -574,18 +608,37 @@ function App() {
                   </small>
                 )}
               </div>
-              <details open={!!d.db || undefined}>
-                <summary>Dot-bracket input</summary>
-                <textarea
-                  value={d.db}
-                  placeholder="Optional · skips folding"
-                  onChange={(e) =>
-                    edit({ db: e.target.value.replace(/\s/g, "") })
-                  }
-                />
-              </details>
+              <div className="segment sources" aria-label="Folding source">
+                {["ViennaRNA", "mfold"].map((name, i) => (
+                  <button
+                    key={name}
+                    aria-pressed={external === !!i}
+                    className={external === !!i ? "on" : ""}
+                    onClick={() => {
+                      source(!!i);
+                      error("");
+                      if (!i) setCTInput(null);
+                    }}
+                  >
+                    {name}
+                  </button>
+                ))}
+              </div>
+              {!external && (
+                <details open={!!d.db || undefined}>
+                  <summary>Dot-bracket input</summary>
+                  <textarea
+                    value={d.db}
+                    placeholder="Optional · skips folding"
+                    onChange={(e) =>
+                      edit({ db: e.target.value.replace(/\s/g, "") })
+                    }
+                  />
+                </details>
+              )}
             </section>
-            {!d.db && (
+            {external && <Mfold key={idx} d={d} save={saveCT} file={ctInput} />}
+            {!external && !d.db && (
               <section>
                 <h3>
                   <I.SlidersHorizontal />
@@ -638,19 +691,23 @@ function App() {
               </section>
             )}
             <section className="action">
-              {(invalid || err) && <p role="alert">{err || invalid}</p>}
-              <button
-                className="primary"
-                disabled={!!invalid || busy}
-                onClick={calculate}
-              >
-                <I.Play fill="currentColor" />
-                {busy
-                  ? "Calculating…"
-                  : d.db
-                    ? "View structure"
-                    : "Predict structure"}
-              </button>
+              {((!external && invalid) || err) && (
+                <p role="alert">{err || invalid}</p>
+              )}
+              {!external && (
+                <button
+                  className="primary"
+                  disabled={!!invalid || busy}
+                  onClick={calculate}
+                >
+                  <I.Play fill="currentColor" />
+                  {busy
+                    ? "Calculating…"
+                    : d.db
+                      ? "View structure"
+                      : "Predict structure"}
+                </button>
+              )}
               <details>
                 <summary>Experimental metadata</summary>
                 {["Target", "Kd", "Kd unit", "Reference", "Notes"].map((k) => (
@@ -670,7 +727,7 @@ function App() {
             </section>
             <button className="engine" onClick={() => show("About AptaFold")}>
               <I.Cpu />
-              ViennaRNA 2.8.0 <I.Info />
+              {external ? "mfold · CT import" : "ViennaRNA 2.8.0"} <I.Info />
             </button>
           </aside>
         )}
@@ -945,7 +1002,24 @@ function App() {
               <section>No structure yet</section>
             ) : tab === "Results" ? (
               <>
-                {!a.db && (
+                {a.ctFile && (
+                  <section className="mfold">
+                    <h3>mfold · Imported CT</h3>
+                    <p>{a.ctFile}</p>
+                    <div className="row metric">
+                      Reported ΔG
+                      <b>{s.e == null ? "Not reported" : s.e + " kcal/mol"}</b>
+                    </div>
+                    <div className="row metric">
+                      Base pairs<b>{bonds(s.db).length}</b>
+                    </div>
+                    <p>
+                      File order preserved. Temperature and ion conditions
+                      unknown.
+                    </p>
+                  </section>
+                )}
+                {!a.ctFile && !a.db && (
                   <section>
                     <div className="energy">
                       <div className="row">
@@ -982,7 +1056,11 @@ function App() {
                   </h3>
                   <div
                     className="cards"
-                    title="MFE, centroid and up to eight distinct alternatives. Differences in kcal/mol relative to MFE."
+                    title={
+                      a.ctFile
+                        ? "Imported structures in file order"
+                        : "MFE, centroid and up to eight distinct alternatives. Differences in kcal/mol relative to MFE."
+                    }
                   >
                     {a.structures.map((v, j) => (
                       <button
@@ -1010,8 +1088,9 @@ function App() {
                           </div>
                           {v.e != null && (
                             <small>
-                              {v.e.toFixed(2)} kcal/mol · +
-                              {(v.e - a.structures[0].e).toFixed(2)}
+                              {v.e.toFixed(2)} kcal/mol{" "}
+                              {!a.ctFile &&
+                                " · +" + (v.e - a.structures[0].e).toFixed(2)}
                             </small>
                           )}
                           <code title={v.db}>{v.db}</code>
@@ -1290,7 +1369,7 @@ function App() {
                   onClick={() => file.current.click()}
                 >
                   <I.Upload />
-                  Import project or FASTA
+                  Import project, FASTA or CT
                 </button>
               </>
             ) : dialog === "Export" ? (

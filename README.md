@@ -92,3 +92,13 @@ Credit [ViennaRNA](https://github.com/ViennaRNA/ViennaRNA) authors and the Insti
 ViennaRNA has specific terms. Redistribution of the package and derived works for a fee beyond media costs is prohibited. Contact its authors about commercial products. Preserve public/ViennaRNA-LICENSE.txt, which also includes Cephes, JSON and WASI notices. The separate NAVIEW plotter is not used. RNAcanvas modules, React and Tailwind use MIT terms. Inter uses OFL 1.1. Lucide includes ISC and applicable upstream icon terms. See THIRD-PARTY.txt, public/additional-notices.txt and the generated dist/notices.txt for bundled dependencies. Keep notices with distributed copies and review them when updating. No blanket license is granted here for the original application code.
 
 The Install button uses the native browser prompt when available and otherwise shows platform instructions. The button is hidden in standalone mode.
+
+## mfold CT import
+
+Choose DNA or RNA and select **mfold** below the sequence. Copy the sequence, open the linked [DNA](https://www.unafold.org/mfold/applications/dna-folding-form.php) or [RNA](https://www.unafold.org/mfold/applications/rna-folding-form.php) form and submit it yourself. Check the external temperature and, for DNA, the Na⁺ and Mg²⁺ fields in molar units. AptaFold never submits a sequence automatically. Pasting and submitting on the external website sends it to the third party. Avoid submitting confidential sequences without authorization.
+
+Download an uncompressed connectivity table such as sort.ct. Choose or drop it in the mfold panel, check the preview and add it as a new aptamer. For an unrelated file, start with Add and select its molecule type. The original prediction remains available under Workspace → Compare aptamers. Import works offline. The file name and imported structures are retained in project JSON.
+
+The reader accepts one linear strand of 1–300 standard bases and multiple structures of the identical sequence, up to 5 MB per file. It validates backbone continuity, reciprocal partners and nested pairing. Extra stacking columns are ignored. It preserves file order and reads leading ENERGY, dG or ΔG assignments in CT headers as kcal/mol. Unlabelled energies remain unknown. No MFE ranking, probabilities, salt or temperature are inferred. Standard CT files do not establish which program generated them. Use this option for mfold results only.
+
+Reference: Zuker M. (2003), [Mfold web server for nucleic acid folding and hybridization prediction](https://doi.org/10.1093/nar/gkg595). No mfold software is distributed.

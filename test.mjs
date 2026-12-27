@@ -1,3 +1,4 @@
+import { fixture } from "./ct.test.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
@@ -86,6 +87,49 @@ try {
   await click("Close");
   await p.evaluate(() => window.dispatchEvent(new Event("appinstalled")));
   await p.locator(".install").waitFor({ state: "detached" });
+  await click("Show sequence");
+  await click("mfold");
+  assert.match(
+    await p.locator(".mfold a").getAttribute("href"),
+    /dna-folding-form/,
+  );
+  const upload = (buffer) =>
+    p
+      .locator(".mfold input")
+      .setInputFiles({
+        name: "sort.ct",
+        mimeType: "text/plain",
+        buffer: Buffer.from(buffer),
+      });
+  await upload(fixture("AAAA", [0, 0, 0, 0]));
+  await p.getByText(/Sequence mismatch/).waitFor();
+  const seq = "GGGGTTTTCCCC";
+  await upload(
+    fixture(
+      seq,
+      [12, 11, 10, 9, 0, 0, 0, 0, 4, 3, 2, 1],
+      "dG = -1.23 fixture",
+    ) + fixture(seq, Array(12).fill(0)),
+  );
+  await click("Add as new aptamer");
+  await click("Show results");
+  await p.getByText("mfold · Imported CT").waitFor();
+  assert.equal(await p.locator(".card").count(), 2);
+  assert.equal(await p.locator(".db").textContent(), "((((....))))");
+  await p.locator(".card").nth(1).click();
+  await p.getByText("Not reported").waitFor();
+  assert.equal(await p.locator(".db").textContent(), "............");
+  await click("Export");
+  const [project] = await Promise.all([
+    p.waitForEvent("download"),
+    click("JSON"),
+  ]);
+  await p
+    .locator("main > input[type=file]")
+    .setInputFiles(await project.path());
+  await click("Workspace");
+  await p.getByRole("button", { name: /mfold · DNA/ }).click();
+  await p.getByText("mfold · Imported CT").waitFor();
 } finally {
   await b.close();
   server.httpServer.close();

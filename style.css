@@ -792,3 +792,32 @@ input[type="number"] {
   cursor: pointer;
   margin-top: 4px;
 }
+.sources {
+  margin-top: 16px;
+}
+.mfold {
+  overflow-wrap: anywhere;
+}
+.mfold ol {
+  list-style: decimal;
+  padding-left: 18px;
+}
+.mfold li {
+  margin: 12px 0;
+  line-height: 1.55;
+}
+.mfold li::marker {
+  font-weight: 650;
+  color: var(--accent);
+}
+.mfold a svg {
+  display: inline;
+  vertical-align: middle;
+}
+.drop {
+  width: 100%;
+  border: 1px dashed var(--accent);
+  padding: 16px 5px;
+  color: var(--accent);
+  background: var(--mint);
+}
