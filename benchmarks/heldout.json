@@ -1,0 +1,41 @@
+[
+  {
+    "id": "1ZHU",
+    "chain": "A",
+    "family": "gca-single",
+    "complexity": "short-loop",
+    "context": "one-base loop outside normal domain",
+    "seq": "CAATGCAATG",
+    "type": "DNA",
+    "reference": "contact-proxy",
+    "pairs": [
+      [3, 9],
+      [4, 8]
+    ],
+    "models": 10,
+    "source": "https://www.rcsb.org/structure/1ZHU",
+    "sha256": "0870d31838aabe2a4545b9bc02faaaedba80052db1319d39eee8d16d8b357b10"
+  },
+  {
+    "id": "1F9L",
+    "chain": "A",
+    "family": "p5abc",
+    "complexity": "hairpin",
+    "context": "cobalt hexammine complex",
+    "seq": "GGCGAAGUCGAAAGAUGGCGCC",
+    "type": "RNA",
+    "reference": "contact-proxy",
+    "pairs": [
+      [1, 22],
+      [2, 21],
+      [3, 20],
+      [4, 19],
+      [7, 16],
+      [8, 15],
+      [9, 14]
+    ],
+    "models": 1,
+    "source": "https://www.rcsb.org/structure/1F9L",
+    "sha256": "6597320802636e067a6e0738ec68801bbbe48632274d136c75e87cf535b96414"
+  }
+]

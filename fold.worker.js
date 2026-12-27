@@ -1,20 +1,15 @@
-import { run } from "./run";
+import { resolveEngine } from "./engines/index.ts";
 self.onmessage = async ({ data }) => {
   try {
-    const result = await run(
-      await (await fetch(data.url)).arrayBuffer(),
-      data.input,
+    const engine = resolveEngine(data.engine);
+    const response = await fetch(data.url);
+    if (!response.ok) throw Error("Could not load " + engine.id);
+    postMessage(
+      await engine.predict(
+        data.request,
+        new Uint8Array(await response.arrayBuffer()),
+      ),
     );
-    // Preserve both reported model summaries, even if they coincide.
-    const top = result.structures.slice(0, 2);
-    const seen = new Set(top.map((v) => v.db));
-    for (const s of result.structures.slice(2).sort((a, b) => a.e - b.e)) {
-      if (seen.has(s.db)) continue;
-      seen.add(s.db);
-      top.push(s);
-      if (top.length === 10) break;
-    }
-    postMessage({ ...result, structures: top });
   } catch (e) {
     postMessage({ error: String(e) });
   }

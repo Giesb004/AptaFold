@@ -1,0 +1,516 @@
+{
+  "split": "development",
+  "config": {
+    "engine": "ViennaRNA",
+    "version": "2.8.0",
+    "asset": "fold.wasm",
+    "sha256": "2a7ecce803c8ece7d0e458fc0243524e23adbab2cea3a4d3cedeed8dfa250a17",
+    "tempC": 25,
+    "saltM": 1,
+    "target": "MFE",
+    "repeats": 3
+  },
+  "datasetSHA256": "4dd7b0ab768e450e34bf3b99e872c1a44c26bd681f6b782e8312427c7cfff7af",
+  "node": "v24.22.3",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "os": "linux",
+  "summary": {
+    "contact-proxy/DNA/all": {
+      "count": 4,
+      "failed": 0,
+      "families": 4,
+      "sensitivity": {
+        "n": 4,
+        "mean": 0.75
+      },
+      "precision": {
+        "n": 4,
+        "mean": 0.75
+      },
+      "f1": {
+        "n": 4,
+        "mean": 0.75
+      },
+      "distance": {
+        "n": 4,
+        "mean": 2.75
+      },
+      "exact": {
+        "n": 4,
+        "mean": 0.75
+      },
+      "medianMs": {
+        "n": 4,
+        "mean": 49.75343725
+      },
+      "peakKiB": {
+        "n": 4,
+        "mean": 81621
+      }
+    },
+    "contact-proxy/DNA/hairpin": {
+      "count": 3,
+      "failed": 0,
+      "families": 3,
+      "sensitivity": {
+        "n": 3,
+        "mean": 1
+      },
+      "precision": {
+        "n": 3,
+        "mean": 1
+      },
+      "f1": {
+        "n": 3,
+        "mean": 1
+      },
+      "distance": {
+        "n": 3,
+        "mean": 0
+      },
+      "exact": {
+        "n": 3,
+        "mean": 1
+      },
+      "medianMs": {
+        "n": 3,
+        "mean": 46.68401766666667
+      },
+      "peakKiB": {
+        "n": 3,
+        "mean": 81185.33333333333
+      }
+    },
+    "contact-proxy/RNA/all": {
+      "count": 4,
+      "failed": 0,
+      "families": 4,
+      "sensitivity": {
+        "n": 4,
+        "mean": 0.8210526315789474
+      },
+      "precision": {
+        "n": 4,
+        "mean": 0.7305555555555556
+      },
+      "f1": {
+        "n": 4,
+        "mean": 0.7679216649804884
+      },
+      "distance": {
+        "n": 4,
+        "mean": 6
+      },
+      "exact": {
+        "n": 4,
+        "mean": 0.25
+      },
+      "medianMs": {
+        "n": 4,
+        "mean": 54.22763175
+      },
+      "peakKiB": {
+        "n": 4,
+        "mean": 86915
+      }
+    },
+    "contact-proxy/RNA/hairpin": {
+      "count": 1,
+      "failed": 0,
+      "families": 1,
+      "sensitivity": {
+        "n": 1,
+        "mean": 1
+      },
+      "precision": {
+        "n": 1,
+        "mean": 1
+      },
+      "f1": {
+        "n": 1,
+        "mean": 1
+      },
+      "distance": {
+        "n": 1,
+        "mean": 0
+      },
+      "exact": {
+        "n": 1,
+        "mean": 1
+      },
+      "medianMs": {
+        "n": 1,
+        "mean": 34.707910999999996
+      },
+      "peakKiB": {
+        "n": 1,
+        "mean": 78428
+      }
+    },
+    "contact-proxy/RNA/junction": {
+      "count": 1,
+      "failed": 0,
+      "families": 1,
+      "sensitivity": {
+        "n": 1,
+        "mean": 0.6842105263157895
+      },
+      "precision": {
+        "n": 1,
+        "mean": 0.7222222222222222
+      },
+      "f1": {
+        "n": 1,
+        "mean": 0.7027027027027027
+      },
+      "distance": {
+        "n": 1,
+        "mean": 11
+      },
+      "exact": {
+        "n": 1,
+        "mean": 0
+      },
+      "medianMs": {
+        "n": 1,
+        "mean": 81.20151999999999
+      },
+      "peakKiB": {
+        "n": 1,
+        "mean": 93632
+      }
+    },
+    "contact-proxy/DNA/aptamer": {
+      "count": 1,
+      "failed": 0,
+      "families": 1,
+      "sensitivity": {
+        "n": 1,
+        "mean": 0
+      },
+      "precision": {
+        "n": 1,
+        "mean": 0
+      },
+      "f1": {
+        "n": 1,
+        "mean": 0
+      },
+      "distance": {
+        "n": 1,
+        "mean": 11
+      },
+      "exact": {
+        "n": 1,
+        "mean": 0
+      },
+      "medianMs": {
+        "n": 1,
+        "mean": 58.96169599999999
+      },
+      "peakKiB": {
+        "n": 1,
+        "mean": 82928
+      }
+    },
+    "contact-proxy/RNA/aptamer": {
+      "count": 2,
+      "failed": 0,
+      "families": 2,
+      "sensitivity": {
+        "n": 2,
+        "mean": 0.8
+      },
+      "precision": {
+        "n": 2,
+        "mean": 0.6
+      },
+      "f1": {
+        "n": 2,
+        "mean": 0.6844919786096256
+      },
+      "distance": {
+        "n": 2,
+        "mean": 6.5
+      },
+      "exact": {
+        "n": 2,
+        "mean": 0
+      },
+      "medianMs": {
+        "n": 2,
+        "mean": 50.500548
+      },
+      "peakKiB": {
+        "n": 2,
+        "mean": 87800
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "1AC7",
+      "family": "atccta",
+      "type": "DNA",
+      "complexity": "hairpin",
+      "reference": "contact-proxy",
+      "provenance": {
+        "engine": "ViennaRNA",
+        "version": "2.8.0",
+        "parameters": "Mathews 2004",
+        "temperatureC": 25,
+        "monovalentM": 1,
+        "doi": "10.1186/1748-7188-6-26",
+        "limitations": [
+          "Single linear strand",
+          "No divalent ion correction",
+          "Pair probabilities below 1e-6 omitted"
+        ]
+      },
+      "db": "((((((....))))))",
+      "sensitivity": 1,
+      "precision": 1,
+      "f1": 1,
+      "distance": 0,
+      "exact": 1,
+      "times": [
+        43.16140999999999,
+        43.502944,
+        88.50905199999998
+      ],
+      "medianMs": 43.502944,
+      "peakKiB": 79768
+    },
+    {
+      "id": "1JVE",
+      "family": "gaa",
+      "type": "DNA",
+      "complexity": "hairpin",
+      "reference": "contact-proxy",
+      "provenance": {
+        "engine": "ViennaRNA",
+        "version": "2.8.0",
+        "parameters": "Mathews 2004",
+        "temperatureC": 25,
+        "monovalentM": 1,
+        "doi": "10.1186/1748-7188-6-26",
+        "limitations": [
+          "Single linear strand",
+          "No divalent ion correction",
+          "Pair probabilities below 1e-6 omitted"
+        ]
+      },
+      "db": "((((((((((((...))))))))))))",
+      "sensitivity": 1,
+      "precision": 1,
+      "f1": 1,
+      "distance": 0,
+      "exact": 1,
+      "times": [
+        44.90698900000001,
+        48.041709,
+        49.900803999999994
+      ],
+      "medianMs": 48.041709,
+      "peakKiB": 84028
+    },
+    {
+      "id": "1D16",
+      "family": "z-stem",
+      "type": "DNA",
+      "complexity": "hairpin",
+      "reference": "contact-proxy",
+      "provenance": {
+        "engine": "ViennaRNA",
+        "version": "2.8.0",
+        "parameters": "Mathews 2004",
+        "temperatureC": 25,
+        "monovalentM": 1,
+        "doi": "10.1186/1748-7188-6-26",
+        "limitations": [
+          "Single linear strand",
+          "No divalent ion correction",
+          "Pair probabilities below 1e-6 omitted"
+        ]
+      },
+      "db": "((((((....))))))",
+      "sensitivity": 1,
+      "precision": 1,
+      "f1": 1,
+      "distance": 0,
+      "exact": 1,
+      "times": [
+        46.910224,
+        48.50739999999999,
+        53.535681
+      ],
+      "medianMs": 48.50739999999999,
+      "peakKiB": 79760
+    },
+    {
+      "id": "1ZIH",
+      "family": "gcaa",
+      "type": "RNA",
+      "complexity": "hairpin",
+      "reference": "contact-proxy",
+      "provenance": {
+        "engine": "ViennaRNA",
+        "version": "2.8.0",
+        "parameters": "Turner 2004",
+        "temperatureC": 25,
+        "monovalentM": 1,
+        "doi": "10.1186/1748-7188-6-26",
+        "limitations": [
+          "Single linear strand",
+          "No divalent ion correction",
+          "Pair probabilities below 1e-6 omitted"
+        ]
+      },
+      "db": "((((....))))",
+      "sensitivity": 1,
+      "precision": 1,
+      "f1": 1,
+      "distance": 0,
+      "exact": 1,
+      "times": [
+        33.93530799999999,
+        34.707910999999996,
+        47.877801000000005
+      ],
+      "medianMs": 34.707910999999996,
+      "peakKiB": 78428
+    },
+    {
+      "id": "1F7Y",
+      "family": "16s-s15",
+      "type": "RNA",
+      "complexity": "junction",
+      "reference": "contact-proxy",
+      "provenance": {
+        "engine": "ViennaRNA",
+        "version": "2.8.0",
+        "parameters": "Turner 2004",
+        "temperatureC": 25,
+        "monovalentM": 1,
+        "doi": "10.1186/1748-7188-6-26",
+        "limitations": [
+          "Single linear strand",
+          "No divalent ion correction",
+          "Pair probabilities below 1e-6 omitted"
+        ]
+      },
+      "db": "((((((((....)))...((((..(((..(((....)))..)))..))))..)))))",
+      "sensitivity": 0.6842105263157895,
+      "precision": 0.7222222222222222,
+      "f1": 0.7027027027027027,
+      "distance": 11,
+      "exact": 0,
+      "times": [
+        71.78558100000001,
+        81.20151999999999,
+        98.724915
+      ],
+      "medianMs": 81.20151999999999,
+      "peakKiB": 93632
+    },
+    {
+      "id": "1AW4",
+      "family": "amp-dna",
+      "type": "DNA",
+      "complexity": "aptamer",
+      "reference": "contact-proxy",
+      "provenance": {
+        "engine": "ViennaRNA",
+        "version": "2.8.0",
+        "parameters": "Mathews 2004",
+        "temperatureC": 25,
+        "monovalentM": 1,
+        "doi": "10.1186/1748-7188-6-26",
+        "limitations": [
+          "Single linear strand",
+          "No divalent ion correction",
+          "Pair probabilities below 1e-6 omitted"
+        ]
+      },
+      "db": ".(((..(.(.....).)..))).....",
+      "sensitivity": 0,
+      "precision": 0,
+      "f1": 0,
+      "distance": 11,
+      "exact": 0,
+      "times": [
+        36.585025,
+        58.96169599999999,
+        63.172661000000005
+      ],
+      "medianMs": 58.96169599999999,
+      "peakKiB": 82928
+    },
+    {
+      "id": "1EHT",
+      "family": "theophylline",
+      "type": "RNA",
+      "complexity": "aptamer",
+      "reference": "contact-proxy",
+      "provenance": {
+        "engine": "ViennaRNA",
+        "version": "2.8.0",
+        "parameters": "Turner 2004",
+        "temperatureC": 25,
+        "monovalentM": 1,
+        "doi": "10.1186/1748-7188-6-26",
+        "limitations": [
+          "Single linear strand",
+          "No divalent ion correction",
+          "Pair probabilities below 1e-6 omitted"
+        ]
+      },
+      "db": "((((...((((((....)))...)))...))))",
+      "sensitivity": 1,
+      "precision": 0.7,
+      "f1": 0.8235294117647058,
+      "distance": 3,
+      "exact": 0,
+      "times": [
+        47.82371500000001,
+        50.586028999999996,
+        51.69220499999999
+      ],
+      "medianMs": 50.586028999999996,
+      "peakKiB": 85944
+    },
+    {
+      "id": "1RAW",
+      "family": "amp-rna",
+      "type": "RNA",
+      "complexity": "aptamer",
+      "reference": "contact-proxy",
+      "provenance": {
+        "engine": "ViennaRNA",
+        "version": "2.8.0",
+        "parameters": "Turner 2004",
+        "temperatureC": 25,
+        "monovalentM": 1,
+        "doi": "10.1186/1748-7188-6-26",
+        "limitations": [
+          "Single linear strand",
+          "No divalent ion correction",
+          "Pair probabilities below 1e-6 omitted"
+        ]
+      },
+      "db": "((((((((..(((.(....).)))..))..))))))",
+      "sensitivity": 0.6,
+      "precision": 0.5,
+      "f1": 0.5454545454545454,
+      "distance": 10,
+      "exact": 0,
+      "times": [
+        50.21919199999999,
+        50.41506700000001,
+        59.828410000000005
+      ],
+      "medianMs": 50.41506700000001,
+      "peakKiB": 89656
+    }
+  ]
+}

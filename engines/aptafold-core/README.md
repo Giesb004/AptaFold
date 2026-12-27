@@ -1,0 +1,24 @@
+# AptaFold Core • Ontwerpspecificatie
+
+Status is onderzoeksvoorstel. Er is geen uitvoerbare Core, alias of terugval naar een andere engine. Alleen ViennaRNA is geregistreerd. Geen nieuwe bediening tot de vrijgavecriteria zijn gehaald.
+
+## Beschikbare infrastructuur
+
+1. De app maakt een Request met expliciete chemie, sequentie, °C en monovalent zout in M. De [interface](../shared/index.ts) beschrijft validatie, capabilities, predict, versie en herkomst. Een onbekende engine-ID geeft een fout.
+2. De worker laadt lokaal de WASM en roept dezelfde [adapter](../viennarna/index.ts) aan als de benchmark. Een ongeldige invoer geeft een melding, een mislukte berekening een exception die als error teruggaat. Resultaten bevatten gelabelde dot-brackets, energie in kcal/mol, eventueel ensemble en nulgebaseerde kansen. De benchmark gebruikt ééngebaseerde paren. Import en tekening blijven aparte paden.
+3. Volgende stap vóór registratie van een tweede engine is een assetmanifest per engine met hash, modelversie, geldige gebieden en ondersteunde instellingen. Vervang de vaste URL in model.ts en de vaste informatietekst door die gegevens. Versieer de projectuitvoer en onderscheid structuur-, proxy- en ensemble-energie. Weiger onbekende instellingen. Cache worker en module samen. Externe invoer blijft een bron zonder predict.
+
+## Volgorde en toetsing
+
+| Stap | Aannames en specificatie | Controle vóór uitbreiding |
+|---|---|---|
+| 1. Parameters | Eén lineair ongemodificeerd ssDNA, één gedocumenteerde temperatuur en buffer. Alle termen met eenheden, teken, symmetrie, referentietoestand, rechten en checksum. RNA apart. | Laat een onafhankelijke beoordelaar alle motiefklassen en uitzonderingen controleren. Stop bij ontbrekende termen. |
+| 2. Energie-evaluator | Afzonderlijke bijdragen voor buitenlus, haarspeld, stapeling, bulge, interne lus, multilus en eindtermen. Geen ioncorrectie zonder consistent model. | Handmatig nagerekende motieven, grensgevallen en controles op dubbele telling. Leg afronding vooraf vast. |
+| 3. MFE | Zuker–Stiegler met expliciete decompositie en deterministische keuze bij gelijke energie. Documenteer elke lusgrens. | Vergelijk op korte strengen met onafhankelijke volledige enumeratie van alle toegestane structuren. Evalueer ieder traceback opnieuw. |
+| 4. Ensemble | McCaskill binnen- en buitenrecursies op dezelfde toestanden. Gebruik f64, Kelvin, consistente gasconstante en log-sum-exp. | Vergelijk Z, −RT ln Z en kansen met enumeratie. Controleer ensemble-energie ≤ MFE, normalisatie inclusief ongepaard en symmetrie. |
+| 5. Alternatieven | Definieer energievenster, ties en maximale uitvoer. Houd centroid apart. | Toets volledigheid binnen venster op kleine voorbeelden. Rapporteer afkapping. |
+| 6. Vrijgave | Zelfde lokale adapter en vastgezet benchmarkprotocol. | Native/WASM-pariteit, offline- en mobieltests, onafhankelijke familietoets en licentiecontrole. Alleen bij overtuigende winst een standaardwijziging overwegen. |
+
+Bronnen en toepassingsgrenzen staan in het [register](../../docs/scientific-sources.md). Geen waarden uit de bestaande binaire module terugwinnen. Geen materiaal uit beperkte modellen gebruiken.
+
+**Taalkeuze.** Rust biedt gecontroleerde indexering, ownership en een kleine wasm32-kern zonder Python. Controleer panics, geheugenallocatie en verschillen in wiskundebibliotheken. C++ via WASI of Emscripten is aantrekkelijk bij hergebruik van toegestane bestaande bibliotheken. Het vereist controle op pointers, exceptions, bestandstoegang en toolchainlicenties. Vergelijk beide eerst op dezelfde korte evaluator met native referentie, modulaire grootte, piekgeheugen en looptijd. Voor nieuw werk heeft Rust voorlopig de voorkeur. Er is nog geen prestatiemeting van deze opties.

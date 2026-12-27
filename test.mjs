@@ -22,6 +22,9 @@ try {
   const state = () =>
     p.evaluate(() => JSON.parse(localStorage["aptafold-1"]).list[0]);
   const old = await state();
+  assert.equal(old.provenance.engine, "ViennaRNA");
+  assert.equal(old.provenance.version, "2.8.0");
+  assert.equal(old.provenance.parameters, "Turner 2004");
   const r = await p.locator('#art [data-i="1"]').boundingBox();
   await p.mouse.move(r.x + r.width / 2, r.y + r.height / 2);
   await p.mouse.down();
@@ -30,6 +33,7 @@ try {
   await p.waitForTimeout(150);
   const after = await state();
   assert.deepEqual(old.structures, after.structures);
+  assert.deepEqual(old.provenance, after.provenance);
   assert.notDeepEqual(old.points, after.points);
   const click = (name) => p.getByRole("button", { name, exact: true }).click();
   await click("Undo");

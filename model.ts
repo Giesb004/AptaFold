@@ -1,7 +1,14 @@
+import { defaultEngine } from "./engines";
+import {
+  sequenceIssue,
+  type Provenance,
+  type Request,
+  type Prediction,
+} from "./engines/shared";
+import { parameters as params } from "./engines/viennarna";
+export { params };
 import { colors, bounds, layout, bonds, type Point } from "./figure";
 export const demo = "GGGCAUAAGCCGACGAAAUGUCGGCAAACGGAUCUUCGAAGAUCCGAAAUGCCC";
-export const params = (type: string) =>
-  type === "RNA" ? "Turner 2004" : "Mathews 2004";
 export type Draft = {
   name: string;
   seq: string;
@@ -23,6 +30,7 @@ export const initial: Draft = {
 export type Structure = { db: string; e?: number; kind: string };
 export type Apt = Draft & {
   ctFile?: string;
+  provenance?: Provenance;
   structures: Structure[];
   ensemble?: number;
   pairs?: Record<string, number>;
@@ -41,17 +49,22 @@ export const style = {
   size: 17,
 };
 export type Project = { list: Apt[]; style: typeof style };
+function request(d: Draft): Request {
+  return {
+    seq: d.seq,
+    type: d.type as Request["type"],
+    tempC: String(d.temp ?? "").trim() ? Number(d.temp) : NaN,
+    saltM: Number(d.salt),
+  };
+}
 export function check(d: Draft) {
-  if (!["RNA", "DNA"].includes(d.type) || !d.seq || d.seq.length > 300)
-    return "Enter 1–300 nucleotides.";
-  const bad = [
-    ...new Set(
-      [...d.seq].filter(
-        (b) => !(d.type === "DNA" ? "ACGT" : "ACGU").includes(b),
-      ),
-    ),
-  ];
-  if (bad.length) return "Unsupported " + d.type + " bases: " + bad.join(", ");
+  if (!d.db) return defaultEngine.validate(request(d));
+  const issue = sequenceIssue(
+    d.seq,
+    d.type,
+    defaultEngine.capabilities.maxBases,
+  );
+  if (issue) return issue;
   if (d.db) {
     if (d.db.length !== d.seq.length)
       return "Dot-bracket length must match sequence length.";
@@ -60,21 +73,16 @@ export function check(d: Draft) {
     } catch {
       return "Use only dots and balanced parentheses.";
     }
-  } else if (
-    !d.temp ||
-    +d.temp < 0 ||
-    +d.temp > 80 ||
-    !(+d.salt >= 0.01 && +d.salt <= 2) ||
-    !Number.isFinite(+d.temp)
-  )
-    return "Use 0–80 °C and 0.01–2 M salt.";
+  }
   return "";
 }
 export async function predict(d: Draft): Promise<Apt> {
   if (check(d)) throw Error(check(d));
-  let result: any = { structures: [{ kind: "Manual", db: d.db }] };
+  let result: Prediction | { structures: Structure[] } = {
+    structures: [{ kind: "Manual", db: d.db }],
+  };
   if (!d.db)
-    result = await new Promise((resolve, reject) => {
+    result = await new Promise<Prediction>((resolve, reject) => {
       const worker = new Worker(new URL("./fold.worker.js", import.meta.url), {
         type: "module",
       });
@@ -96,7 +104,8 @@ export async function predict(d: Draft): Promise<Apt> {
       };
       worker.postMessage({
         url: new URL("fold.wasm", document.baseURI).href,
-        input: [d.seq, Number(d.type === "DNA"), +d.temp, +d.salt].join(" "),
+        engine: defaultEngine.id,
+        request: request(d),
       });
     });
   const top: Structure[] = result.structures;
