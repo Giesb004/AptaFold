@@ -1,0 +1,2415 @@
+{
+  "sourceSHA256": "fe32a49e54dc226a592c0e315f91cc01db902ec65073385437bf58eefc83c57f",
+  "config": {
+    "engine": "ViennaRNA",
+    "version": "2.8.0",
+    "asset": "fold.wasm",
+    "sha256": "def7b42e171ab46b27723a3c5024d24f063abbddb201aadb451803fca1a0ef66",
+    "tempC": 25,
+    "saltM": 1,
+    "target": "MFE",
+    "repeats": 3
+  },
+  "rows": [
+    {
+      "row": 19864,
+      "mfeHash": "1bf6c2c955855a4578bb2efd158b31bb44f1867fe7b7c93f025a21f59d0ccb3d",
+      "sensitivity": 0,
+      "precision": 0,
+      "f1": 0,
+      "distance": 6,
+      "exact": 0,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 8,
+          "match": true,
+          "setHash": "e8150f7ac905298133772c830aba11f4deb4a7fb5cc213dca8c9f562b8f43156"
+        },
+        {
+          "windowKcal": 2,
+          "count": 53,
+          "match": true,
+          "setHash": "ddc22bd19d23eb5963916884d2257ba23db3a0bda5d08c873c2e8d62ec774894"
+        }
+      ]
+    },
+    {
+      "row": 11481,
+      "mfeHash": "c9dbcf65b619d8b8a30d95080bb5c92d924cedf7b6de6f578d0c232287889d40",
+      "sensitivity": 0,
+      "precision": 0,
+      "f1": 0,
+      "distance": 13,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 8,
+          "match": false,
+          "setHash": "29066deb2f3b05fb1fdb998d4b5d0c653b201e00443efa5fbd4178f4e54aba61"
+        },
+        {
+          "windowKcal": 2,
+          "count": 32,
+          "match": true,
+          "setHash": "a66efdb261738dd6a4dfeed242d0fe7d323c2e63bf6bd5c1e87d77e3b72b2b01"
+        }
+      ]
+    },
+    {
+      "row": 16098,
+      "mfeHash": "81f340b9e28e1f0675fc7373bd4c87523750c08b787cefd30c26f1b96a3aeba0",
+      "sensitivity": 1,
+      "precision": 1,
+      "f1": 1,
+      "distance": 0,
+      "exact": 1,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 2,
+          "match": true,
+          "setHash": "421780766058840cbb75496fb9a44ff1c11f9e621cc5913da4af203f23505dfb"
+        },
+        {
+          "windowKcal": 2,
+          "count": 23,
+          "match": true,
+          "setHash": "b66957ceb8b29b4afbe6b669411c36ece07ce9b82ef01a069f06a1d15bf5b8a8"
+        }
+      ]
+    },
+    {
+      "row": 22455,
+      "mfeHash": "49cc677a09e056beca0601308aa6dc7752e6132eb64b6ab133e258616fe9df58",
+      "sensitivity": 1,
+      "precision": 1,
+      "f1": 1,
+      "distance": 0,
+      "exact": 1,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 10,
+          "match": true,
+          "setHash": "cb7d76fd984f6a24c9f004e6430796c0c3da720e30c53ef72f928c17413503c1"
+        },
+        {
+          "windowKcal": 2,
+          "count": 50,
+          "match": true,
+          "setHash": "83577ae9384da99172d9c6565a9284ec1d5c907aa8af0afb7937eedc76ca9cae"
+        }
+      ]
+    },
+    {
+      "row": 12160,
+      "mfeHash": "52a95c544972b6477b05347ac6236e9ee793a3725d225330aef6ee90a7499a94",
+      "sensitivity": 0,
+      "precision": 0,
+      "f1": 0,
+      "distance": 13,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 13,
+          "match": false,
+          "setHash": "9ee4e512c9b993a2c359f29c9dc7e9036e863ea831f8a299039aa3df9be25f33"
+        },
+        {
+          "windowKcal": 2,
+          "count": 94,
+          "match": true,
+          "setHash": "c42cc229063a21493ba03b4b60e2e63a24b1a681341394aef2132e26b0476d39"
+        }
+      ]
+    },
+    {
+      "row": 20781,
+      "mfeHash": "19e0fd00bcc8ddab413add9b7fbf24e8d706e6f7ca0ae01c07cb4ab22e46c754",
+      "sensitivity": 1,
+      "precision": 0.6,
+      "f1": 0.75,
+      "distance": 2,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 3,
+          "match": false,
+          "setHash": "13db3eb4a6264d68e9253999eea3f4237cf460a6e15698b6e8075aeb0113c352"
+        },
+        {
+          "windowKcal": 2,
+          "count": 27,
+          "match": true,
+          "setHash": "5f5ed0746f7912242190811b914919e7a04e2139d5f0d2d8985379538dad7e9f"
+        }
+      ]
+    },
+    {
+      "row": 24804,
+      "mfeHash": "93cd2b1d530ee621e10051f856d3a1239f8ef548a87a6524f2dab5bfeeb64eab",
+      "sensitivity": 0,
+      "precision": 0,
+      "f1": 0,
+      "distance": 12,
+      "exact": 0,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 3,
+          "match": true,
+          "setHash": "4a7e73e2b5624c8736d16853f8587b8d9ec28d69c1bd9dbe5b65d5a558c980f4"
+        },
+        {
+          "windowKcal": 2,
+          "count": 11,
+          "match": true,
+          "setHash": "a2f7f10cf376c6a27485d55d23c458a6e5c9fc29dfaadb91b0df825b3363b9d8"
+        }
+      ]
+    },
+    {
+      "row": 17249,
+      "mfeHash": "62d9b6629808aa64b17c0b63391973f483ec019161a2ba49405942f7818d7f39",
+      "sensitivity": 0.4,
+      "precision": 0.25,
+      "f1": 0.3076923076923077,
+      "distance": 9,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 7,
+          "match": false,
+          "setHash": "8971f4435ae97af628e83f532ab3816b6ec8ef0502716de81e3f84e1abc28c86"
+        },
+        {
+          "windowKcal": 2,
+          "count": 28,
+          "match": true,
+          "setHash": "24573d9481067075dd5737e0116be872e6b9dbac9c9cf241e4bdcea98caa6a4b"
+        }
+      ]
+    },
+    {
+      "row": 12383,
+      "mfeHash": "aeb0f66d8e43175df0a8518a7f864b82e07a1c171dd54f909e6df6a8115dc25b",
+      "sensitivity": 1,
+      "precision": 0.8571428571428571,
+      "f1": 0.9230769230769231,
+      "distance": 1,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 11,
+          "match": true,
+          "setHash": "736bfaf3df44416e886e25f33cb4ebaaf01cfb2cb9a345c1e9543308346e877e"
+        },
+        {
+          "windowKcal": 2,
+          "count": 51,
+          "match": true,
+          "setHash": "7f2a5e893e2f030d74e7dab3640222670d7d1f21908e6d1f0b1204718fa90b2b"
+        }
+      ]
+    },
+    {
+      "row": 21654,
+      "mfeHash": "d3fc45af95ecc660d56c268b46666074e188138972043cf1bce1b014a2787424",
+      "sensitivity": 0.5,
+      "precision": 0.3,
+      "f1": 0.375,
+      "distance": 10,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 9,
+          "match": false,
+          "setHash": "b960794ee1e79c5bdccb7d56c4bb2b038d43051c05191307434875b7f596bf1e"
+        },
+        {
+          "windowKcal": 2,
+          "count": 31,
+          "match": false,
+          "setHash": "0787bea84e48da2cf2bc04ba537058e926f4c117b828842c30becea27a621328"
+        }
+      ]
+    },
+    {
+      "row": 20494,
+      "mfeHash": "aea3d02b25304535e26417407f4b8025d9fb08b317f0e7c49e225c50fd8bd2d4",
+      "sensitivity": 0.875,
+      "precision": 0.875,
+      "f1": 0.875,
+      "distance": 2,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 8,
+          "match": false,
+          "setHash": "b6569bd9ad5402fde84acf8b08d1fb9d76ff663eac0b53a2385ca915c2aece90"
+        },
+        {
+          "windowKcal": 2,
+          "count": 29,
+          "match": false,
+          "setHash": "7294966f9ba115ea1a197d5ebd44b2f196bfd1e9b51d97cbbd795c96b571a3b9"
+        }
+      ]
+    },
+    {
+      "row": 129,
+      "mfeHash": "00e16e025c2fa2e6f1c272095d96c93ad33a78e8b72e6c3e0c182ecb7b3fed07",
+      "sensitivity": 0,
+      "precision": 0,
+      "f1": 0,
+      "distance": 13,
+      "exact": 0,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 10,
+          "match": true,
+          "setHash": "f583269124314b472425a3486111582af605a160679b46a887667d7f71523010"
+        },
+        {
+          "windowKcal": 2,
+          "count": 44,
+          "match": true,
+          "setHash": "c38e06dbd12263fddf994b2df411757b7362853303876d8c28b7c64f22670339"
+        }
+      ]
+    },
+    {
+      "row": 15012,
+      "mfeHash": "a490c022f10376d126f062944ef25e890fafaba43f4c79cc4010b133bbec1090",
+      "sensitivity": 1,
+      "precision": 0.8333333333333334,
+      "f1": 0.9090909090909091,
+      "distance": 1,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 5,
+          "match": false,
+          "setHash": "e62ecbe032e0ea7884b313e6402b905cb40ad4ae68e59c260f299430ab894242"
+        },
+        {
+          "windowKcal": 2,
+          "count": 44,
+          "match": true,
+          "setHash": "aea75a50975230b446e8df0983af076159acf2e7d1136f631e57e344f6e4c143"
+        }
+      ]
+    },
+    {
+      "row": 5929,
+      "mfeHash": "a36cc506918055c1a7ab991b703c14731f7a7bb8b97c21a6040c48e6454efed3",
+      "sensitivity": 1,
+      "precision": 0.8,
+      "f1": 0.8888888888888888,
+      "distance": 1,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 7,
+          "match": true,
+          "setHash": "5562144d0ad150b2f0c5d72e3f2e29f6357f31d410d63a0f730181c88f8d2f4a"
+        },
+        {
+          "windowKcal": 2,
+          "count": 57,
+          "match": true,
+          "setHash": "e8b1697e6c9e2db57b20ecabe099cb43646057a2fee0f5155688bb55ec1f4f1f"
+        }
+      ]
+    },
+    {
+      "row": 11709,
+      "mfeHash": "7286959fab3fea03e4022a6cd1c96ffde512ca0cdb003823b8758f0ea0bf1f62",
+      "sensitivity": 0,
+      "precision": 0,
+      "f1": 0,
+      "distance": 15,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 17,
+          "match": true,
+          "setHash": "d5146f4dfc719d5baf15e62522736244851b99f5302987bc963b1bbf011d9ce8"
+        },
+        {
+          "windowKcal": 2,
+          "count": 111,
+          "match": true,
+          "setHash": "73520ae3d8b056e73b6fa10d07d8b045a789b7fb2ff7868fcc635d8797e6c7f3"
+        }
+      ]
+    },
+    {
+      "row": 15477,
+      "mfeHash": "0f5dd6a4078f1c2775444dbd143f07b62d8c3d526854705c99929bbcca352d43",
+      "sensitivity": 1,
+      "precision": 1,
+      "f1": 1,
+      "distance": 0,
+      "exact": 1,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 13,
+          "match": true,
+          "setHash": "994079b05017a793f98dfbff3f048735babae979c1f92840ca69da1c877d6cdf"
+        },
+        {
+          "windowKcal": 2,
+          "count": 106,
+          "match": true,
+          "setHash": "df37c4ea78b5df05bccf98bf5a916323dd0105d5c38b394d76ab9a86cec64d0d"
+        }
+      ]
+    },
+    {
+      "row": 22776,
+      "mfeHash": "0fc458beb06749dac46f20e2fb2d70538936e8a4c608791d6ce8512bf36e4857",
+      "sensitivity": 1,
+      "precision": 0.6,
+      "f1": 0.75,
+      "distance": 2,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 11,
+          "match": true,
+          "setHash": "7c11b1a79ab1163eb9ad1f8a0b8d276b79fe77dbcdd53fce02cb9f48bddfa211"
+        },
+        {
+          "windowKcal": 2,
+          "count": 96,
+          "match": true,
+          "setHash": "ae8797cbeffe5dd824426f81b7644451886fddf6601a05aa3ac4004486352bec"
+        }
+      ]
+    },
+    {
+      "row": 19946,
+      "mfeHash": "e30c767dfb3736f24abc1881524ee335ffcf46e0896a832e79206b57a3109be0",
+      "sensitivity": 0.42857142857142855,
+      "precision": 0.5,
+      "f1": 0.46153846153846156,
+      "distance": 7,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 20,
+          "match": true,
+          "setHash": "699ccb29480795d7f509d0ac0d1d552385cad989bd05c7699ae9d3b49f7ceebc"
+        },
+        {
+          "windowKcal": 2,
+          "count": 109,
+          "match": true,
+          "setHash": "ee71428003aba1a743fb1b313bd239f849dac5aa088681570e95957e09010bb5"
+        }
+      ]
+    },
+    {
+      "row": 10454,
+      "mfeHash": "b43514fd25cd940b30ef951c92464ea5c068dc3b86d01c81b2788b63855a4127",
+      "sensitivity": 1,
+      "precision": 0.2727272727272727,
+      "f1": 0.42857142857142855,
+      "distance": 8,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 2,
+          "match": false,
+          "setHash": "b5a5c62a2f16f77258d2cc87544b4dcb04c4f61d9ba35a1752ce44d5470b8485"
+        },
+        {
+          "windowKcal": 2,
+          "count": 11,
+          "match": false,
+          "setHash": "24ace47258a9622b347e02f9ea1fc13cbc6affa7b12fa234c645fa08f97579d3"
+        }
+      ]
+    },
+    {
+      "row": 5959,
+      "mfeHash": "2820d72d8ffd08153d9e73e641d9f6b380c98b5b36a76d03fdc18634e05d606c",
+      "sensitivity": 1,
+      "precision": 0.5714285714285714,
+      "f1": 0.7272727272727273,
+      "distance": 3,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 6,
+          "match": false,
+          "setHash": "36d086ae80ef11e485da8e8be773cf36f5dd81b89e8b663d8a46335b39fdd6b7"
+        },
+        {
+          "windowKcal": 2,
+          "count": 54,
+          "match": true,
+          "setHash": "358fc1ad456a991770a1369a3bc5f9c9f24fdc3e20a0c35d3c5ddde50dd9f81f"
+        }
+      ]
+    },
+    {
+      "row": 11555,
+      "mfeHash": "81f340b9e28e1f0675fc7373bd4c87523750c08b787cefd30c26f1b96a3aeba0",
+      "sensitivity": 1,
+      "precision": 1,
+      "f1": 1,
+      "distance": 0,
+      "exact": 1,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 11,
+          "match": true,
+          "setHash": "73c38ef3be5f39f2c4ba13cedcd32f8062f2b45ee6b22f096fd4ccef927863c6"
+        },
+        {
+          "windowKcal": 2,
+          "count": 82,
+          "match": true,
+          "setHash": "24cf7c91b2b96c8867a41bd05327117dea72a86b889fa13ab69f7acd626fd20c"
+        }
+      ]
+    },
+    {
+      "row": 10391,
+      "mfeHash": "65f2aa243940a17ed3b8226b6b53c4a7a0d512f591c2f288dfd91fdce9f0abe9",
+      "sensitivity": 1,
+      "precision": 0.6666666666666666,
+      "f1": 0.8,
+      "distance": 2,
+      "exact": 0,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 9,
+          "match": true,
+          "setHash": "891e30e832546c11b5e363bd38f1a8e2a3e6701841b00ca44864dab08804ef98"
+        },
+        {
+          "windowKcal": 2,
+          "count": 33,
+          "match": true,
+          "setHash": "6c7ab28e48b95b7536ac58a38db39402922fdd06c0add663822184cb7fc764d7"
+        }
+      ]
+    },
+    {
+      "row": 18193,
+      "mfeHash": "84ff0547f2eb86ddff0842dd85411101e2ca67da0b58e1455386a4c7ed71978c",
+      "sensitivity": 0,
+      "precision": 0,
+      "f1": 0,
+      "distance": 11,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 22,
+          "match": false,
+          "setHash": "38da62b38ead6f1eed70af2a921061af70e6007dbb7e06dbb25c0dda078d0e60"
+        },
+        {
+          "windowKcal": 2,
+          "count": 121,
+          "match": false,
+          "setHash": "645d13181e294ead5076cd3a1cda69955be8e26164103be0c1d60e6c567e92c7"
+        }
+      ]
+    },
+    {
+      "row": 1157,
+      "mfeHash": "67a87d7f33b19002481134ed07a3e25526ac6dbef2708fe84a12eb1de011a74d",
+      "sensitivity": 0,
+      "precision": 0,
+      "f1": 0,
+      "distance": 8,
+      "exact": 0,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 14,
+          "match": true,
+          "setHash": "70bc0daeb1e17ee72cff8d8034c8393c5b1c0f232784f36939596f696dc10b9a"
+        },
+        {
+          "windowKcal": 2,
+          "count": 94,
+          "match": true,
+          "setHash": "fe7292183413035ea037367beb41ae030c37269612ca03da96fce787145166aa"
+        }
+      ]
+    },
+    {
+      "row": 11806,
+      "mfeHash": "46a86c1c6bafcde3f13c7c991206f293dbe6ce533ef92471dfa51478776d1a14",
+      "sensitivity": 0.5,
+      "precision": 0.3333333333333333,
+      "f1": 0.4,
+      "distance": 6,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 16,
+          "match": false,
+          "setHash": "df2905b2265b63c56e5978cdd5ec774d63d0e354fd806ba16d0375356a90db48"
+        },
+        {
+          "windowKcal": 2,
+          "count": 91,
+          "match": false,
+          "setHash": "03d630cf2260604c7c356cc678dc4e4d93c510de7cb065f420c478d1b01cb23e"
+        }
+      ]
+    },
+    {
+      "row": 7792,
+      "mfeHash": "4557decb25afa0ba29c04e7343cea4024af8eb2491dba2e27e53986ed426f946",
+      "sensitivity": 1,
+      "precision": 0.8571428571428571,
+      "f1": 0.9230769230769231,
+      "distance": 1,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 8,
+          "match": true,
+          "setHash": "28262282e6028aa3ff858be01d3735e744be29eafd1a9f830c0f847950b87294"
+        },
+        {
+          "windowKcal": 2,
+          "count": 42,
+          "match": true,
+          "setHash": "013e2dbe123c24e393cb01d373eee18bc92175bacb7950c0b0d676227c0fe7fe"
+        }
+      ]
+    },
+    {
+      "row": 17471,
+      "mfeHash": "55d71f891e9c2a8fc4d6970eedf9a23fd58c38403ac6a78e5e0200e70c49e1da",
+      "sensitivity": 0.5,
+      "precision": 0.2,
+      "f1": 0.2857142857142857,
+      "distance": 10,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 14,
+          "match": false,
+          "setHash": "f605235dd06c2867743ebb81d4c6ab2280dfd772a158cf198f6f330f6463dfec"
+        },
+        {
+          "windowKcal": 2,
+          "count": 50,
+          "match": false,
+          "setHash": "f174faa76b1a737d6b68edd1ccb055d49499c43265bdc297bded9c4cc49a72f3"
+        }
+      ]
+    },
+    {
+      "row": 3280,
+      "mfeHash": "59c1572c781da40284b469a9944e1dee3af978b2295426df5c4537effdd57fea",
+      "sensitivity": 1,
+      "precision": 0.6666666666666666,
+      "f1": 0.8,
+      "distance": 3,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 1,
+          "match": false,
+          "setHash": "59c1572c781da40284b469a9944e1dee3af978b2295426df5c4537effdd57fea"
+        },
+        {
+          "windowKcal": 2,
+          "count": 16,
+          "match": true,
+          "setHash": "4e56f76d0a395d2170630a0b8d0cf36a03eb18dd3fe5e2977bb5e4a42b499bc2"
+        }
+      ]
+    },
+    {
+      "row": 15063,
+      "mfeHash": "33c5091adaebec354f700b0a864c6d61edec6d755099d8d0a0589dbc9d494a18",
+      "sensitivity": 0.6666666666666666,
+      "precision": 0.4,
+      "f1": 0.5,
+      "distance": 8,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 7,
+          "match": true,
+          "setHash": "cbd974ce3d7cb04e617931c5fe4287db708e66087149c3e601ad42fba45b2454"
+        },
+        {
+          "windowKcal": 2,
+          "count": 30,
+          "match": true,
+          "setHash": "087b1ec4a937e820435029da2c3303c21f00c04a5c83176a5c4645521e16b501"
+        }
+      ]
+    },
+    {
+      "row": 15567,
+      "mfeHash": "64219e1440676e66debd2af1fe4a1052cd33a4040f8da2e173cfef8b968b9d14",
+      "sensitivity": 0,
+      "precision": 0,
+      "f1": 0,
+      "distance": 14,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 12,
+          "match": false,
+          "setHash": "e06fc8c427a621722a17cdd2a5c77066e3dffbfde5c9ee30bc08db97fa872f3d"
+        },
+        {
+          "windowKcal": 2,
+          "count": 65,
+          "match": true,
+          "setHash": "980dc006096ee686286a5eaf66fc1da81fd316a2aebacca6da7f0131655bfe7e"
+        }
+      ]
+    },
+    {
+      "row": 7059,
+      "mfeHash": "110a6b3a2b41f9c5102576785c779d42f1bbc85ddf596d64be3fb343a6a8bc57",
+      "sensitivity": 1,
+      "precision": 0.5,
+      "f1": 0.6666666666666666,
+      "distance": 3,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 11,
+          "match": true,
+          "setHash": "ed77b2a81ae6e15fda7952036e4b418c6a28db495dd89823f15ba147352c7744"
+        },
+        {
+          "windowKcal": 2,
+          "count": 49,
+          "match": true,
+          "setHash": "6ceb1354e4b4603edd3e52d1f0aa09268c43f068d129bde1a48cd22d0970e72a"
+        }
+      ]
+    },
+    {
+      "row": 9625,
+      "mfeHash": "250f0f28b5b689228138dc32fb830bebc3bc2103801804c96799fe734c100320",
+      "sensitivity": 0.625,
+      "precision": 0.625,
+      "f1": 0.625,
+      "distance": 6,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 3,
+          "match": false,
+          "setHash": "e35b48fad8a1eb5e2a925031a3e30b7fdb8e0a8a06f0946be1afa54746f03bb0"
+        },
+        {
+          "windowKcal": 2,
+          "count": 13,
+          "match": true,
+          "setHash": "01f048c6ce19fca7ac8a724f59be2a1d32e848684b1582996195d8edc424be82"
+        }
+      ]
+    },
+    {
+      "row": 19232,
+      "mfeHash": "bf678a59969f2766190532f35272becf096612deb2730af48356b0cd918886dd",
+      "sensitivity": 0,
+      "precision": 0,
+      "f1": 0,
+      "distance": 15,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 9,
+          "match": false,
+          "setHash": "769c981d21b1b847c3e321cd973d8f3a1cc02efd42b549f8b11fe0f0748d4340"
+        },
+        {
+          "windowKcal": 2,
+          "count": 47,
+          "match": false,
+          "setHash": "7c506bb581a8e7153d4fac788874401d3fbf9e73a006e8c92068b36e630da6d5"
+        }
+      ]
+    },
+    {
+      "row": 13341,
+      "mfeHash": "a36cc506918055c1a7ab991b703c14731f7a7bb8b97c21a6040c48e6454efed3",
+      "sensitivity": 1,
+      "precision": 0.8,
+      "f1": 0.8888888888888888,
+      "distance": 1,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 23,
+          "match": true,
+          "setHash": "9db29d6e7ef1b04f8f65cb57e0c77124102261fd438dfeab3f8872664d1af07a"
+        },
+        {
+          "windowKcal": 2,
+          "count": 123,
+          "match": true,
+          "setHash": "8928582b16c58cdf2c1e1f3006c0df7af7030ea247cf00974b288e69f10679d9"
+        }
+      ]
+    },
+    {
+      "row": 8892,
+      "mfeHash": "a7e74e7f6ab5f8aecffdae2bdca03ea792ddd1e3bb8d325a4942cca733ab30df",
+      "sensitivity": 1,
+      "precision": 0.6,
+      "f1": 0.75,
+      "distance": 2,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 22,
+          "match": true,
+          "setHash": "950f56ed35b2418ebc75d6b39bc63f3b7c8d1a7d305bb1e55e6cafc4ce824367"
+        },
+        {
+          "windowKcal": 2,
+          "count": 123,
+          "match": true,
+          "setHash": "063ea5b3f8a6e4504ec595409bc4727ed8bc20f9f03511e4eb021c710a384816"
+        }
+      ]
+    },
+    {
+      "row": 676,
+      "mfeHash": "46a86c1c6bafcde3f13c7c991206f293dbe6ce533ef92471dfa51478776d1a14",
+      "sensitivity": 0.4,
+      "precision": 0.3333333333333333,
+      "f1": 0.36363636363636365,
+      "distance": 7,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 7,
+          "match": false,
+          "setHash": "fc02b4b0fe2a1af4cb0529fe39f3cba0e84b3b773b09f8ec53d48366534cddbb"
+        },
+        {
+          "windowKcal": 2,
+          "count": 43,
+          "match": false,
+          "setHash": "a1d8c7ae6505fe360fc3e093767e1d27725aa26e708986e8e0659f8e3ceccd22"
+        }
+      ]
+    },
+    {
+      "row": 15561,
+      "mfeHash": "7ae950151566e34cface9c769fe9327079aee01aab2b740442d58fb28a521257",
+      "sensitivity": 0,
+      "precision": 0,
+      "f1": 0,
+      "distance": 17,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 13,
+          "match": false,
+          "setHash": "7bef5ae6df96f4634d8b3ce13a98160d38619c88379834d963490d4a8afff5c5"
+        },
+        {
+          "windowKcal": 2,
+          "count": 37,
+          "match": false,
+          "setHash": "fd9a204ba58b7e8fa0ef0e13f54d123001fae538376930e8d4dd5e1e3c9a33ae"
+        }
+      ]
+    },
+    {
+      "row": 16007,
+      "mfeHash": "1c8fb389170d1d9ba9f6676c7cdfd496751e111e66c91ef1a69c438dfa4fbfb2",
+      "sensitivity": 1,
+      "precision": 0.5,
+      "f1": 0.6666666666666666,
+      "distance": 4,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 7,
+          "match": true,
+          "setHash": "affd7863ead9c61a21b3f57122f7c2d8ac3af1c4f9247f02bae9174633637e71"
+        },
+        {
+          "windowKcal": 2,
+          "count": 32,
+          "match": true,
+          "setHash": "76cf55d8822497b39e7ee90c89f135315bdc5ddc72192eb46b7ba8cacda52dd7"
+        }
+      ]
+    },
+    {
+      "row": 5948,
+      "mfeHash": "fa7da277c535a225ade339251aa69954d39dbd05a42f77e23d167606767d2603",
+      "sensitivity": 1,
+      "precision": 1,
+      "f1": 1,
+      "distance": 0,
+      "exact": 1,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 2,
+          "match": true,
+          "setHash": "7a58319c76a8fea87cf17ca9a2731c20d4c4c7baa6d8d8339fe69e9979f1139e"
+        },
+        {
+          "windowKcal": 2,
+          "count": 15,
+          "match": true,
+          "setHash": "faa08b8c1785d70b505bc973d3b4d96a572857a86c26922c5433be887c416a12"
+        }
+      ]
+    },
+    {
+      "row": 7909,
+      "mfeHash": "9ddcbf171f573363860071af29bf1ee0ee37424d51674b0e57fc68d0748fa979",
+      "sensitivity": 0,
+      "precision": 0,
+      "f1": 0,
+      "distance": 10,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 2,
+          "match": false,
+          "setHash": "9d448f733b11a88f1a7e6e65de63c1bd639ae0d21a7e898853787503031bea5c"
+        },
+        {
+          "windowKcal": 2,
+          "count": 32,
+          "match": false,
+          "setHash": "7814c52003663458dc77fe913a2b3eb094ca134132734be6ffdb0a738e41db41"
+        }
+      ]
+    },
+    {
+      "row": 22345,
+      "mfeHash": "d822b0b879984ba1e3b8bf9e22ed5d2f7ce2634617268753b99cdb8932132700",
+      "sensitivity": 1,
+      "precision": 1,
+      "f1": 1,
+      "distance": 0,
+      "exact": 1,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 18,
+          "match": true,
+          "setHash": "26e5e83616debdb461a61da33fac8c4b9145c8cafdfffc9a14649bc32fc8bfbb"
+        },
+        {
+          "windowKcal": 2,
+          "count": 71,
+          "match": true,
+          "setHash": "6baef5251a2cc967d4550e7ffe0f63fa684d505d6ff68b376b5d5e072398697d"
+        }
+      ]
+    },
+    {
+      "row": 16104,
+      "mfeHash": "036b67be1039e37f29f9e3431e194854a75a5e18c5f5f24f1dfe0a5b3bee8f69",
+      "sensitivity": 0.6,
+      "precision": 0.375,
+      "f1": 0.46153846153846156,
+      "distance": 7,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 8,
+          "match": false,
+          "setHash": "244e21c5bb122641a16c1023ec255e26785157a38d4ba5abfd47793feed6e056"
+        },
+        {
+          "windowKcal": 2,
+          "count": 32,
+          "match": false,
+          "setHash": "fd4f625fe9d6e401efb207555cc80b2070bec4ca7727ade56f28aa8d69508d79"
+        }
+      ]
+    },
+    {
+      "row": 21686,
+      "mfeHash": "3640b0681ff91bea3e048f8b35bf41e6dfcb25031c2bc250317f38999004b83e",
+      "sensitivity": 1,
+      "precision": 0.625,
+      "f1": 0.7692307692307693,
+      "distance": 3,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 1,
+          "match": false,
+          "setHash": "3640b0681ff91bea3e048f8b35bf41e6dfcb25031c2bc250317f38999004b83e"
+        },
+        {
+          "windowKcal": 2,
+          "count": 9,
+          "match": false,
+          "setHash": "cd2ce63ecd701a4bfe9cfbb17f480427a3951555b8d3ff8a7ac8033237056652"
+        }
+      ]
+    },
+    {
+      "row": 20173,
+      "mfeHash": "6a067ee02f0e990383c5fcc6c39a9a131ab4645f3e05b4db3c4c30dd2461c6c8",
+      "sensitivity": 0,
+      "precision": 0,
+      "f1": 0,
+      "distance": 10,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 9,
+          "match": false,
+          "setHash": "85f7d53d58f5c3f39fb0f43248f5d4eda3e0a51fa686262e86a06896c7e5021d"
+        },
+        {
+          "windowKcal": 2,
+          "count": 25,
+          "match": false,
+          "setHash": "076a52d47e1ce34173c365259073f6e703156ec06ba1f459674d0195ca542431"
+        }
+      ]
+    },
+    {
+      "row": 13772,
+      "mfeHash": "27758b7de124c6a57afe80570d7fb62a8bbab6020c8cb4dc38ba472fadfe23dd",
+      "sensitivity": 0,
+      "precision": 0,
+      "f1": 0,
+      "distance": 13,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 8,
+          "match": false,
+          "setHash": "c9f9ef9645127c7901c3c227117d56bdb997973c9b90bf44c81f7d96d470925d"
+        },
+        {
+          "windowKcal": 2,
+          "count": 27,
+          "match": false,
+          "setHash": "bc236e4c327cf3d2a3c3fe7b5f743b01d56fbaf58b690b8d437d5941c5ea1c9a"
+        }
+      ]
+    },
+    {
+      "row": 17437,
+      "mfeHash": "63f7796375d44bc01b4d8cb344230de3d1efa4215b1d15a8d7b74dcf4733acaf",
+      "sensitivity": 0.6,
+      "precision": 0.6,
+      "f1": 0.6,
+      "distance": 4,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 17,
+          "match": false,
+          "setHash": "77b2c6d584f359f3fe56a8cd2774bbc4d9108062147a40701128cd9adb6fa8ea"
+        },
+        {
+          "windowKcal": 2,
+          "count": 101,
+          "match": false,
+          "setHash": "038712687e3f00d3dc873da1fceebda6d39cd779b03ed832a30b63a648845d8d"
+        }
+      ]
+    },
+    {
+      "row": 826,
+      "mfeHash": "63f7796375d44bc01b4d8cb344230de3d1efa4215b1d15a8d7b74dcf4733acaf",
+      "sensitivity": 1,
+      "precision": 0.8,
+      "f1": 0.8888888888888888,
+      "distance": 1,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 11,
+          "match": true,
+          "setHash": "552eb04c491300203ffa8a76e0b79d7ca69f70c7694a9649d48b12a929f00db1"
+        },
+        {
+          "windowKcal": 2,
+          "count": 37,
+          "match": true,
+          "setHash": "d6ba3fa881dd007d80ffacb4d569a13d13742060cbaca09b7a440c532b1bb0ee"
+        }
+      ]
+    },
+    {
+      "row": 678,
+      "mfeHash": "4c2c09dea66a257d84e5208f092cbb13705568a3c65a513709a71fba96b41388",
+      "sensitivity": 1,
+      "precision": 0.75,
+      "f1": 0.8571428571428571,
+      "distance": 2,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 12,
+          "match": true,
+          "setHash": "7fa42abc5118984038f16d10593576cc74446c5fb8514381723d12d1a30545f9"
+        },
+        {
+          "windowKcal": 2,
+          "count": 58,
+          "match": true,
+          "setHash": "542524999f383f50c7be2f5a0d9ad3d335c61e708af00231d4285b256464143e"
+        }
+      ]
+    },
+    {
+      "row": 6092,
+      "mfeHash": "ed4ac52dc5be2425597269dcc832443ec135f518f823ceb01cbaba4455d2fe72",
+      "sensitivity": 0.375,
+      "precision": 0.375,
+      "f1": 0.375,
+      "distance": 10,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 5,
+          "match": false,
+          "setHash": "86e037f946f048a10d8cf4d9f4540bf1fb197ef37cbd5a0d66ffd4b101e7141f"
+        },
+        {
+          "windowKcal": 2,
+          "count": 38,
+          "match": true,
+          "setHash": "b3ad63bb6a6d7d7220a1cf258ca28fd01b4557d6c1f660ea06a99b62948779a3"
+        }
+      ]
+    },
+    {
+      "row": 13467,
+      "mfeHash": "dcb66683a4d5c147213858ed65b77da8bca51de3735a197f913b39d5bf1713fb",
+      "sensitivity": 1,
+      "precision": 1,
+      "f1": 1,
+      "distance": 0,
+      "exact": 1,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 16,
+          "match": true,
+          "setHash": "c61542bdf229d389ea7bff2434ad126e7019cafc2a6b012f619786a2eca4f334"
+        },
+        {
+          "windowKcal": 2,
+          "count": 79,
+          "match": true,
+          "setHash": "4284da6f79b090e083a8bd1862afb4ee7034b51b7eafc69c2a6e3ba127fa398e"
+        }
+      ]
+    },
+    {
+      "row": 1913,
+      "mfeHash": "32e44eeee20eaf127c2c6c3cb426e4dbf3c1feb79d2c2c2316beaf8cc88ac212",
+      "sensitivity": 1,
+      "precision": 0.7142857142857143,
+      "f1": 0.8333333333333334,
+      "distance": 2,
+      "exact": 0,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 5,
+          "match": true,
+          "setHash": "eeb7fe499cbcb6fe86b711533f135fd3881b0fb7e7c008456245435fb09ac654"
+        },
+        {
+          "windowKcal": 2,
+          "count": 21,
+          "match": true,
+          "setHash": "567901016d3cb7a2bc0dc0acc6554931780fa33a76dda85df91d2b45ec00fe54"
+        }
+      ]
+    },
+    {
+      "row": 4919,
+      "mfeHash": "5a25a177c838f62154d8f1c0e509a1419fff572dc248a6e4d77186f1908460bd",
+      "sensitivity": 1,
+      "precision": 1,
+      "f1": 1,
+      "distance": 0,
+      "exact": 1,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 6,
+          "match": true,
+          "setHash": "5742c8a4db404021e32d53810c2f8ad9aa40b6ae46f43ecd0fe20fcaec6ffcb6"
+        },
+        {
+          "windowKcal": 2,
+          "count": 77,
+          "match": true,
+          "setHash": "2cb989004c30d6ea45505e4ecf783ba327bffbd9089a7b493efad93f21677a9f"
+        }
+      ]
+    },
+    {
+      "row": 11432,
+      "mfeHash": "63bc71ad45879feb0adbf8469453265ea4bf30988c552f961cadee0437d209fb",
+      "sensitivity": 1,
+      "precision": 0.8571428571428571,
+      "f1": 0.9230769230769231,
+      "distance": 1,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 14,
+          "match": true,
+          "setHash": "b2a791b4f157e91fca2e7ec62d8013cabad8cd3e357cc9c4547376f3a2d15ba6"
+        },
+        {
+          "windowKcal": 2,
+          "count": 83,
+          "match": true,
+          "setHash": "bb0c3fd7b773be2a3621d6fd38540679991af9ba299324cc7fe86e97ccae0ea7"
+        }
+      ]
+    },
+    {
+      "row": 16445,
+      "mfeHash": "adba8461b0a4be9a7b5a69544a36c80786fce3c864c0e6bf28ba702a69269ce9",
+      "sensitivity": 0,
+      "precision": 0,
+      "f1": 0,
+      "distance": 18,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 5,
+          "match": false,
+          "setHash": "02183b4daa84dee1c859f157007162d38e782a2bda044b06d916ddb73c67f122"
+        },
+        {
+          "windowKcal": 2,
+          "count": 50,
+          "match": true,
+          "setHash": "8dce1d087d7e3fdff5bfad56d12464759564e56f0195d3b306eeefd4891cd8c4"
+        }
+      ]
+    },
+    {
+      "row": 7338,
+      "mfeHash": "a0d01648f3c748c3ea4a8fe7e6cee886608fbbf602e7a45903399cf8f4da3e73",
+      "sensitivity": 1,
+      "precision": 0.8888888888888888,
+      "f1": 0.9411764705882353,
+      "distance": 1,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 11,
+          "match": false,
+          "setHash": "451085842a07aed1b8e0709954e8c301d88469656ce4501149918cf6d2d4b42c"
+        },
+        {
+          "windowKcal": 2,
+          "count": 60,
+          "match": true,
+          "setHash": "0e5dd0c785c765e88c2e29b52370d96b0b9c4193aba7b26412d93de8a40c5bac"
+        }
+      ]
+    },
+    {
+      "row": 3195,
+      "mfeHash": "13374decca3f548231037306e3fcf79a92121f3a48b9945b147320e060763596",
+      "sensitivity": 0.8,
+      "precision": 1,
+      "f1": 0.8888888888888888,
+      "distance": 2,
+      "exact": 0,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 3,
+          "match": true,
+          "setHash": "8b1a0f55cd746c91a39db52713926ecc82770cbb47bbfd0c541103a5d0cf7ae8"
+        },
+        {
+          "windowKcal": 2,
+          "count": 18,
+          "match": true,
+          "setHash": "0beeac74028a4a5db8834e851d5955b8705fb96f2829bc231f301f1a75c42958"
+        }
+      ]
+    },
+    {
+      "row": 18896,
+      "mfeHash": "4de7961864afe3f4d16c6553fc6b235be67a508bacb97e9fa4e565a584e2b6d8",
+      "sensitivity": 0.4,
+      "precision": 0.4,
+      "f1": 0.4,
+      "distance": 6,
+      "exact": 0,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 3,
+          "match": true,
+          "setHash": "3b089fff3600ee0657b68a34e5e87950490181b927f2a3f15c68045395a8b0a0"
+        },
+        {
+          "windowKcal": 2,
+          "count": 31,
+          "match": true,
+          "setHash": "14b06974ec384e4c6773540031517ef23c7e8e9a2bca495e3d41f943a9ac3092"
+        }
+      ]
+    },
+    {
+      "row": 20493,
+      "mfeHash": "42e3e79b710db7200050f811d6ffb64e4f9c81564d2ad456f56dd38ba9d8f208",
+      "sensitivity": 1,
+      "precision": 0.4,
+      "f1": 0.5714285714285714,
+      "distance": 3,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 7,
+          "match": false,
+          "setHash": "6835e9579cc62130398db5715b123edd2403c0de82e31d6367cb61e18c4fcc07"
+        },
+        {
+          "windowKcal": 2,
+          "count": 19,
+          "match": true,
+          "setHash": "37ed422f9e727a66c3242b310652988922e8a43c8a108966185a1a488f7147e7"
+        }
+      ]
+    },
+    {
+      "row": 23597,
+      "mfeHash": "7bc807ee8f279cce4f9b79d90060da035843e7b9ebf1079f49bbbfeed8ca1aac",
+      "sensitivity": 0,
+      "precision": 0,
+      "f1": 0,
+      "distance": 16,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 4,
+          "match": false,
+          "setHash": "04e97ac1f517e60dce93f1beb6808099520521f2cd3b57076a5783c5ba375aaf"
+        },
+        {
+          "windowKcal": 2,
+          "count": 31,
+          "match": false,
+          "setHash": "3c403059be51b6fd0b657799f92fd672177247271b87099633465b81e16f02cd"
+        }
+      ]
+    },
+    {
+      "row": 6868,
+      "mfeHash": "a73e53b166c067989922cab76ed7ecb59ef7a1d3dee7c6f54f7277b05fbc2ddc",
+      "sensitivity": 0.6,
+      "precision": 0.6,
+      "f1": 0.6,
+      "distance": 4,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 14,
+          "match": true,
+          "setHash": "04509dc7abe3ae1757bd44dadaf7f0854f34f30d681618a60c8330c7b326709a"
+        },
+        {
+          "windowKcal": 2,
+          "count": 106,
+          "match": true,
+          "setHash": "f562e2faa9365a63b8a8f3b1c8ae0807bc5a5d7d7ae2d3c1d36363231716aea9"
+        }
+      ]
+    },
+    {
+      "row": 1520,
+      "mfeHash": "4bccc880e1ac86ba0a76f3e0606671391c63aef0bd7b62b193f3ba6276579099",
+      "sensitivity": 0,
+      "precision": 0,
+      "f1": 0,
+      "distance": 15,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 1,
+          "match": false,
+          "setHash": "4bccc880e1ac86ba0a76f3e0606671391c63aef0bd7b62b193f3ba6276579099"
+        },
+        {
+          "windowKcal": 2,
+          "count": 6,
+          "match": false,
+          "setHash": "783cce945c22050c4357ea073f504d51212eef6d7d9c3e26977dd7a9edcf93da"
+        }
+      ]
+    },
+    {
+      "row": 11299,
+      "mfeHash": "7af8d64ee44a8b5ae5663bc2ded165adb3edd0431a5da5bca385e4371031d6f0",
+      "sensitivity": 1,
+      "precision": 0.8181818181818182,
+      "f1": 0.9,
+      "distance": 2,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 4,
+          "match": false,
+          "setHash": "4dee6605cf1af893400896eea0cd79a1c27f93f91d15182d69e612147f02630b"
+        },
+        {
+          "windowKcal": 2,
+          "count": 7,
+          "match": false,
+          "setHash": "5da70f514036bc3e7648803cd826a8da362725b50d63de0bd617b433493ee887"
+        }
+      ]
+    },
+    {
+      "row": 3502,
+      "mfeHash": "e3eedfd87ba4fe0ba2261d26174b5f532ee2ada6b921e5672b4455ac6a5be533",
+      "sensitivity": 0,
+      "precision": 0,
+      "f1": 0,
+      "distance": 14,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 2,
+          "match": false,
+          "setHash": "ad763119447e7bd26881a83287d7dff936cd9c88ec624f8dca316b0a31b353bf"
+        },
+        {
+          "windowKcal": 2,
+          "count": 48,
+          "match": false,
+          "setHash": "86f52efe01103e4d88c501288bd56eea45d21cbf36d29d536eafac0e72b5ad04"
+        }
+      ]
+    },
+    {
+      "row": 6732,
+      "mfeHash": "1b3191f6ceef1889df5734e26e6fb67fabf631da453e2d822cb746f0acfb1181",
+      "sensitivity": 0.7777777777777778,
+      "precision": 1,
+      "f1": 0.875,
+      "distance": 2,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 5,
+          "match": false,
+          "setHash": "c4e8baf2084d0b35030eace9ca9e3bd2e20513b2ad8a37c8b8867ce58940a180"
+        },
+        {
+          "windowKcal": 2,
+          "count": 45,
+          "match": true,
+          "setHash": "518a03da2310531d2aa78fdaa9b3440b314de88a4964a5a4739eafea3f52caef"
+        }
+      ]
+    },
+    {
+      "row": 12891,
+      "mfeHash": "b10a4d715f4156c87b5ef3bee225c285e90880aa28b97c880289e940209f31d1",
+      "sensitivity": 0.7777777777777778,
+      "precision": 0.875,
+      "f1": 0.8235294117647058,
+      "distance": 3,
+      "exact": 0,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 3,
+          "match": true,
+          "setHash": "a9241854f5bced4a08c0bfc6d805f7d24e672d8605dd419a60939f9ebd88cd22"
+        },
+        {
+          "windowKcal": 2,
+          "count": 36,
+          "match": true,
+          "setHash": "7c5241b43102dd2cbc1d7b7639089eb9b26183c74e3150b8b9e03d08a8520cb2"
+        }
+      ]
+    },
+    {
+      "row": 5158,
+      "mfeHash": "d305771fdb77dc0588d57e73df3aa44e9db62a4acd4728ed9b06f8247cec513c",
+      "sensitivity": 0.75,
+      "precision": 0.42857142857142855,
+      "f1": 0.5454545454545454,
+      "distance": 5,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 10,
+          "match": false,
+          "setHash": "8d7436bf72a90438b564c726e1b276bf020b6d4aed16902f63d431f2314b1810"
+        },
+        {
+          "windowKcal": 2,
+          "count": 91,
+          "match": false,
+          "setHash": "083698bf4e77f1c24c4059f0b3fda5cd01539353f70bab431df3cc748058c738"
+        }
+      ]
+    },
+    {
+      "row": 12173,
+      "mfeHash": "aabf90aca5e5295f85095e0941fe74552ad7951770e4e2d8b1a1ecac05e75e72",
+      "sensitivity": 0.4,
+      "precision": 0.4,
+      "f1": 0.4,
+      "distance": 6,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 11,
+          "match": true,
+          "setHash": "b4acffaccd149d24f061f19c84b8c43ddcb49f2e1796df8b304a987c830dd7a7"
+        },
+        {
+          "windowKcal": 2,
+          "count": 67,
+          "match": true,
+          "setHash": "7f9cd49be1302a560671e37272e5a09f3f70270a1e6f86ca8f58f4b652be96a5"
+        }
+      ]
+    },
+    {
+      "row": 310,
+      "mfeHash": "c25cdaca369963136bf1d4a902a39bf77e0371e2874adfebe8c39ba55026dbff",
+      "sensitivity": 1,
+      "precision": 0.5555555555555556,
+      "f1": 0.7142857142857143,
+      "distance": 4,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 2,
+          "match": false,
+          "setHash": "04c60cb66f3dba361afa2e396ce07d9e3b7135168c686a126bf9d13f1ddcb251"
+        },
+        {
+          "windowKcal": 2,
+          "count": 8,
+          "match": false,
+          "setHash": "351a10384a5cc7844a572cdb1d3e085c2846d2bf21d0253289b9a1fd1f843019"
+        }
+      ]
+    },
+    {
+      "row": 1859,
+      "mfeHash": "0f77b0d60defb8ab31a74f3acb815184580607ceabf8bfc4b142ab7b9c128f47",
+      "sensitivity": 0,
+      "precision": 0,
+      "f1": 0,
+      "distance": 13,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 7,
+          "match": false,
+          "setHash": "1d9901872f7fa531f73e952a3f46670346b39d7e87dd6df38e59048cc92c766a"
+        },
+        {
+          "windowKcal": 2,
+          "count": 39,
+          "match": false,
+          "setHash": "395ec45f87ec38363b5dbad9ea2bdfd5344f102108789ca0384fda33870f5ba1"
+        }
+      ]
+    },
+    {
+      "row": 16021,
+      "mfeHash": "253f4c323ad2d67ccff40009634b81b28d5ad811d34043d0a2ffc6cf6df55ba8",
+      "sensitivity": 0.5,
+      "precision": 0.5,
+      "f1": 0.5,
+      "distance": 6,
+      "exact": 0,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 9,
+          "match": true,
+          "setHash": "09c7cec0ae9fc426cef05dd4fb3f908218cf43734353eb2861589448b3a166ad"
+        },
+        {
+          "windowKcal": 2,
+          "count": 71,
+          "match": true,
+          "setHash": "4d3a57c80806c05f9f8883ab714435ed52bdcee91381b9ceeda3c04a578f77bc"
+        }
+      ]
+    },
+    {
+      "row": 11035,
+      "mfeHash": "106da0193568ced312aff1f241d7e675410d47bd90e62bba39e2fa711f3c3cc2",
+      "sensitivity": 1,
+      "precision": 0.625,
+      "f1": 0.7692307692307693,
+      "distance": 3,
+      "exact": 0,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 12,
+          "match": true,
+          "setHash": "53731fd77a13efcc87f3310bb93d7b8f68c44b4594c43ec9bcd170d65954d3bc"
+        },
+        {
+          "windowKcal": 2,
+          "count": 53,
+          "match": true,
+          "setHash": "fc1db6eb631f23d24d9f966fa79ffe94c14739f5dfdbe632450a27331304440d"
+        }
+      ]
+    },
+    {
+      "row": 22362,
+      "mfeHash": "a73e53b166c067989922cab76ed7ecb59ef7a1d3dee7c6f54f7277b05fbc2ddc",
+      "sensitivity": 1,
+      "precision": 1,
+      "f1": 1,
+      "distance": 0,
+      "exact": 1,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 5,
+          "match": true,
+          "setHash": "8ef5146ce39e14b277e79c5004dc0a6c3d5d27a85dc85915602ba658305af045"
+        },
+        {
+          "windowKcal": 2,
+          "count": 26,
+          "match": true,
+          "setHash": "ece9a0cf8b9c6eafa5ab12f5d36e8bcb1730ab4396404b1d395d129aad1781fa"
+        }
+      ]
+    },
+    {
+      "row": 16352,
+      "mfeHash": "fef41eb3395eee2e6c9bdc1b8f56e789c11af46e62f9702b94b6b86d6f750729",
+      "sensitivity": 0,
+      "precision": 0,
+      "f1": 0,
+      "distance": 12,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 27,
+          "match": false,
+          "setHash": "a16acd37f5f5df7e6cbf9e37decec5f3f29c1a69cef7f33eb69876d8791fc101"
+        },
+        {
+          "windowKcal": 2,
+          "count": 86,
+          "match": true,
+          "setHash": "5907dcc7e2a2e5676856500238f20b440f0ab47345c8a4ea232ec569fdeea846"
+        }
+      ]
+    },
+    {
+      "row": 3914,
+      "mfeHash": "3d4c461faa4fa9e9a7114471c7741a7b529a3820c9ec53a674f6c3eaebb72595",
+      "sensitivity": 1,
+      "precision": 0.9,
+      "f1": 0.9473684210526315,
+      "distance": 1,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 6,
+          "match": false,
+          "setHash": "e6dfa2f0901877cb6d4d3f42545af3f438f22ee9164dbb186e1fabf2abdf2845"
+        },
+        {
+          "windowKcal": 2,
+          "count": 31,
+          "match": true,
+          "setHash": "a85f0405af9a5cfd4af0c7276dfe3fa0948ac1011e96b03f3d190d963de0a954"
+        }
+      ]
+    },
+    {
+      "row": 7047,
+      "mfeHash": "521afe4174f8645288a7d440f72ab951b8046019a3035c8328dd03deac1895b5",
+      "sensitivity": 1,
+      "precision": 1,
+      "f1": 1,
+      "distance": 0,
+      "exact": 1,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 5,
+          "match": true,
+          "setHash": "7fcf07853e2a72da54e971695bb99895e55c8f161d87543af735bf07c0063878"
+        },
+        {
+          "windowKcal": 2,
+          "count": 34,
+          "match": true,
+          "setHash": "9e2c89ba051dbd7659e1330b6bc916430907fd9ce6cda6d2892764d8e62c64aa"
+        }
+      ]
+    },
+    {
+      "row": 5384,
+      "mfeHash": "c33910d4d4b4effde1853d9c99ab05f670d3a9a31e492c486d1434001ffeb90e",
+      "sensitivity": 0,
+      "precision": 0,
+      "f1": 0,
+      "distance": 13,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 10,
+          "match": false,
+          "setHash": "e229f63cf4308f06b949fbfcdde68cf295738765955876d88ec6cbaef2aa55c2"
+        },
+        {
+          "windowKcal": 2,
+          "count": 48,
+          "match": true,
+          "setHash": "ac7ca45c8fe74be122e80d87679c15e86465379fb1fea23f99c46f3de3c818c6"
+        }
+      ]
+    },
+    {
+      "row": 916,
+      "mfeHash": "6b5002f4f79c904889de323ff9bb31c6f1a185c7b35fc650f683acf46d02fe1d",
+      "sensitivity": 0.6666666666666666,
+      "precision": 1,
+      "f1": 0.8,
+      "distance": 2,
+      "exact": 0,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 5,
+          "match": true,
+          "setHash": "81532a71bc1db43b04b087288b735dd330c7f519fc077c9d9cbd2aec34859894"
+        },
+        {
+          "windowKcal": 2,
+          "count": 49,
+          "match": true,
+          "setHash": "e5f81b3648d4591610064a69911cc483f2d38157cffec1ae34f1bd955feaadcf"
+        }
+      ]
+    },
+    {
+      "row": 16110,
+      "mfeHash": "d0802e815dfe16a8592ffb4f428bfebc4c257a4224a237f881fda99524f8cf62",
+      "sensitivity": 1,
+      "precision": 1,
+      "f1": 1,
+      "distance": 0,
+      "exact": 1,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 6,
+          "match": true,
+          "setHash": "870fb8f012e3be52436688e97776d7902a02a061a4ae1e2a235d8491831a650b"
+        },
+        {
+          "windowKcal": 2,
+          "count": 35,
+          "match": true,
+          "setHash": "5b941db434c514a8a4e588b6126cc351817b89dbae3649afd42a0fdab318a12a"
+        }
+      ]
+    },
+    {
+      "row": 5922,
+      "mfeHash": "ea2055c95dcf00832e6f7e2447561a66e80a4513183a5bfad3a0cbeace03c03b",
+      "sensitivity": 0,
+      "precision": 0,
+      "f1": 0,
+      "distance": 16,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 4,
+          "match": false,
+          "setHash": "f1bab99cb64fecc57b3f5c0039b8a1616c17315ad5077ebfde3ba4f30ce17bfb"
+        },
+        {
+          "windowKcal": 2,
+          "count": 27,
+          "match": false,
+          "setHash": "04d12d4aaa16fa318961f987b869dd7c7a3cbd5afe90d74f5236579804877e64"
+        }
+      ]
+    },
+    {
+      "row": 952,
+      "mfeHash": "ca7a45bc4b8a190b58a9728fd4adc29f298b4d1eb7ff14ece519ee1c31a554cd",
+      "sensitivity": 1,
+      "precision": 0.875,
+      "f1": 0.9333333333333333,
+      "distance": 1,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 4,
+          "match": true,
+          "setHash": "503e0a3eafc4081500138ceb98c509940c58c27019e211d368566a4027dbf7cb"
+        },
+        {
+          "windowKcal": 2,
+          "count": 20,
+          "match": true,
+          "setHash": "09fced7cbbfd5c96e0ee8c5d707ede4e7ec1ee3c3d94d62fc51c571db8753572"
+        }
+      ]
+    },
+    {
+      "row": 7716,
+      "mfeHash": "46d45c6a63c511d517faf1795ba83fe4515c16d806025194a133fb8b56f9e1a8",
+      "sensitivity": 0.5555555555555556,
+      "precision": 0.5,
+      "f1": 0.5263157894736842,
+      "distance": 9,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 3,
+          "match": false,
+          "setHash": "eea9a0d4f04fe190edc1648b0656dadb9cb39190d7a114dc42d629b016a2558a"
+        },
+        {
+          "windowKcal": 2,
+          "count": 10,
+          "match": false,
+          "setHash": "57e4f68410c824a8b218d4fcf5caf0d564387ceee250062aaf468664f4426c79"
+        }
+      ]
+    },
+    {
+      "row": 12263,
+      "mfeHash": "b3aca4c68b370c57e34252a2e1b3ca98d3ec3ee60af0722ac37a686a6256593b",
+      "sensitivity": 0.8888888888888888,
+      "precision": 1,
+      "f1": 0.9411764705882353,
+      "distance": 1,
+      "exact": 0,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 1,
+          "match": false,
+          "setHash": "b3aca4c68b370c57e34252a2e1b3ca98d3ec3ee60af0722ac37a686a6256593b"
+        },
+        {
+          "windowKcal": 2,
+          "count": 6,
+          "match": true,
+          "setHash": "4142c1804dc9a351d9b9ee6db3efb78a62b701a2172d18df9fdf378f807f378a"
+        }
+      ]
+    },
+    {
+      "row": 19054,
+      "mfeHash": "4557decb25afa0ba29c04e7343cea4024af8eb2491dba2e27e53986ed426f946",
+      "sensitivity": 1,
+      "precision": 1,
+      "f1": 1,
+      "distance": 0,
+      "exact": 1,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 5,
+          "match": true,
+          "setHash": "7881db1495fb5550c536ba119f28bcc78745875eb11c5a53336859f818bea281"
+        },
+        {
+          "windowKcal": 2,
+          "count": 33,
+          "match": true,
+          "setHash": "ed894ad0af0a4685edc4d76d9630cb878a714cb486fe12ba911758a825553d3c"
+        }
+      ]
+    },
+    {
+      "row": 14817,
+      "mfeHash": "1833896a97a6a89e047b77b3170fe8961658659f7fa4f79463c5724cb0cf4bb5",
+      "sensitivity": 1,
+      "precision": 0.42857142857142855,
+      "f1": 0.6,
+      "distance": 4,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 24,
+          "match": true,
+          "setHash": "0a5936a43871f367e5832a0363dea4bacded3746ff02e2032bf82a4719c9f498"
+        },
+        {
+          "windowKcal": 2,
+          "count": 168,
+          "match": true,
+          "setHash": "a75af709d0540687027ad7e60afd406fefeab60fa5a4c7620f3559f89b61e1cf"
+        }
+      ]
+    },
+    {
+      "row": 19978,
+      "mfeHash": "5a25a177c838f62154d8f1c0e509a1419fff572dc248a6e4d77186f1908460bd",
+      "sensitivity": 1,
+      "precision": 1,
+      "f1": 1,
+      "distance": 0,
+      "exact": 1,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 2,
+          "match": true,
+          "setHash": "746adbdc172dc5a6859c35c66bc3a9cf3f727eba07834875f73eebaf18d9b3bd"
+        },
+        {
+          "windowKcal": 2,
+          "count": 25,
+          "match": true,
+          "setHash": "a0e89b8d24d0374924a6c9f27f2d59dc145d194c57c4534d9b16422761818b4a"
+        }
+      ]
+    },
+    {
+      "row": 22453,
+      "mfeHash": "485a68d40f3890d4fd0461560022d55ba7aa7a13900f391b6d4e8c7bef904138",
+      "sensitivity": 0,
+      "precision": 0,
+      "f1": 0,
+      "distance": 14,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 7,
+          "match": false,
+          "setHash": "75661045fe5e2b0a8e99da39867a435baacd9c3cb9e1df5861af16015ad8b5ca"
+        },
+        {
+          "windowKcal": 2,
+          "count": 66,
+          "match": true,
+          "setHash": "2b448e6ee1ba0087e4c8a956d78af5eed7f6b451c9960afce504f30b931a0fbd"
+        }
+      ]
+    },
+    {
+      "row": 2820,
+      "mfeHash": "ca415d3f834978eb37fa89a233976450a018a96f83b2f5f21abcca9dd92ded9c",
+      "sensitivity": 1,
+      "precision": 1,
+      "f1": 1,
+      "distance": 0,
+      "exact": 1,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 2,
+          "match": true,
+          "setHash": "4b1b8885504cc5cab65a2320dae0adb245f668f6ea0c4de1ea91987fd9414161"
+        },
+        {
+          "windowKcal": 2,
+          "count": 14,
+          "match": true,
+          "setHash": "8ffa2b3fa369327bbac481374065fc1a1322e056e2f238a9017748e8f51d4773"
+        }
+      ]
+    },
+    {
+      "row": 5910,
+      "mfeHash": "d35d2ad65610def8a009a95cf0a0adb2de436b0675ce7dc13bcf26523833cb87",
+      "sensitivity": 0.375,
+      "precision": 0.3333333333333333,
+      "f1": 0.35294117647058826,
+      "distance": 11,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 5,
+          "match": false,
+          "setHash": "f18a9961f2532db41cb1c7f4fb0c3bc4ab2e923b8a7f0004d6ceafde221bffa5"
+        },
+        {
+          "windowKcal": 2,
+          "count": 35,
+          "match": false,
+          "setHash": "39ad5bbcba074f8e5787eda14239ec6b4053063641be79f327730176bf89e120"
+        }
+      ]
+    },
+    {
+      "row": 13754,
+      "mfeHash": "ba90a4df62a891a33fd2347c82504368b05fc9b0561d6d1061ed5e4770784a7a",
+      "sensitivity": 1,
+      "precision": 1,
+      "f1": 1,
+      "distance": 0,
+      "exact": 1,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 9,
+          "match": true,
+          "setHash": "dede793d243fd0ef429e7a5b913a47bfec613c557c2e428127b69aa1919a420f"
+        },
+        {
+          "windowKcal": 2,
+          "count": 52,
+          "match": true,
+          "setHash": "0f835430846c602fd27944dfaf8724dc6f4df51ab58b7b8bdf3b6e7408898607"
+        }
+      ]
+    },
+    {
+      "row": 15615,
+      "mfeHash": "17914c319177183e774d02ee17fa59740e0d8fb495e8cd0df00a6264017f1dd3",
+      "sensitivity": 0,
+      "precision": 0,
+      "f1": 0,
+      "distance": 14,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 2,
+          "match": false,
+          "setHash": "f16419b8d2b04a6bf92aebf36be133a7c4c989d5b86bea597b5ef50663d27e48"
+        },
+        {
+          "windowKcal": 2,
+          "count": 5,
+          "match": false,
+          "setHash": "f5bcf713c869acc3023708bdc79d15d68536009324ea0bc34f5f30cb4cda2266"
+        }
+      ]
+    },
+    {
+      "row": 11006,
+      "mfeHash": "d39bbece2ad9a1868a42d3ddf6b7df5e35d94d35751cdf5e81a03a58a26381c1",
+      "sensitivity": 1,
+      "precision": 0.7272727272727273,
+      "f1": 0.8421052631578947,
+      "distance": 3,
+      "exact": 0,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 11,
+          "match": true,
+          "setHash": "c1dcbdb2f6f45d1682b77a5bd55790876b49e6afc0464fe9179e0f940598c97e"
+        },
+        {
+          "windowKcal": 2,
+          "count": 59,
+          "match": true,
+          "setHash": "d77a2cde22739bb9cc124c9f984932c28300975688208df12b90142cb01f8ee2"
+        }
+      ]
+    },
+    {
+      "row": 24741,
+      "mfeHash": "f02146aa4e448c6ff7f68b1dfe9977bd1cca944f078e182e13760610c242b4a3",
+      "sensitivity": 1,
+      "precision": 0.5,
+      "f1": 0.6666666666666666,
+      "distance": 4,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 10,
+          "match": false,
+          "setHash": "fdd2bf57fe847619348e24fb3fafec0b6294d0fdf847f76d8943dca9aa264838"
+        },
+        {
+          "windowKcal": 2,
+          "count": 37,
+          "match": true,
+          "setHash": "c0ecbf22b95ce5ac412fc4554cb5378d944b39cc98c8715c4eb984acf28f23e9"
+        }
+      ]
+    },
+    {
+      "row": 20810,
+      "mfeHash": "39b9b92248611420b119051390d4688f14e47ebe441e3ff38c3dfbcbe1e4bd64",
+      "sensitivity": 0.875,
+      "precision": 0.7777777777777778,
+      "f1": 0.8235294117647058,
+      "distance": 3,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 42,
+          "match": true,
+          "setHash": "7af6b57b13c769fe87fd0da9cf94abc94ef9505fdef4fe59c47cc135b58cb98e"
+        },
+        {
+          "windowKcal": 2,
+          "count": 167,
+          "match": true,
+          "setHash": "d109d91f5736e0db88ebe4bc49343ce20d9a33aab555725f2457499ee8bb9051"
+        }
+      ]
+    },
+    {
+      "row": 19799,
+      "mfeHash": "50932638c4e2048e6840d6b00d4505328b38bb8e885c34c2ca61d01284e046fa",
+      "sensitivity": 1,
+      "precision": 0.3333333333333333,
+      "f1": 0.5,
+      "distance": 4,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 8,
+          "match": false,
+          "setHash": "c509c07b97a2aafd438fa3d637f89d467759e81ff60a05fabcff085d3b77f39d"
+        },
+        {
+          "windowKcal": 2,
+          "count": 27,
+          "match": true,
+          "setHash": "64b3327cd0533988a28212742753dbd1f3da5f99300b5fc40f9177fd652adf7e"
+        }
+      ]
+    },
+    {
+      "row": 1292,
+      "mfeHash": "8f3425250ea080e1b981327908beb720ed8a99c07cf196f2f82c07c34cb03c35",
+      "sensitivity": 1,
+      "precision": 0.9166666666666666,
+      "f1": 0.9565217391304348,
+      "distance": 1,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 2,
+          "match": false,
+          "setHash": "986624acedcce46c821bb7539731c1f22b047de0d718055d45d9e6c616fa09d7"
+        },
+        {
+          "windowKcal": 2,
+          "count": 5,
+          "match": true,
+          "setHash": "eca56be944ba042c01d98a538d16e4a0d89b600ccbef79ee2dde622f678cd9e4"
+        }
+      ]
+    },
+    {
+      "row": 18078,
+      "mfeHash": "d3fbc34a51dbb815b8f6d8267f5a7a41de8c2217ef441eb305cf5be3896e223d",
+      "sensitivity": 0,
+      "precision": 0,
+      "f1": 0,
+      "distance": 13,
+      "exact": 0,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 6,
+          "match": false,
+          "setHash": "5343d672610f66b8d09a42995c0b48d64a257af975aba02a97bd9cb07dc892fa"
+        },
+        {
+          "windowKcal": 2,
+          "count": 17,
+          "match": true,
+          "setHash": "68cd5e4ac8327412d29d5ae825839d3c1587e1b9a3332c2cdb78cdf758afedd3"
+        }
+      ]
+    },
+    {
+      "row": 10263,
+      "mfeHash": "88d1db2ce23b35c4703ac334eff7f8945a39b666914647200b6bf0edfaf0a32a",
+      "sensitivity": 1,
+      "precision": 0.8888888888888888,
+      "f1": 0.9411764705882353,
+      "distance": 1,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 6,
+          "match": false,
+          "setHash": "ce4b07af185e4abe672ed58198551ad6d0e317a1eea1d5c966e3c552c000522c"
+        },
+        {
+          "windowKcal": 2,
+          "count": 25,
+          "match": true,
+          "setHash": "95e1ce534ed102c46c10e1d24cd7f6fa1a2aec7a83bee717a2b4f34c1d8c3130"
+        }
+      ]
+    },
+    {
+      "row": 19320,
+      "mfeHash": "a3afb5d8f9c68a2b61c5533a0e58eebd01b25ad1e9872f1fc83210c514247bec",
+      "sensitivity": 0.375,
+      "precision": 0.375,
+      "f1": 0.375,
+      "distance": 10,
+      "exact": 0,
+      "standard": false,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 16,
+          "match": false,
+          "setHash": "3e024c53ed3e69887bfe064a671b25d265bc7514916ee5cd9436c9a7532d1247"
+        },
+        {
+          "windowKcal": 2,
+          "count": 90,
+          "match": true,
+          "setHash": "6233e59a94bb11aacb78e4c065a483b304c7217d1f12371ba7cbf86ed5722a6d"
+        }
+      ]
+    },
+    {
+      "row": 8263,
+      "mfeHash": "d1981cb916b0d31fd9e87264c45f5354dc1b03f2ad52f2f49ee2c94c6a30fdc3",
+      "sensitivity": 1,
+      "precision": 1,
+      "f1": 1,
+      "distance": 0,
+      "exact": 1,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 2,
+          "match": true,
+          "setHash": "0c7e86829b7160779c72df0257e68cf57e6c9862a842b21e6d02f74eb14cf2c9"
+        },
+        {
+          "windowKcal": 2,
+          "count": 12,
+          "match": true,
+          "setHash": "a1cbb3d0b483d8d068384e5175ba70510506409b209784acbc473ab5b1a489a9"
+        }
+      ]
+    },
+    {
+      "row": 9782,
+      "mfeHash": "94da1bdc50a08621b8c299cc33cb15840ebe03038707739356f23132c9efe457",
+      "sensitivity": 1,
+      "precision": 1,
+      "f1": 1,
+      "distance": 0,
+      "exact": 1,
+      "standard": true,
+      "windows": [
+        {
+          "windowKcal": 1,
+          "count": 18,
+          "match": true,
+          "setHash": "63f263c45c0b933b6f25ea6ae01b226d235aed5a24058bb6637ac06ab3f5c102"
+        },
+        {
+          "windowKcal": 2,
+          "count": 91,
+          "match": true,
+          "setHash": "457950a215c916ddb327d219328e4bdbe5c42577c0db688ba9c1afd4aec9fa66"
+        }
+      ]
+    }
+  ]
+}

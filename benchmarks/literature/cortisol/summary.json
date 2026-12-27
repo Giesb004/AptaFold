@@ -1,0 +1,87 @@
+{
+  "n": 100,
+  "exact": 17,
+  "standard": 32,
+  "windows": [
+    {
+      "windowKcal": 1,
+      "n": 100,
+      "exact": 49,
+      "top5VsEnergy": {
+        "energy": {
+          "gained": 0,
+          "lost": 0
+        },
+        "expectedDistance": {
+          "gained": 5,
+          "lost": 0
+        },
+        "MEA1": {
+          "gained": 4,
+          "lost": 0
+        }
+      },
+      "medianCount": 7.5,
+      "top": {
+        "energy": {
+          "1": 17,
+          "3": 31,
+          "5": 38,
+          "10": 47
+        },
+        "expectedDistance": {
+          "1": 27,
+          "3": 39,
+          "5": 43,
+          "10": 47
+        },
+        "MEA1": {
+          "1": 23,
+          "3": 39,
+          "5": 42,
+          "10": 48
+        }
+      }
+    },
+    {
+      "windowKcal": 2,
+      "n": 100,
+      "exact": 74,
+      "top5VsEnergy": {
+        "energy": {
+          "gained": 0,
+          "lost": 0
+        },
+        "expectedDistance": {
+          "gained": 8,
+          "lost": 10
+        },
+        "MEA1": {
+          "gained": 6,
+          "lost": 8
+        }
+      },
+      "medianCount": 38.5,
+      "top": {
+        "energy": {
+          "1": 17,
+          "3": 32,
+          "5": 41,
+          "10": 59
+        },
+        "expectedDistance": {
+          "1": 13,
+          "3": 30,
+          "5": 39,
+          "10": 49
+        },
+        "MEA1": {
+          "1": 18,
+          "3": 31,
+          "5": 39,
+          "10": 48
+        }
+      }
+    }
+  ]
+}

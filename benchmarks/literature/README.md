@@ -1,5 +1,7 @@
 # AptaFold versus gepubliceerde NUPACK-structuren
 
+Zie ook de [afzonderlijke cortisolstudie](cortisol/) met 100 AptaFold-berekeningen en 25.000 sequenties voor de gevoeligheidsanalyse.
+
 De 31 DNA-constructen uit negen papers leveren vier exacte MFE-overeenkomsten. Twaalf zijn exact terug te vinden als ook de centroid en de maximaal acht getoonde Zuker-alternatieven meetellen. De gemiddelde F1 van de MFE is 0,580. Alle vier exacte MFE-overeenkomsten horen bij dezelfde Apt5-familie. Deze beschrijvende uitkomsten zijn gevoelig voor de selectie en het aantal varianten per paper. Geen onafhankelijke waarnemingen, populatie-interval of uitspraak over biologische juistheid.
 
 ## Nieuwe zoekoptie op de ontwikkeltak

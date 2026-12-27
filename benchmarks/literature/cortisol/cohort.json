@@ -1,0 +1,70 @@
+{
+  "sha256": "fe32a49e54dc226a592c0e315f91cc01db902ec65073385437bf58eefc83c57f",
+  "version": "2.8.0",
+  "parameters": "DNA Mathews 2004",
+  "count": 25000,
+  "distinctStructures": 7521,
+  "unpaired": 2,
+  "runs": [
+    {
+      "tempC": 25,
+      "saltM": 1,
+      "exact": 4301,
+      "exactEmpty": 0,
+      "meanDistance": 5.88544,
+      "hits": 90789,
+      "predicted": 185884,
+      "reference": 142830,
+      "microPrecision": 0.4884175076929698,
+      "microSensitivity": 0.6356437723167402,
+      "microF1": 0.5523890068570246,
+      "macroF1": 0.5481135763251839,
+      "macroN": 25000
+    },
+    {
+      "tempC": 25,
+      "saltM": 0.147,
+      "exact": 5723,
+      "exactEmpty": 2,
+      "meanDistance": 5.05444,
+      "hits": 87608,
+      "predicted": 158747,
+      "reference": 142830,
+      "microPrecision": 0.5518718463970973,
+      "microSensitivity": 0.6133725407827487,
+      "microF1": 0.5809992141310512,
+      "macroF1": 0.5799370413267959,
+      "macroN": 24998
+    },
+    {
+      "tempC": 37,
+      "saltM": 1,
+      "exact": 5338,
+      "exactEmpty": 2,
+      "meanDistance": 5.22276,
+      "hits": 88036,
+      "predicted": 163811,
+      "reference": 142830,
+      "microPrecision": 0.5374242267002827,
+      "microSensitivity": 0.6163691101309249,
+      "microF1": 0.5741958837859256,
+      "macroF1": 0.572174701752305,
+      "macroN": 24998
+    },
+    {
+      "tempC": 37,
+      "saltM": 0.147,
+      "exact": 3469,
+      "exactEmpty": 2,
+      "meanDistance": 4.87308,
+      "hits": 64147,
+      "predicted": 107291,
+      "reference": 142830,
+      "microPrecision": 0.5978786664305487,
+      "microSensitivity": 0.4491143317230274,
+      "microF1": 0.5129277429724014,
+      "macroF1": 0.4330486849525046,
+      "macroN": 24998
+    }
+  ]
+}

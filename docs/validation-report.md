@@ -1,6 +1,6 @@
 # Validatierapport • eerste mijlpaal
 
-**Besluit**. Behoud ViennaRNA 2.8.0. Er is geen tweede engine of onafhankelijk gecureerde experimentele testset beschikbaar in deze proef. Er is geen vergelijking met NUPACK uitgevoerd.
+**Besluit**. Behoud ViennaRNA 2.8.0. Er is geen tweede engine of onafhankelijk gecureerde experimentele testset beschikbaar in deze proef. NUPACK is niet lokaal uitgevoerd. Latere vergelijkingen gebruiken gepubliceerde voorspellingen.
 
 ## Softwarecontrole
 
@@ -34,3 +34,7 @@ De eerdere metingen en baseline.json horen bij de oorspronkelijke WASM met SHA-2
 De 24 oorspronkelijke controles zijn opnieuw geslaagd. Per geval zijn tevens de vensters 0 en 1 kcal/mol vergeleken met de officiële ViennaRNA 2.8.0-bindings. Alle 48 vergelijkingen van structuurverzamelingen en energieën slaagden, zonder wijzigingen in MFE, centroid, ensemble en paarwaarschijnlijkheden. De synthetische overlooptest bevestigt dat de workeruitvoer bij meer dan 200 resultaten wordt geweigerd. De Chromium-test controleert de offline zoekopdracht en selectie van de vijfde structuur. Geen fysieke mobiele prestatietest uitgevoerd.
 
 De [aparte literatuurvergelijking](../benchmarks/literature/README.md) omvat nu 31 DNA-constructen uit negen artikelen. Van de 62 zoekopdrachten bij 1 en 2 kcal/mol zijn er 61 op aantal en treffer gecontroleerd met de Python-bindings. De overloop van PDPN-A77 is afzonderlijk bevestigd. De [ensemblevergelijking](../benchmarks/literature/ranking.md) laat bij 1 kcal/mol een stijging van 11 naar 13 exacte top-vijftreffers zien met MEA. De standaardrangschikking blijft ongewijzigd. Deze gegevens zijn uitsluitend voor ontwikkeling.
+
+## Aanvullende vergelijking met gepubliceerde voorspellingen
+
+De [CSr3-analyse](../benchmarks/literature/cortisol/) geeft 17 exacte MFE-treffers, 32 treffers in de standaardlijst en 49 respectievelijk 74 treffers in vensters van 1 en 2 kcal/mol onder 100 DNA-sequenties. Alle 200 vensters kwamen qua kandidaatset overeen met de officiële ViennaRNA-bindings. De invloed van rangschikking wisselt per venster. Deze selectie blijft buiten de experimentele evaluatie.

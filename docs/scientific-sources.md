@@ -40,3 +40,9 @@ Versie per invoer via SHA-256 van het oorspronkelijke PDB-bestand in de twee JSO
 | development | [1RAW](https://www.rcsb.org/structure/1RAW) A | <https://pubmed.ncbi.nlm.nih.gov/8756406/> |
 | heldout | [1ZHU](https://www.rcsb.org/structure/1ZHU) A | <https://doi.org/10.1038/NSB1195-1012> |
 | heldout | [1F9L](https://www.rcsb.org/structure/1F9L) A | <https://doi.org/10.1006/JMBI.1999.3421> |
+
+## CSr3
+
+[Zhao et al., Structure-enhanced deep learning accelerates aptamer selection for small molecule families like steroids](https://doi.org/10.1093/bib/bbaf680), sectie over gegevensvoorbewerking voor AptaClux. De [DL-SELEX-release](https://github.com/zibin-zhao/DL-SELEX/tree/0b62e0259f3d56f6bf9042ac0ca34a268e771eb7) bevat CSr3_combined.csv. [Reproductie en beperkingen](../benchmarks/literature/cortisol/).
+
+Andere kandidaten voor handmatige controle zijn [Seq-3, Seq-6, Seq-19 en Seq-54 bij 37 °C, figuur 4](https://doi.org/10.1039/c8ra08642g), [Apt-5, Apt-26 en Apt-28](https://doi.org/10.1039/c9ra00785g) en [LL4, figuur 2A](https://doi.org/10.1016/j.omtn.2019.10.005). Deze figuren tellen hier niet mee. Controleer eerst volledige constructgrenzen en individuele paren, vooral bij afgekorte varianten.
