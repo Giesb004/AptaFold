@@ -1,5 +1,9 @@
 # AptaFold
 
+[![Install AptaFold (PWA)](./install.svg)](https://giesb004.github.io/AptaFold/#install)
+
+[Open AptaFold](https://giesb004.github.io/AptaFold/) · [Installation instructions](https://giesb004.github.io/AptaFold/#install)
+
 A local secondary structure editor for single DNA and RNA strands. The included 54 nt RNA is a synthetic illustration of a multibranch fold. It has no claimed experimental activity. Its results are calculated when a fresh workspace opens.
 
 ## Run locally

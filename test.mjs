@@ -77,6 +77,10 @@ try {
   await p.reload();
   await p.waitForTimeout(300);
   await p.screenshot({ path: "/tmp/mobile.png" });
+  await p.goto("http://127.0.0.1:4173/#install");
+  await p.locator("dialog[open]").waitFor();
+  await click("Close");
+  await p.locator(".install span").waitFor();
   await click("Install AptaFold");
   await p.locator("dialog[open]").waitFor();
   await click("Close");
