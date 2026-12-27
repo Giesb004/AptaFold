@@ -38,3 +38,7 @@ De [aparte literatuurvergelijking](../benchmarks/literature/README.md) omvat nu 
 ## Aanvullende vergelijking met gepubliceerde voorspellingen
 
 De [CSr3-analyse](../benchmarks/literature/cortisol/) geeft 17 exacte MFE-treffers, 32 treffers in de standaardlijst en 49 respectievelijk 74 treffers in vensters van 1 en 2 kcal/mol onder 100 DNA-sequenties. Alle 200 vensters kwamen qua kandidaatset overeen met de officiële ViennaRNA-bindings. De invloed van rangschikking wisselt per venster. Deze selectie blijft buiten de experimentele evaluatie.
+
+## Fase 1 van het DNA-onderzoek
+
+De [native validatie](../benchmarks/literature/phase1.md) bevestigt de opgeslagen MFE-uitkomsten en geeft volledige energieën voor beide vaste structuren per construct en model. Mathews 2004 blijft de standaard.

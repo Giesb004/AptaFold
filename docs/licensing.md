@@ -21,3 +21,12 @@ AptaFold 1.0.0 vermeldt UNLICENSED. Openbare toegang geeft derden geen algemene 
 ## CSr3-benchmark
 
 [DL-SELEX, MIT-licentie](https://github.com/zibin-zhao/DL-SELEX/blob/0b62e0259f3d56f6bf9042ac0ca34a268e771eb7/LICENSE), © 2024 Zibin ZHAO. [Publicatie](https://pmc.ncbi.nlm.nih.gov/articles/PMC12713628/) onder CC BY 4.0. Voor deze analyse halen gebruikers het bronbestand rechtstreeks bij de auteurs op. We publiceren eigen controles, rijnummers, hashes en afgeleide statistieken. Er is geen externe code, bron-CSV, figuur of NUPACK-software overgenomen. Controleer afzonderlijke datarechten vóór eventuele herdistributie van de CSV.
+
+## Parameterbronnen fase 1
+
+Alleen controlecode en afgeleide energieresultaten zijn opgenomen. De externe bronbestanden blijven buiten de repository.
+
+- ViennaRNA v2.8.0, commit 5d2bc728c30e6b98b6bfdbc2cca79809244e145f. Met dank aan de ViennaRNA-auteurs en het Institute for Theoretical Chemistry, University of Vienna. Zie [COPYING](https://github.com/ViennaRNA/ViennaRNA/blob/v2.8.0/COPYING) en de voorwaarden bovenaan. [phase1.mjs](../benchmarks/literature/phase1.mjs) controleert beide Git-blob-ID’s. De 1999-header noemt David Mathews en RNAstructure. De pakketlicentie geeft geen geverifieerde aparte rechtenketen voor extractie van alle tabellen. De diagnostische wijzigingen bestaan uitsluitend in procesgeheugen.
+- [Biopython 1.86 MeltingTemp.py](https://github.com/biopython/biopython/blob/biopython-186/Bio/SeqUtils/MeltingTemp.py), SHA-256 4f3cbc585ffd68d54386d40f5edb113a7c2eae4aa4388c6b496bceecdec06500. Sebastian Bassi en Markus Piotrowski. Bij keuze voor [BSD-3-Clause](https://github.com/biopython/biopython/blob/biopython-186/LICENSE) copyright, voorwaarden en disclaimer behouden, bij binaries in begeleidend materiaal, geen impliciete aanbeveling. Controleer geciteerde brongegevens apart.
+- [seqfold 0.10.2 bronarchief](https://pypi.org/project/seqfold/0.10.2/#files), SHA-256 45e090094ff240371301bde9926b781fcef6ce7e8a9da98df5580918a51b83af. MIT, © 2019 Lattice Automation. Behoud copyright en toestemmingstekst bij kopieën of substantiële delen. De verwijzing naar de oorspronkelijke Python-data in de gegenereerde Rust-code is onvoldoende voor vrijgave van elke tabel.
+- Wetenschappelijke artikelen en het supplement van Fornace zijn methodereferenties. Geen tabellen, illustraties, NUPACK-bestanden of programmacode daaruit opgenomen. Voor Core blijven broncontrole per motief en onafhankelijke beoordeling open.
