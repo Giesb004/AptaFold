@@ -1,0 +1,81 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import { preview } from "vite";
+const server = await preview({ preview: { host: "127.0.0.1", port: 4173 } });
+const b = await chromium.launch({
+  executablePath: process.env.CHROMIUM || "/usr/bin/chromium",
+  args: ["--no-sandbox"],
+});
+try {
+  const p = await b.newPage({ viewport: { width: 1366, height: 850 } });
+  p.on("pageerror", console.error);
+  p.on("console", (m) => {
+    if (m.type === "error") console.log(m.text());
+  });
+  p.setDefaultTimeout(4000);
+  await p.goto("http://127.0.0.1:4173");
+  await p.locator(".energy strong").waitFor();
+  await p.evaluate(() => document.fonts.ready);
+  await p.screenshot({ path: "/tmp/test.png" });
+  const state = () =>
+    p.evaluate(() => JSON.parse(localStorage["aptafold-1"]).list[0]);
+  const old = await state();
+  const r = await p.locator('#art [data-i="1"]').boundingBox();
+  await p.mouse.move(r.x + r.width / 2, r.y + r.height / 2);
+  await p.mouse.down();
+  await p.mouse.move(r.x + 23, r.y + 10);
+  await p.mouse.up();
+  await p.waitForTimeout(150);
+  const after = await state();
+  assert.deepEqual(old.structures, after.structures);
+  assert.notDeepEqual(old.points, after.points);
+  const click = (name) => p.getByRole("button", { name, exact: true }).click();
+  await click("Undo");
+  assert.deepEqual((await state()).points, old.points);
+  await click("Redo");
+  assert.deepEqual((await state()).points, after.points);
+  await p.locator(".card").nth(2).click();
+  assert.equal((await state()).index, 2);
+  await p.locator(".card").first().click();
+  assert.deepEqual((await state()).points, after.points);
+  for (const f of ["SVG", "PNG", "PDF"]) {
+    await click("Export");
+    const [dl] = await Promise.all([p.waitForEvent("download"), click(f)]);
+    const buf = await fs.readFile(await dl.path());
+    console.log(f, buf.length);
+    assert(buf.length > 1000);
+    if (f === "PNG") assert(buf.readUInt32BE(16) > 2000);
+    if (f === "SVG")
+      assert.equal((buf.toString().match(/data-i=/g) || []).length, 54);
+  }
+  await p.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+  await p.context().setOffline(true);
+  await p.reload();
+  await click("DNA");
+  await p.locator("textarea").first().fill("GGGGTTTTCCCC");
+  await click("Predict structure");
+  await p.locator(".energy strong").getByText("−3.79").waitFor();
+  await click("Add");
+  await p.locator("textarea").first().fill("GGGAAACCC");
+  await p.locator("summary").first().click();
+  await p.locator("textarea").nth(1).fill("(((...)))");
+  await click("View structure");
+  await p.getByText("Manual", { exact: true }).waitFor();
+  await click("Workspace");
+  await click("Compare aptamers");
+  assert.equal(await p.locator("#art [data-i]").count(), 21);
+  await click("Exit comparison");
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.reload();
+  await p.waitForTimeout(300);
+  await p.screenshot({ path: "/tmp/mobile.png" });
+  await click("Install AptaFold");
+  await p.locator("dialog[open]").waitFor();
+  await click("Close");
+  await p.evaluate(() => window.dispatchEvent(new Event("appinstalled")));
+  await p.locator(".install").waitFor({ state: "detached" });
+} finally {
+  await b.close();
+  server.httpServer.close();
+}

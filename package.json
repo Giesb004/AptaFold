@@ -1,0 +1,32 @@
+{
+  "name": "aptafold",
+  "version": "1.0.0",
+  "description": "Local DNA and RNA secondary structure editor",
+  "scripts": {
+    "test": "node test.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@rnacanvas/base-pairs": "2.10.1",
+    "@rnacanvas/layout": "^1.1.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^1.96.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}
