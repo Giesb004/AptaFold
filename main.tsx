@@ -431,7 +431,7 @@ function App() {
         }}
       />
       <header>
-        <img src="./icon.svg" width="34" />
+        <img src="./aptamer.svg" alt="" width="34" className="rounded-lg" />
         <strong>AptaFold</strong>
         <i />
         <button

@@ -11,9 +11,9 @@ export default {
         short_name: "AptaFold",
         theme_color: "#0068b4",
         icons: [
-          { src: "icon-192.png", sizes: "192x192", type: "image/png" },
-          { src: "icon-512.png", sizes: "512x512", type: "image/png" },
-          { src: "icon.svg", sizes: "any", type: "image/svg+xml" },
+          { src: "aptamer-192.png", sizes: "192x192", type: "image/png" },
+          { src: "aptamer-512.png", sizes: "512x512", type: "image/png" },
+          { src: "aptamer.svg", sizes: "any", type: "image/svg+xml" },
         ],
       },
       workbox: {
