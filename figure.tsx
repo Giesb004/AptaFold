@@ -42,11 +42,11 @@ export function stem(db: string, i: number) {
   );
 }
 export const colors = {
-  A: "#059669",
-  G: "#da871b",
-  C: "#3574da",
-  U: "#d35487",
-  T: "#d35487",
+  A: "#007963",
+  G: "#b45b00",
+  C: "#0068b4",
+  U: "#823fc0",
+  T: "#c32e58",
 };
 export function bounds(points: Point[]) {
   const x = points.map((p) => p.x),
@@ -75,13 +75,18 @@ export function Drawing({ a, style, sel = [], mini = false }: any) {
         y1={y + k * dy}
         x2={x + (1 - k) * dx}
         y2={y + (1 - k) * dy}
-        stroke={mini ? "#268a82" : back ? "#9ca8af" : "black"}
+        stroke={mini ? "#0068b4" : back ? "#9ca8af" : "black"}
         strokeWidth={mini ? 10 : back ? 1 : width}
       />
     );
   };
   return (
-    <g fontFamily="Arial" textAnchor="middle" fontSize={size} fill="black">
+    <g
+      fontFamily="ui-monospace, SFMono-Regular, Consolas, monospace"
+      textAnchor="middle"
+      fontSize={size}
+      fill="black"
+    >
       {(backbone || mini) && p.slice(1).map((_, i) => line(i, i + 1, true))}
       <g>{pairs.map(([i, j]) => line(i, j))}</g>
       {!mini &&
@@ -91,7 +96,7 @@ export function Drawing({ a, style, sel = [], mini = false }: any) {
           let color =
             a.colors[i] ||
             (mode === "Nucleotide"
-              ? colors[seq[i]]
+              ? (style.palette ?? colors)[seq[i]]
               : mode === "Probability" && pair && a.pairs
                 ? "hsl(" + Math.round(220 * (prob || 0)) + " 72% 44%)"
                 : "black");
@@ -108,8 +113,8 @@ export function Drawing({ a, style, sel = [], mini = false }: any) {
                 <circle
                   className="selection"
                   r="12"
-                  stroke="#009387"
-                  fill="#00b8a533"
+                  stroke="#0068b4"
+                  fill="#00a5df33"
                 />
               )}
               <text y={size * 0.35} fill={nodes ? "white" : color}>

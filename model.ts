@@ -1,4 +1,4 @@
-import { bounds, layout, bonds, type Point } from "./figure";
+import { colors, bounds, layout, bonds, type Point } from "./figure";
 export const demo = "GGGCAUAAGCCGACGAAAUGUCGGCAAACGGAUCUUCGAAGAUCCGAAAUGCCC";
 export const params = (type: string) =>
   type === "RNA" ? "Turner 2004" : "Mathews 2004";
@@ -32,7 +32,8 @@ export type Apt = Draft & {
   layouts: Record<string, Point[]>;
 };
 export const style = {
-  mode: "Publication",
+  mode: "Nucleotide",
+  palette: colors,
   nodes: false,
   backbone: false,
   width: 1.2,

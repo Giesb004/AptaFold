@@ -52,10 +52,20 @@ function Mini({ db }) {
   );
 }
 function App() {
-  const [project, set] = useState<Project>(
-    () =>
-      JSON.parse(localStorage.getItem(key) || "null") || { list: [], style },
-  );
+  const [project, set] = useState<Project>(() => {
+    const saved: Project = JSON.parse(localStorage.getItem(key) || "null");
+    if (!saved) return { list: [], style };
+    if (!saved.style.palette) {
+      saved.style.palette = colors;
+      if (
+        saved.style.mode === "Publication" &&
+        saved.list.length === 1 &&
+        saved.list[0].seq === initial.seq
+      )
+        saved.style.mode = "Nucleotide";
+    }
+    return saved;
+  });
   const { list, style: look } = project;
   const [idx, choose] = useState(0),
     a = list[idx],
@@ -183,6 +193,13 @@ function App() {
     if (text.trim().startsWith("{")) {
       try {
         const p: Project = JSON.parse(text);
+        p.style.palette ??= colors;
+        if (
+          Object.keys(colors).some(
+            (k) => !/^#[0-9a-f]{6}$/i.test(p.style.palette[k]),
+          )
+        )
+          throw Error();
         if (
           !p.list.length ||
           !p.style ||
@@ -867,7 +884,7 @@ function App() {
                     onClick={(e) => select(pick(j, e.shiftKey))}
                   >
                     <small>{j === 0 || !((j + 1) % 10) ? j + 1 : ""}</small>
-                    <b style={{ color: colors[v] }}>{v}</b>
+                    <b style={{ color: look.palette[v] }}>{v}</b>
                     <code>{s.db[j]}</code>
                   </button>
                 ))}
@@ -1030,6 +1047,33 @@ function App() {
                   <option>Nucleotide</option>
                   <option disabled={!a.pairs}>Probability</option>
                 </select>
+                {look.mode === "Nucleotide" && (
+                  <>
+                    <div className="palette">
+                      {[..."ACGTU"].map((base) => (
+                        <label key={base}>
+                          {base}
+                          <input
+                            aria-label={base + " color"}
+                            type="color"
+                            value={look.palette[base]}
+                            onChange={(e) =>
+                              change({
+                                palette: {
+                                  ...look.palette,
+                                  [base]: e.target.value,
+                                },
+                              })
+                            }
+                          />
+                        </label>
+                      ))}
+                    </div>
+                    <button onClick={() => change({ palette: colors })}>
+                      Reset base colors
+                    </button>
+                  </>
+                )}
                 {look.mode === "Probability" && (
                   <p>
                     Pair probability · red (0) to blue (1). Unpaired bases and

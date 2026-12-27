@@ -39,11 +39,18 @@ try {
   assert.equal((await state()).index, 2);
   await p.locator(".card").first().click();
   assert.deepEqual((await state()).points, after.points);
+  await click("Style");
+  const base = p.locator("#art [data-i] text").first();
+  assert.equal(await base.getAttribute("fill"), "#b45b00");
+  await p.getByLabel("G color").fill("#912345");
+  assert.equal(await base.getAttribute("fill"), "#912345");
+  await click("Results");
   for (const f of ["SVG", "PNG", "PDF"]) {
     await click("Export");
     const [dl] = await Promise.all([p.waitForEvent("download"), click(f)]);
     const buf = await fs.readFile(await dl.path());
     console.log(f, buf.length);
+    if (f === "SVG") assert(buf.toString().includes("#912345"));
     assert(buf.length > 1000);
     if (f === "PNG") assert(buf.readUInt32BE(16) > 2000);
     if (f === "SVG")
