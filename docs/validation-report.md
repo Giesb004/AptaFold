@@ -46,3 +46,7 @@ De [native validatie](../benchmarks/literature/phase1.md) bevestigt de opgeslage
 ## Fase 2 van het DNA-onderzoek
 
 De [coaxiale MFE-controle](../benchmarks/literature/phase2.md) laat vier extra treffers zien binnen één reeks. In de volledige cortisolselectie haalt d3 37 treffers minder dan d2. De losse d3-evaluator verschilt bij negen van 31 en 431 van 25.000 voorspellingen van de zoekenergie. Behoud d2. Geen d3-ensemble afleiden uit deze berekeningen.
+
+## Fase 3 van het DNA-onderzoek
+
+Het [wiskundige prototype](../benchmarks/literature/phase3.md) telt stapelingstoestanden en berekent vrije energieën en conditionele paarkansen op expliciet opgegeven paarsets. Onafhankelijke enumeratie bevestigt de overdrachtsberekening voor 1.443 lusgeometrieën. De literatuurcontroles tellen mogelijke toestanden zonder nieuwe fysische parameters. De app blijft uitsluitend ViennaRNA gebruiken.

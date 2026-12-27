@@ -1,6 +1,6 @@
 # AptaFold Core • Ontwerpspecificatie
 
-Status is onderzoeksvoorstel. Er is geen uitvoerbare Core, alias of terugval naar een andere engine. Alleen ViennaRNA is geregistreerd. Geen nieuwe bediening tot de vrijgavecriteria zijn gehaald.
+De [stapelingsmodule](stacking.ts) is een onderzoeksprototype voor vaste paarsets met expliciete invoerscores. Zie [fase 3](../../benchmarks/literature/phase3.md). Er is nog geen zelfstandige vouwengine. Alleen ViennaRNA is geregistreerd. Geen nieuwe bediening tot de vrijgavecriteria zijn gehaald.
 
 ## Beschikbare infrastructuur
 
@@ -21,4 +21,4 @@ Status is onderzoeksvoorstel. Er is geen uitvoerbare Core, alias of terugval naa
 
 Bronnen en toepassingsgrenzen staan in het [register](../../docs/scientific-sources.md). Geen waarden uit de bestaande binaire module terugwinnen. Geen materiaal uit beperkte modellen gebruiken.
 
-**Taalkeuze.** Rust biedt gecontroleerde indexering, ownership en een kleine wasm32-kern zonder Python. Controleer panics, geheugenallocatie en verschillen in wiskundebibliotheken. C++ via WASI of Emscripten is aantrekkelijk bij hergebruik van toegestane bestaande bibliotheken. Het vereist controle op pointers, exceptions, bestandstoegang en toolchainlicenties. Vergelijk beide eerst op dezelfde korte evaluator met native referentie, modulaire grootte, piekgeheugen en looptijd. Voor nieuw werk heeft Rust voorlopig de voorkeur. Er is nog geen prestatiemeting van deze opties.
+**Taalkeuze.** Rust biedt gecontroleerde indexering, ownership en een kleine wasm32-kern zonder Python. Controleer panics, geheugenallocatie en verschillen in wiskundebibliotheken. C++ via WASI of Emscripten is aantrekkelijk bij hergebruik van toegestane bestaande bibliotheken. Het vereist controle op pointers, exceptions, bestandstoegang en toolchainlicenties. Vergelijk beide eerst op dezelfde korte evaluator met native referentie, modulaire grootte, piekgeheugen en looptijd. Het eerste wiskundige prototype gebruikt TypeScript voor rechtstreekse tests in Node. Rust blijft een kandidaat voor een latere WASM-versie. Er is nog geen prestatiemeting van deze opties.
