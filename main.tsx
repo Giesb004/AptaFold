@@ -232,6 +232,9 @@ function App() {
             (!v.db && !v.ctFile && !Number.isFinite(v.ensemble)) ||
             check(v.ctFile ? { ...v, temp: "25", salt: "1" } : v) ||
             v.points.length !== v.seq.length ||
+            (v.provenance?.alternatives === "Wuchty" &&
+              (!Number.isFinite(v.windowKcal) ||
+                v.windowKcal !== v.provenance.windowKcal)) ||
             !v.structures[v.index] ||
             !v.colors ||
             !v.meta
@@ -401,7 +404,7 @@ function App() {
     a &&
     (a.ctFile
       ? ["seq", "type", "db"]
-      : ["seq", "db", "type", "temp", "salt"]
+      : ["seq", "db", "type", "temp", "salt", "windowKcal"]
     ).some((k) => a[k] !== d[k]);
   const panel = (side: boolean) => {
     if (side) {
@@ -432,8 +435,8 @@ function App() {
       </p>
       <p>
         Centroid minimizes expected base-pair distance. Alternatives use Zuker
-        suboptimal folding. Energies shown for individual structures are
-        evaluated at the selected conditions.
+        or Wuchty energy-window enumeration. Energies shown for individual
+        structures are evaluated at the selected conditions.
       </p>
       <p>
         RNAcanvas layout by P. Zhao and contributors. ViennaRNA by the authors
@@ -669,6 +672,42 @@ function App() {
                       M
                     </div>
                   </div>
+                  <label htmlFor="alternatives">Alternative structures</label>
+                  <select
+                    id="alternatives"
+                    value={d.windowKcal === undefined ? "zuker" : "window"}
+                    onChange={(e) =>
+                      edit({
+                        windowKcal: e.target.value === "window" ? 1 : undefined,
+                      })
+                    }
+                  >
+                    <option value="zuker">Zuker · up to 8 alternatives</option>
+                    <option value="window">Energy window · Wuchty</option>
+                  </select>
+                  {d.windowKcal !== undefined && (
+                    <>
+                      <div className="row setting">
+                        <label htmlFor="band">Above MFE (kcal/mol)</label>
+                        <div>
+                          <input
+                            id="band"
+                            type="number"
+                            step="0.01"
+                            min="0"
+                            max="2"
+                            value={
+                              Number.isFinite(d.windowKcal) ? d.windowKcal : ""
+                            }
+                            onChange={(e) =>
+                              edit({ windowKcal: e.target.valueAsNumber })
+                            }
+                          />
+                        </div>
+                      </div>
+                      <p>0–2 kcal/mol. Search stops above 200 structures.</p>
+                    </>
+                  )}
                   <p>{params(d.type)} · ViennaRNA 2.8.0</p>
                   <details>
                     <summary>G-rich candidates</summary>
@@ -1054,12 +1093,20 @@ function App() {
                     Structures{" "}
                     <span className="badge">{a.structures.length}</span>
                   </h3>
+                  {a.provenance?.alternatives === "Wuchty" && (
+                    <p>
+                      Wuchty · MFE + {a.provenance.windowKcal.toFixed(2)}{" "}
+                      kcal/mol · ranked by energy
+                    </p>
+                  )}
                   <div
                     className="cards"
                     title={
                       a.ctFile
                         ? "Imported structures in file order"
-                        : "MFE, centroid and up to eight distinct alternatives. Differences in kcal/mol relative to MFE."
+                        : a.provenance?.alternatives === "Wuchty"
+                          ? "Unique structures by energy. A centroid outside the window is listed separately."
+                          : "MFE, centroid and up to eight distinct alternatives. Differences in kcal/mol relative to MFE."
                     }
                   >
                     {a.structures.map((v, j) => (
@@ -1080,9 +1127,16 @@ function App() {
                         <div>
                           <div className="row">
                             <b>
+                              {a.provenance?.alternatives === "Wuchty" &&
+                                !v.kind.includes("outside") &&
+                                "#" + (j + 1) + " "}
                               {v.kind === "Suboptimal"
-                                ? "Alternative " + (j - 1)
-                                : v.kind}
+                                ? a.provenance?.alternatives === "Wuchty"
+                                  ? "Suboptimal"
+                                  : "Alternative " + (j - 1)
+                                : v.kind === "MFE" && a.centroidDb === v.db
+                                  ? "MFE · Centroid"
+                                  : v.kind}
                             </b>
                             {j === a.index && <I.CircleCheck />}
                           </div>

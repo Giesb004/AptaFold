@@ -2,7 +2,7 @@
   "engine": "ViennaRNA",
   "version": "2.8.0",
   "asset": "fold.wasm",
-  "sha256": "2a7ecce803c8ece7d0e458fc0243524e23adbab2cea3a4d3cedeed8dfa250a17",
+  "sha256": "def7b42e171ab46b27723a3c5024d24f063abbddb201aadb451803fca1a0ef66",
   "tempC": 25,
   "saltM": 1,
   "target": "MFE",

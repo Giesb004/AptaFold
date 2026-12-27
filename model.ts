@@ -15,6 +15,7 @@ export type Draft = {
   type: string;
   temp: string;
   salt: string;
+  windowKcal?: number;
   db: string;
   meta: Record<string, string>;
 };
@@ -32,6 +33,7 @@ export type Apt = Draft & {
   ctFile?: string;
   provenance?: Provenance;
   structures: Structure[];
+  centroidDb?: string;
   ensemble?: number;
   pairs?: Record<string, number>;
   index: number;
@@ -55,6 +57,7 @@ function request(d: Draft): Request {
     type: d.type as Request["type"],
     tempC: String(d.temp ?? "").trim() ? Number(d.temp) : NaN,
     saltM: Number(d.salt),
+    windowKcal: d.windowKcal,
   };
 }
 export function check(d: Draft) {
@@ -120,6 +123,7 @@ export async function predict(d: Draft): Promise<Apt> {
     type,
     temp,
     salt,
+    windowKcal: d.db ? undefined : d.windowKcal,
     db,
     meta,
     ...result,

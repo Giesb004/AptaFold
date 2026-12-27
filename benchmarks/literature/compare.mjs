@@ -49,9 +49,9 @@ for (const r of records) {
     }
   const db = letters.join("");
   assert.equal(score(parsePairs(db, seq.length), pairs, seq.length).exact, 1);
-  const evaluate = async (saltM) => {
+  const evaluate = async (saltM, tempC = cfg.tempC, windowKcal) => {
     const result = await engine.predict(
-      { seq, type: "DNA", tempC: cfg.tempC, saltM },
+      { seq, type: "DNA", tempC, saltM, windowKcal },
       bytes,
     );
     return result.structures.map((s) => {
@@ -62,7 +62,23 @@ for (const r of records) {
       return { ...s, ...m, missing: diff(pairs, p), extra: diff(p, pairs) };
     });
   };
+  const windows = [];
+  for (const windowKcal of [1, 2]) {
+    const band = (await evaluate(cfg.saltM, cfg.tempC, windowKcal)).filter(
+      (s) => !s.kind.includes("outside"),
+    );
+    windows.push({
+      windowKcal,
+      count: band.length,
+      match: band.some((s) => s.exact),
+      distance: Math.min(...band.map((s) => s.distance)),
+    });
+  }
   rows.push({
+    windows,
+    ...(r.tempC
+      ? { reportedTemperature: await evaluate(cfg.saltM, r.tempC) }
+      : {}),
     ...r,
     db,
     referencePairs: pairs.length,

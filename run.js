@@ -32,6 +32,10 @@ export async function run(bytes, input) {
       fd_read: io,
       fd_write: io,
       proc_exit(code) {
+        if (code === 42)
+          throw Error(
+            "Over 200 structures. Reduce the energy window or use Zuker.",
+          );
         throw Error("ViennaRNA exit " + code);
       },
       random_get(p, n) {

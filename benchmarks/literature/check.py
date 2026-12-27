@@ -17,8 +17,13 @@ for r in data["rows"]:
     energy = fc.eval_structure(r["db"])
     assert mfe - 0.001 <= energy < 10000
     print(r["id"], f"{mfe:.2f}", f"{energy:.2f}", f"{energy-mfe:.2f}")
+    for w in r["windows"]:
+        band = {s.structure: round(s.energy, 2)
+                for s in fc.subopt(round(100 * w["windowKcal"]))}
+        assert len(band) == w["count"]
+        assert (r["db"] in band) == w["match"]
     if r["id"] == "E2-5-1":
-        # Complete 1 kcal/mol window for this 51 nt sequence only.
+        # Inspect the position in the 1 kcal/mol window.
         band = {s.structure: round(s.energy, 2) for s in fc.subopt(100)}
         assert band[r["db"]] == round(energy, 2)
         print("within 1 kcal/mol", len(band), "lower", sum(

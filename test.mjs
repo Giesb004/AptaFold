@@ -65,6 +65,21 @@ try {
   await p.context().setOffline(true);
   await p.reload();
   await click("DNA");
+  const reference = JSON.parse(
+    await fs.readFile("benchmarks/literature/results.json", "utf8"),
+  ).rows[0];
+  await p.locator("textarea").first().fill(reference.seq);
+  await p.getByText("Advanced settings", { exact: true }).click();
+  await p.locator("#alternatives").selectOption("window");
+  await p.locator("#band").fill("1.00");
+  await click("Predict structure");
+  await p.getByText(/Wuchty · MFE/).waitFor();
+  assert.equal(await p.locator(".card").count(), 6);
+  await p.locator(".card").nth(4).click();
+  assert.equal(await p.locator(".db").textContent(), reference.db);
+  assert.equal((await state()).provenance.windowKcal, 1);
+  await p.locator("#alternatives").selectOption("zuker");
+  await p.getByText("Advanced settings", { exact: true }).click();
   await p.locator("textarea").first().fill("GGGGTTTTCCCC");
   await click("Predict structure");
   await p.locator(".energy strong").getByText("−3.79").waitFor();
@@ -98,13 +113,11 @@ try {
     /dna-folding-form/,
   );
   const upload = (buffer) =>
-    p
-      .locator(".mfold input")
-      .setInputFiles({
-        name: "sort.ct",
-        mimeType: "text/plain",
-        buffer: Buffer.from(buffer),
-      });
+    p.locator(".mfold input").setInputFiles({
+      name: "sort.ct",
+      mimeType: "text/plain",
+      buffer: Buffer.from(buffer),
+    });
   await upload(fixture("AAAA", [0, 0, 0, 0]));
   await p.getByText(/Sequence mismatch/).waitFor();
   const seq = "GGGGTTTTCCCC";

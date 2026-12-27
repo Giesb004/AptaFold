@@ -8,7 +8,9 @@ function validate(r: Request) {
   const issue = sequenceIssue(r.seq, r.type, 300);
   if (issue) return issue;
   if (
-    Object.keys(r).some((k) => !["seq", "type", "tempC", "saltM"].includes(k))
+    Object.keys(r).some(
+      (k) => !["seq", "type", "tempC", "saltM", "windowKcal"].includes(k),
+    )
   )
     return "Unsupported calculation parameter";
   if (
@@ -20,6 +22,14 @@ function validate(r: Request) {
     r.saltM > 2
   )
     return "Use 0–80 °C and 0.01–2 M salt.";
+  if (
+    r.windowKcal !== undefined &&
+    (!Number.isFinite(r.windowKcal) ||
+      r.windowKcal < 0 ||
+      r.windowKcal > 2 ||
+      Math.round(r.windowKcal * 100) / 100 !== r.windowKcal)
+  )
+    return "Use an energy window of 0–2 kcal/mol with at most two decimal places.";
   return "";
 }
 export const vienna: Engine = {
@@ -31,15 +41,23 @@ export const vienna: Engine = {
     ensemble: true,
     probabilities: true,
     alternatives: true,
+    maxWindowKcal: 2,
     magnesium: false,
   },
   validate,
   async predict(r, bytes) {
     const issue = validate(r);
     if (issue) throw Error(issue);
+    const band = r.windowKcal !== undefined;
     const raw = (await run(
       bytes,
-      [r.seq, Number(r.type === "DNA"), r.tempC, r.saltM].join(" "),
+      [
+        r.seq,
+        Number(r.type === "DNA"),
+        r.tempC,
+        r.saltM,
+        ...(band ? [Math.round(r.windowKcal * 100)] : []),
+      ].join(" "),
     )) as Prediction;
     if (
       !Number.isFinite(raw.ensemble) ||
@@ -59,14 +77,33 @@ export const vienna: Engine = {
       )
         throw Error("Invalid pair probability");
     }
-    // Preserve the pre-existing display policy, including identical summaries.
-    const top = raw.structures.slice(0, 2);
+    // Wuchty enumerates the MFE too. Fail closed if a stale WASM returns Zuker data.
+    const [mfe, centroid] = raw.structures;
+    const alternatives = raw.structures.slice(2);
+    if (
+      band &&
+      (!alternatives.some((s) => s.db === mfe.db) ||
+        alternatives.some(
+          (s) =>
+            !Number.isFinite(s.e) ||
+            s.e < mfe.e - 0.001 ||
+            s.e > mfe.e + r.windowKcal + 0.001,
+        ))
+    )
+      throw Error("Inconsistent energy window. Reload AptaFold and retry.");
+    const top = band ? [mfe] : [mfe, centroid];
     const seen = new Set(top.map((v) => v.db));
-    for (const s of raw.structures.slice(2).sort((a, b) => a.e - b.e)) {
+    for (const s of alternatives.sort((a, b) => a.e - b.e)) {
       if (seen.has(s.db)) continue;
       seen.add(s.db);
       top.push(s);
-      if (top.length === 10) break;
+      if (!band && top.length === 10) break;
+    }
+    if (band) {
+      const match = top.find((s) => s.db === centroid.db);
+      if (match && match !== mfe) match.kind = "Centroid";
+
+      if (!match) top.push({ ...centroid, kind: "Centroid (outside window)" });
     }
     for (const s of top) {
       parsePairs(s.db, r.seq.length);
@@ -75,10 +112,13 @@ export const vienna: Engine = {
     return {
       ...raw,
       structures: top,
+      ...(band ? { centroidDb: centroid.db } : {}),
       provenance: {
         engine: "ViennaRNA",
         version,
         parameters: parameters(r.type),
+        alternatives: band ? "Wuchty" : "Zuker",
+        windowKcal: r.windowKcal,
         temperatureC: r.tempC,
         monovalentM: r.saltM,
         doi: "10.1186/1748-7188-6-26",

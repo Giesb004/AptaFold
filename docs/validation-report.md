@@ -26,3 +26,11 @@ Gemiddelden per record. Per record drie verse Node-processen op Linux, AMD EPYC 
 **Afwijkingen.** 1AC7, 1JVE, 1D16 en 1ZIH hebben afstand nul. Bij 1AW4 (AMP-gebonden DNA) ontbreken gedeelde paren, afstand 11. Bij 1F7Y (eiwitcomplex), 1EHT en 1RAW zijn de afstanden 11, 3 en 10. Hiervoor zijn contextverschillen, beperkte modelruimte en fouten in de contactselectie mogelijke verklaringen. Geen causaal onderscheid uit deze proef.
 
 **Onzekerheid.** Eén DNA-aptameer, twee RNA-aptameren en een doelbewust geselecteerde kleine set maken populatie-intervallen misleidend. De vier exacte overeenkomsten zijn allemaal haarspelden. Geen conclusie over algemene nauwkeurigheid of actieve conformatie. Gebruik later gepaarde verschillen per onafhankelijke familie en vooraf vastgelegde intervallen volgens het [protocol](roadmap.md).
+
+## Vervolg op de ontwikkeltak • energievenster
+
+De eerdere metingen en baseline.json horen bij de oorspronkelijke WASM met SHA-256 beginnend met 2a7ecce8. De nieuwe [configuratie](../benchmarks/config.json) fixeert de herbouw met de optionele Wuchty-callback. Alle acht ontwikkelgevallen hebben dezelfde MFE en dezelfde scores als voorheen. De gereserveerde gevallen zijn niet gescoord.
+
+De 24 oorspronkelijke controles zijn opnieuw geslaagd. Per geval zijn tevens de vensters 0 en 1 kcal/mol vergeleken met de officiële ViennaRNA 2.8.0-bindings. Alle 48 vergelijkingen van structuurverzamelingen en energieën slaagden, zonder wijzigingen in MFE, centroid, ensemble en paarwaarschijnlijkheden. De synthetische overlooptest bevestigt dat de workeruitvoer bij meer dan 200 resultaten wordt geweigerd. De Chromium-test controleert de offline zoekopdracht en selectie van de vijfde structuur. Geen fysieke mobiele prestatietest uitgevoerd.
+
+De [aparte literatuurvergelijking](../benchmarks/literature/README.md) betreft 16 gepubliceerde computervoorspellingen. De twee vensters zijn per construct op aantal en treffer gecontroleerd met de Python-bindings. Deze gegevens zijn uitsluitend voor ontwikkeling.

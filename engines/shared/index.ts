@@ -4,6 +4,7 @@ export type Request = {
   type: Chemistry;
   tempC: number;
   saltM: number;
+  windowKcal?: number;
 };
 export type Provenance = {
   engine: string;
@@ -11,12 +12,15 @@ export type Provenance = {
   parameters: string;
   temperatureC: number;
   monovalentM: number;
+  alternatives: "Zuker" | "Wuchty";
+  windowKcal?: number;
   doi: string;
   limitations: readonly string[];
 };
 export type Prediction = {
   provenance: Provenance;
   structures: { db: string; kind: string; e: number }[];
+  centroidDb?: string;
   ensemble?: number;
   pairs?: Record<string, number>;
 };
@@ -29,6 +33,7 @@ export interface Engine {
     ensemble: boolean;
     probabilities: boolean;
     alternatives: boolean;
+    maxWindowKcal?: number;
     magnesium: boolean;
   };
   validate: (request: Request) => string;

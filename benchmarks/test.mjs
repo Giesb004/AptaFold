@@ -99,4 +99,29 @@ for (const [type, seq] of [
   );
   assert(result.structures.length <= 10);
 }
+for (const windowKcal of [-1, 0.001, Infinity, NaN, 2.1])
+  assert(eng.validate({ ...req, windowKcal }));
+for (const type of ["DNA", "RNA"]) {
+  const seq = type === "RNA" ? "GGGGUUUUCCCC" : req.seq;
+  const base = await eng.predict({ ...req, seq, type }, bytes);
+  for (const windowKcal of [0, 0.01, 1, 2]) {
+    const band = await eng.predict({ ...req, seq, type, windowKcal }, bytes);
+    assert.equal(band.provenance.alternatives, "Wuchty");
+    assert.deepEqual(band.structures[0], base.structures[0]);
+    assert.equal(band.ensemble, base.ensemble);
+    assert.deepEqual(band.pairs, base.pairs);
+    assert.equal(band.centroidDb, base.structures[1].db);
+    assert.equal(
+      new Set(band.structures.map((s) => s.db)).size,
+      band.structures.length,
+    );
+  }
+}
+await assert.rejects(
+  eng.predict(
+    { ...req, windowKcal: 2, seq: "GCGTTGCGAGATATGCAT".repeat(8) },
+    bytes,
+  ),
+  /Over 200/,
+);
 console.log("Synthetic checks passed");

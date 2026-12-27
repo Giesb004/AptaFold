@@ -89,5 +89,31 @@
       [21, 35, 2],
       [24, 32, 2]
     ]
+  },
+  {
+    "id": "SL1",
+    "doi": "10.1039/d4sc04424j",
+    "fig": "2A",
+    "seq": "ATCAGGCTGGATGGTAGCTCGGTCGGGGTGGGTGGGTTGGCAAGTCTGAT",
+    "stems": [[6, 18, 3]],
+    "tempC": 37
+  },
+  {
+    "id": "CSL1",
+    "doi": "10.1039/d4sc04424j",
+    "fig": "2B",
+    "seq": "ATCAGGCTGGATGGTAGCTCGGTCGGGGTGGGTGGGTTGGCAAGCCTGAT",
+    "stems": [[1, 50, 7]],
+    "tempC": 37
+  },
+  {
+    "id": "S10",
+    "doi": "10.1021/acs.analchem.3c01995",
+    "fig": "3A",
+    "seq": "TTCAGCACTCCACGCATAGCTCCACGATGTAGGATCCACATGAGCGCTCCTGTTACCCTGCCTATGCGTGCTACCGTGAA",
+    "stems": [
+      [11, 70, 9],
+      [31, 51, 4]
+    ]
   }
 ]
