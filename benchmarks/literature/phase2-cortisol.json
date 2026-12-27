@@ -1,0 +1,49 @@
+{
+  "source": "fe32a49e54dc226a592c0e315f91cc01db902ec65073385437bf58eefc83c57f",
+  "count": 25000,
+  "runs": {
+    "2": {
+      "exact": 4301,
+      "mismatch": 0,
+      "n": 25000,
+      "meanF1": 0.54811358
+    },
+    "1": {
+      "exact": 4253,
+      "mismatch": 1,
+      "n": 25000,
+      "fixedMismatch": 0,
+      "meanF1": 0.5390703
+    },
+    "3": {
+      "exact": 4264,
+      "mismatch": 431,
+      "n": 25000,
+      "fixedMismatch": 0,
+      "meanF1": 0.54044378
+    }
+  },
+  "d1To3": {
+    "changed": 472,
+    "lower": 518,
+    "higher": 0,
+    "gained": 53,
+    "lost": 42,
+    "blockedTests": 520,
+    "blockedDifferent": 0
+  },
+  "strata": {
+    "flush": {
+      "count": 464,
+      "exact2": 39,
+      "exact1": 11,
+      "exact3": 62
+    },
+    "other": {
+      "count": 24536,
+      "exact2": 4262,
+      "exact1": 4242,
+      "exact3": 4202
+    }
+  }
+}

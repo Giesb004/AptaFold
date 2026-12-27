@@ -42,3 +42,7 @@ De [CSr3-analyse](../benchmarks/literature/cortisol/) geeft 17 exacte MFE-treffe
 ## Fase 1 van het DNA-onderzoek
 
 De [native validatie](../benchmarks/literature/phase1.md) bevestigt de opgeslagen MFE-uitkomsten en geeft volledige energieën voor beide vaste structuren per construct en model. Mathews 2004 blijft de standaard.
+
+## Fase 2 van het DNA-onderzoek
+
+De [coaxiale MFE-controle](../benchmarks/literature/phase2.md) laat vier extra treffers zien binnen één reeks. In de volledige cortisolselectie haalt d3 37 treffers minder dan d2. De losse d3-evaluator verschilt bij negen van 31 en 431 van 25.000 voorspellingen van de zoekenergie. Behoud d2. Geen d3-ensemble afleiden uit deze berekeningen.
