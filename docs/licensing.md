@@ -52,3 +52,14 @@ De [bronnen en modelconventies](../benchmarks/core/salt.md) zijn vastgelegd voor
 ## DNA-smeltproef
 
 [Kuznetsov, Ren, Woodson en Ansari, Nucleic Acids Research 36 (2008) 1098–1112](https://doi.org/10.1093/nar/gkm1083), tabel 1, [CC BY-NC 2.0 UK](https://creativecommons.org/licenses/by-nc/2.0/uk/). De natriumreeks is in dit artikel toegeschreven aan Shen, Kuznetsov en Ansari (2001). De niet-commerciële onderzoeksproef leest het artikel lokaal en berekent eigen verschillen en gevoeligheidsbereiken. De brontabel, HTML, figuren en ruwe meetbestanden blijven buiten de repository en de app. Controleer hergebruik en afgeleide gegevens afzonderlijk vóór commerciële distributie.
+
+## Vrij te gebruiken DNA-parameterset
+
+Dit is de eerste parametertabel die de repository zelf meelevert. [Volledige herkomst en controles](../benchmarks/core/free.md).
+
+- [seqfold 0.10.2](https://github.com/Lattice-Automation/seqfold), `src/core/data.rs`, MIT, © 2019 Lattice Automation. MIT staat herdistributie en commercieel gebruik toe mits copyright en licentietekst behouden blijven. Beide staan in [additional-notices.txt](../public/additional-notices.txt). De compilatie in [dna-santalucia.json](../engines/aptafold-core/free/dna-santalucia.json) vermeldt de SHA-256 van het gelezen bronbestand.
+- [Biopython 1.86](https://github.com/biopython/biopython/blob/biopython-186/Bio/SeqUtils/MeltingTemp.py) biedt voor dit bestand een BSD-3-Clause-keuze. Alleen gebruikt als onafhankelijke kruiscontrole. Er is geen Biopython-code of -afhankelijkheid opgenomen; de vermelding staat er omdat de getallen zijn vergeleken.
+- **Blokkade 1.** De terminale mismatches zijn door Biopython toegeschreven aan octrooiaanvraag SantaLucia & Peyret 2001, WO 01/94611, en niet aan een artikel. Auteursrecht op meetwaarden en octrooirecht zijn verschillende vragen. De aanvraag is uit 2001, dus een verleend octrooi zou omstreeks 2021 zijn verlopen. Dit is geen juridische beoordeling. Laat dit afzonderlijk toetsen. De tabel is apart gemarkeerd zodat zij zonder de rest verwijderd kan worden.
+- **Blokkade 2.** Voor de lustabellen, de vertakkingsconstanten en de speciale haarspelden is geen tweede vrij gelicentieerde implementatie gevonden en documenteert seqfold de herkomst niet per getal. Niet vrijgeven zonder terugkoppeling naar de oorspronkelijke publicatie per tabel.
+
+ViennaRNA blijft de actieve engine en zijn tabellen blijven buiten de repository, omdat de voorwaarden betaalde herdistributie verbieden. Zolang die engine meegeleverd wordt, kan AptaFold zelf geen vrije licentie krijgen. Dat is de aanleiding voor deze set. De set is geen vervanging van Mathews 2004 of NUPACK dna04 en nog niet vrijgegeven.

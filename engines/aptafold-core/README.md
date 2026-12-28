@@ -35,3 +35,9 @@ Bronnen en toepassingsgrenzen staan in het [register](../../docs/scientific-sour
 ## Contactkansen bij een vaste lus
 
 `contactProfile(loop, score)` in [stacking.ts](stacking.ts) gebruikt ééngebaseerde uiteinden en een pure scorefunctie in G/(RT). Het geeft de volledige som, de som zonder coaxiale contacten, de kans daarop en per toegestane contactrand de voorwaardelijk beperkte som en marginale kans. De looptijd is kwadratisch in het aantal uiteinden. Zie [NMR-controle](../../benchmarks/experimental/twj.md).
+
+## Vrij te gebruiken parameterset
+
+[free/index.ts](free/index.ts) laadt [dna-santalucia.json](free/dna-santalucia.json), de eerste parametertabel die deze repository zelf meelevert. `validate(set)` controleert formaat, volledigheid en spiegelsleutels. `at(set, tempC)` rekent ΔH en ΔS om naar ΔG(T) in kcal/mol en geeft `look(tabel, sleutel)`, die beide duplexoriëntaties probeert. `load(bytes, tempC)` doet beide vanuit een bestand.
+
+Deze set stuurt de vouwcode nog niet aan. `dna()` verwacht de tabelvormen van ViennaRNA en de vrije set heeft een andere modelvorm: geen int11, int21 of int22, één interne en één terminale mismatchtabel in plaats van vier contextafhankelijke, geen NINIO-asymmetrie, en vertakkingsconstanten zonder enthalpie die de temperatuur niet volgen (`temperatureDependent: false`). De referentie is 1 M NaCl en niet de interne 1,021 M van ViennaRNA. [Herkomst, controles en openstaande rechtenvragen](../../benchmarks/core/free.md).

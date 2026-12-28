@@ -92,3 +92,7 @@ De [zoutproef](../benchmarks/core/salt.md) bevestigt 786 van 786 minimumenergie�
 ## DNA-smeltreeks en gecombineerde ionproef
 
 De [poly(dT)-proef](../benchmarks/experimental/melting.md) geeft gemiddeld 8,56 °C overschatting bij de vaste stam voor vijf verwante constructen in nominale 100 mM NaCl. De 305 combinaties van sequentie en temperatuur komen overeen met native ViennaRNA voor vaste energie en MFE. De magnesiumbuffers vallen buiten het toepassingsgebied van de mengselformule. De [combinatie van stapeling en ionmodellen](../benchmarks/core/salt.md#combinatie-met-stapeling) geeft uitsluitend extra exacte treffers binnen E2-5. Geen aanpassing van de standaard.
+
+## Vrij te gebruiken DNA-parameterset
+
+De [samengestelde set](../benchmarks/core/free.md) is de eerste parametertabel in de repository zelf. De stapelings-, mismatch- en overhangtabellen zijn kruisgecontroleerd tegen seqfold onder MIT en Biopython onder BSD-3: 507 vergelijkingen, nul afwijkingen, en de omrekening van ΔH en ΔS naar ΔG₃₇ reproduceert de gepubliceerde kolom binnen 0,0147 kcal/mol. De luslaag rust op één bron zonder herkomst per getal en de terminale mismatches komen uit een octrooiaanvraag. De set is daarom samengesteld en geverifieerd, maar niet vrijgegeven, en stuurt de vouwcode niet aan. De app en haar standaardinstellingen blijven ongewijzigd.

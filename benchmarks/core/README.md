@@ -48,3 +48,7 @@ diff -u benchmarks/core/cohort.json "$work/cohort.json"
 ```
 
 Controleer bij andere platforms eventuele verschillen in de laatste decimalen van drijvendekommagetallen afzonderlijk.
+
+## Vrij te gebruiken parameterset
+
+De [vrije set](free.md) is apart van bovenstaande vergelijking. Zij levert eigen tabellen mee onder MIT- en BSD-3-voorwaarden en wordt nog niet door de vouwcode gebruikt. Controleer met `node benchmarks/core/free.mjs`, of met de twee bronbestanden als argument voor de volledige kruiscontrole.
