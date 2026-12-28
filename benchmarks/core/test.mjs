@@ -75,6 +75,8 @@ for (const seq of [
   assert.equal(all.length, new Set(all).size);
   for (const fn of [
     undefined,
+    "exclusive",
+    "junction-proxy",
     () => 0,
     fixture,
     (_c, _e, k) => (k === "coax" ? -20 : 0),
@@ -131,3 +133,15 @@ assert.equal(fold(long).db, boundary.db);
 // Fixed native control from ViennaRNA 2.8.0, DNA Mathews 2004, dangles=2.
 assert.equal(boundary.mfe, -100);
 assert.equal(boundary.db, "(".repeat(48) + "...." + ")".repeat(48));
+
+assert.throws(() => dna("GAAAC", p, "bad"));
+for (const [mode, count] of [
+  ["exclusive", 1n],
+  ["junction-proxy", 4n],
+]) {
+  assert.equal(
+    evaluate(dna("GGAAACGAAACC", p, mode), "((...)(...))").states,
+    count,
+  );
+  assert.equal(evaluate(dna("GAAACGAAAC", p, mode), "(...)(...)").states, 1n);
+}

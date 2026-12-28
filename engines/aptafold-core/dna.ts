@@ -85,7 +85,21 @@ export async function parameters(
 }
 export type Tables = Awaited<ReturnType<typeof parameters>>;
 
-export function dna(seq: string, p: Tables, interaction?: Interaction) {
+export function dna(
+  seq: string,
+  p: Tables,
+  interaction?: Interaction | "exclusive" | "junction-proxy",
+) {
+  if (
+    interaction !== undefined &&
+    typeof interaction !== "function" &&
+    interaction !== "exclusive" &&
+    interaction !== "junction-proxy"
+  )
+    throw Error("Unknown stacking model");
+  const allowCoax = (cyclic: boolean) =>
+    typeof interaction === "function" ||
+    (cyclic && interaction === "junction-proxy");
   if (!seq.length || seq.length > maxLength || /[^ACGT]/.test(seq))
     throw Error("Expected 1–100 DNA bases");
   const n = seq.length;
@@ -149,11 +163,44 @@ export function dna(seq: string, p: Tables, interaction?: Interaction) {
   }
   function extra(cyclic: boolean, e: End, term: Term, next?: End) {
     if (!interaction) throw Error("No microstate model supplied");
-    const value = interaction(cyclic, e, term, next) * 100;
+    let value: number;
+    if (typeof interaction === "function")
+      value = interaction(cyclic, e, term, next) * 100;
+    else {
+      const [i, j] = e,
+        t = types[i][j];
+      if (term === "coax") {
+        if (!next || !allowCoax(cyclic))
+          throw Error("Excluded coaxial contact");
+        // Diagnostic duplex approximation. Both ends face away from the junction.
+        // Put the closing pair first for either neighbor, matching the d3 convention.
+        const [k, l] = next,
+          a = types[j][i],
+          b = types[l][k];
+        value =
+          p.stack[k > l ? 7 * b + a : 7 * a + b] -
+          penalty(t) -
+          penalty(types[k][l]);
+      } else if (term === "both")
+        value = mm(cyclic ? p.ml : p.ext, t, i - 1, j + 1);
+      else if (term === "left") value = p.d5[t * 5 + bases[i - 1]];
+      else value = p.d3[t * 5 + bases[j + 1]];
+    }
     if (!Number.isFinite(value)) throw Error("Missing interaction energy");
     return value;
   }
-  return { seq, p, n, valid, hairpin, inner, end, extra, micro: !!interaction };
+  return {
+    seq,
+    p,
+    n,
+    valid,
+    hairpin,
+    inner,
+    end,
+    extra,
+    allowCoax,
+    micro: !!interaction,
+  };
 }
 export type Model = ReturnType<typeof dna>;
 
@@ -216,6 +263,7 @@ export function evaluate(m: Model, db: string) {
             kind === "coax" ? oriented[(i + 1) % ends.length] : undefined,
           ) /
           (100 * m.p.rt),
+        m.allowCoax(cyclic),
       );
       states *= s.states;
       minimum += s.minimum * m.p.rt;

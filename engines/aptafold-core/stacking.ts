@@ -81,7 +81,7 @@ function fits(a: Choice, b: Choice, gap: number) {
 }
 
 // Transfer over helix ends. A coaxial edge is charged only at its source.
-export function stacking(loop: Junction, score: Score) {
+export function stacking(loop: Junction, score: Score, allowCoax = true) {
   const { cyclic, ends, gaps } = loop,
     n = ends.length;
   if (
@@ -98,9 +98,9 @@ export function stacking(loop: Junction, score: Score) {
     if (l) states.set("left", finite(score(loop, i, "left")));
     if (r) states.set("right", finite(score(loop, i, "right")));
     if (l && r) states.set("both", finite(score(loop, i, "both")));
-    if (!r && (cyclic || i < n - 1))
+    if (allowCoax && !r && (cyclic || i < n - 1))
       states.set("coax", finite(score(loop, i, "coax")));
-    if (!l && (cyclic || i > 0)) states.set("incoming", 0);
+    if (allowCoax && !l && (cyclic || i > 0)) states.set("incoming", 0);
     return states;
   });
   let total: Sum | undefined;

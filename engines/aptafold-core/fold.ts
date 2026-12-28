@@ -54,7 +54,7 @@ export function fold(m: Model) {
             : 0;
         emit(close + (left + right) * p.unpaired + extra, rest);
       }
-    if (!micro) return;
+    if (!m.allowCoax(true)) return;
     // The closing end may instead consume the first or the last helix.
     for (let k = i + 5; k <= j - 6; k++) {
       const first = get("B", i + 1, k),
@@ -112,7 +112,7 @@ export function fold(m: Model) {
               : 0;
           emit(base + u * (left + right) + extra, helix, suffix);
         }
-        if (!micro || left) continue;
+        if (left || !m.allowCoax(cycle)) continue;
         for (let b = l + 5; b <= j; b++) {
           const next = get("B", l + 1, b);
           if (!next) continue;

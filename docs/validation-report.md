@@ -76,3 +76,7 @@ De [NMR-pilot](../benchmarks/experimental/README.md) registreert elf deposities,
 ## Zelfstandig DNA-onderzoeksprototype
 
 De [vergelijking van AptaFold Core](../benchmarks/core/) omvat volledige opsomming op korte strengen, vaste motieven, vier combinaties van temperatuur en zout en de CSr3-selectie. Alle 524 MFE-waarden voor A en B100 komen overeen met native ViennaRNA 2.8.0 bij gedeelde parameters. De partitie- en kansberekeningen vertonen meetbare verschillen. Expliciete coaxiale stapeling is alleen algoritmisch getoetst. De experimentele validatie en rechtencontrole blijven open. ViennaRNA blijft de enige actieve engine.
+
+## Vervolgproef met coaxiale stapeling
+
+De [vergelijking van drie modellen](../benchmarks/core/junction.md) laat vier extra exacte treffers zien binnen één publicatie. Buiten die reeks daalt de gemiddelde paar-F1 bij het toevoegen van coaxiale contacten van 0,5597 naar 0,5182. Bij CSr3 blijft het aantal exacte treffers tussen beide proefvarianten gelijk op 18 van 100. De duplexbenadering blijft beperkt tot onderzoek.

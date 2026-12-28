@@ -1,0 +1,374 @@
+{
+  "temp": 25,
+  "salt": 1,
+  "A": {
+    "n": 31,
+    "scores": [
+      {
+        "mode": "baseline",
+        "exact": 4,
+        "f1": 0.58036849,
+        "meanNll": 5.3404259,
+        "sameNativeEnergy": 31
+      },
+      {
+        "mode": "exclusive",
+        "exact": 4,
+        "f1": 0.58699075,
+        "meanNll": 5.61042394,
+        "sameNativeEnergy": 31
+      },
+      {
+        "mode": "junction-proxy",
+        "exact": 8,
+        "f1": 0.58032697,
+        "meanNll": 5.96541671,
+        "sameNativeEnergy": 28
+      }
+    ],
+    "changed": 10,
+    "lower": 11,
+    "meanContactProbability": 0.35917987
+  },
+  "withoutE2": {
+    "n": 27,
+    "scores": [
+      {
+        "mode": "baseline",
+        "exact": 4,
+        "f1": 0.55206329,
+        "meanNll": 5.74616444,
+        "sameNativeEnergy": 27
+      },
+      {
+        "mode": "exclusive",
+        "exact": 4,
+        "f1": 0.55966663,
+        "meanNll": 6.20283982,
+        "sameNativeEnergy": 27
+      },
+      {
+        "mode": "junction-proxy",
+        "exact": 4,
+        "f1": 0.51815319,
+        "meanNll": 6.60575092,
+        "sameNativeEnergy": 24
+      }
+    ],
+    "changed": 6,
+    "lower": 7,
+    "meanContactProbability": 0.31627592
+  },
+  "B100": {
+    "n": 100,
+    "scores": [
+      {
+        "mode": "baseline",
+        "exact": 17,
+        "f1": 0.56791475,
+        "meanNll": 4.54572315
+      },
+      {
+        "mode": "exclusive",
+        "exact": 18,
+        "f1": 0.5569818,
+        "meanNll": 4.83645318
+      },
+      {
+        "mode": "junction-proxy",
+        "exact": 18,
+        "f1": 0.56142624,
+        "meanNll": 4.84661812
+      }
+    ],
+    "changed": 2,
+    "lower": 2,
+    "meanContactProbability": 0.06640736
+  },
+  "papers": {
+    "10.1021/jacsau.5c01357": {
+      "n": 4,
+      "scores": [
+        {
+          "mode": "baseline",
+          "exact": 0,
+          "f1": 0.77142857,
+          "meanNll": 2.60169078,
+          "sameNativeEnergy": 4
+        },
+        {
+          "mode": "exclusive",
+          "exact": 0,
+          "f1": 0.77142857,
+          "meanNll": 1.6116167,
+          "sameNativeEnergy": 4
+        },
+        {
+          "mode": "junction-proxy",
+          "exact": 4,
+          "f1": 1,
+          "meanNll": 1.64316079,
+          "sameNativeEnergy": 4
+        }
+      ],
+      "changed": 4,
+      "lower": 4,
+      "meanContactProbability": 0.64878149
+    },
+    "10.3390/s25020569": {
+      "n": 1,
+      "scores": [
+        {
+          "mode": "baseline",
+          "exact": 0,
+          "f1": 0.14285714,
+          "meanNll": 5.415541,
+          "sameNativeEnergy": 1
+        },
+        {
+          "mode": "exclusive",
+          "exact": 0,
+          "f1": 0.13333333,
+          "meanNll": 5.58721998,
+          "sameNativeEnergy": 1
+        },
+        {
+          "mode": "junction-proxy",
+          "exact": 0,
+          "f1": 0.13333333,
+          "meanNll": 6.0843937,
+          "sameNativeEnergy": 1
+        }
+      ],
+      "changed": 0,
+      "lower": 0,
+      "meanContactProbability": 0.39175269
+    },
+    "10.3390/ijms262211234": {
+      "n": 2,
+      "scores": [
+        {
+          "mode": "baseline",
+          "exact": 0,
+          "f1": 0.68115942,
+          "meanNll": 4.71167805,
+          "sameNativeEnergy": 2
+        },
+        {
+          "mode": "exclusive",
+          "exact": 0,
+          "f1": 0.6969697,
+          "meanNll": 6.13269357,
+          "sameNativeEnergy": 2
+        },
+        {
+          "mode": "junction-proxy",
+          "exact": 0,
+          "f1": 0.68115942,
+          "meanNll": 5.20516353,
+          "sameNativeEnergy": 2
+        }
+      ],
+      "changed": 1,
+      "lower": 1,
+      "meanContactProbability": 0.41138871
+    },
+    "10.1038/s41598-021-83640-z": {
+      "n": 6,
+      "scores": [
+        {
+          "mode": "baseline",
+          "exact": 4,
+          "f1": 0.66666667,
+          "meanNll": 1.8087669,
+          "sameNativeEnergy": 6
+        },
+        {
+          "mode": "exclusive",
+          "exact": 4,
+          "f1": 0.66666667,
+          "meanNll": 1.92355952,
+          "sameNativeEnergy": 6
+        },
+        {
+          "mode": "junction-proxy",
+          "exact": 4,
+          "f1": 0.66666667,
+          "meanNll": 1.92773705,
+          "sameNativeEnergy": 6
+        }
+      ],
+      "changed": 0,
+      "lower": 0,
+      "meanContactProbability": 0.00414542
+    },
+    "10.1039/d4sc04424j": {
+      "n": 2,
+      "scores": [
+        {
+          "mode": "baseline",
+          "exact": 0,
+          "f1": 0.29166667,
+          "meanNll": 9.29547761,
+          "sameNativeEnergy": 2
+        },
+        {
+          "mode": "exclusive",
+          "exact": 0,
+          "f1": 0.29166667,
+          "meanNll": 9.91511397,
+          "sameNativeEnergy": 2
+        },
+        {
+          "mode": "junction-proxy",
+          "exact": 0,
+          "f1": 0.29166667,
+          "meanNll": 10.12983274,
+          "sameNativeEnergy": 2
+        }
+      ],
+      "changed": 0,
+      "lower": 0,
+      "meanContactProbability": 0.19083098
+    },
+    "10.1021/acs.analchem.3c01995": {
+      "n": 1,
+      "scores": [
+        {
+          "mode": "baseline",
+          "exact": 0,
+          "f1": 0.45714286,
+          "meanNll": 8.97699204,
+          "sameNativeEnergy": 1
+        },
+        {
+          "mode": "exclusive",
+          "exact": 0,
+          "f1": 0.41176471,
+          "meanNll": 9.17027157,
+          "sameNativeEnergy": 1
+        },
+        {
+          "mode": "junction-proxy",
+          "exact": 0,
+          "f1": 0.45714286,
+          "meanNll": 11.27489866,
+          "sameNativeEnergy": 0
+        }
+      ],
+      "changed": 1,
+      "lower": 1,
+      "meanContactProbability": 0.87810888
+    },
+    "10.1093/nar/gkaa849": {
+      "n": 4,
+      "scores": [
+        {
+          "mode": "baseline",
+          "exact": 0,
+          "f1": 0.80964518,
+          "meanNll": 4.70955039,
+          "sameNativeEnergy": 4
+        },
+        {
+          "mode": "exclusive",
+          "exact": 0,
+          "f1": 0.80964518,
+          "meanNll": 5.42944278,
+          "sameNativeEnergy": 4
+        },
+        {
+          "mode": "junction-proxy",
+          "exact": 0,
+          "f1": 0.80964518,
+          "meanNll": 5.60879056,
+          "sameNativeEnergy": 4
+        }
+      ],
+      "changed": 0,
+      "lower": 0,
+      "meanContactProbability": 0.16316723
+    },
+    "10.3390/bios14100464": {
+      "n": 6,
+      "scores": [
+        {
+          "mode": "baseline",
+          "exact": 0,
+          "f1": 0.15952849,
+          "meanNll": 8.62448468,
+          "sameNativeEnergy": 6
+        },
+        {
+          "mode": "exclusive",
+          "exact": 0,
+          "f1": 0.19762373,
+          "meanNll": 8.70832392,
+          "sameNativeEnergy": 6
+        },
+        {
+          "mode": "junction-proxy",
+          "exact": 0,
+          "f1": 0.15952849,
+          "meanNll": 9.26323579,
+          "sameNativeEnergy": 5
+        }
+      ],
+      "changed": 2,
+      "lower": 3,
+      "meanContactProbability": 0.38469079
+    },
+    "10.3390/molecules28041682": {
+      "n": 5,
+      "scores": [
+        {
+          "mode": "baseline",
+          "exact": 0,
+          "f1": 0.83286102,
+          "meanNll": 6.2603769,
+          "sameNativeEnergy": 5
+        },
+        {
+          "mode": "exclusive",
+          "exact": 0,
+          "f1": 0.83286102,
+          "meanNll": 7.02289937,
+          "sameNativeEnergy": 5
+        },
+        {
+          "mode": "junction-proxy",
+          "exact": 0,
+          "f1": 0.65165124,
+          "meanNll": 8.14899816,
+          "sameNativeEnergy": 4
+        }
+      ],
+      "changed": 2,
+      "lower": 2,
+      "meanContactProbability": 0.61589255
+    }
+  },
+  "nativeDifferences": [
+    {
+      "key": "S10",
+      "mode": "junction-proxy",
+      "native": -15.41,
+      "mfe": -15.78,
+      "db": "((((......((((((((((((....((((.......))))))))((............)).))))))))......))))"
+    },
+    {
+      "key": "PDPN-A1",
+      "mode": "junction-proxy",
+      "native": -12.69,
+      "mfe": -13.06,
+      "db": "..(((..(((.((((..........))))((((.....((((........))))...)))).)))..)))......"
+    },
+    {
+      "key": "AptFAP-A4",
+      "mode": "junction-proxy",
+      "native": -16.69,
+      "mfe": -16.96,
+      "db": ".....(((((((..(((.((((...)))).)))(.....).))))....)))(((((((((....)))...))))))..."
+    }
+  ]
+}
