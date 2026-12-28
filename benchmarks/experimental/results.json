@@ -1,0 +1,81 @@
+[
+  {
+    "id": "7QB3",
+    "type": "DNA",
+    "state": "bound",
+    "db": "(((((((((........)))..))))))",
+    "mfeKcal": -8.7,
+    "metrics": {
+      "predicted": 9,
+      "reference": 10,
+      "shared": 5,
+      "exact": false,
+      "sensitivity": 0.5,
+      "precision": 0.5555555555555556,
+      "f1": 0.5263157894736842,
+      "distance": 9
+    },
+    "count": 1,
+    "ranks": {
+      "energy": null,
+      "expectedDistance": null,
+      "MEA1": null
+    }
+  },
+  {
+    "id": "1DB6",
+    "type": "DNA",
+    "state": "bound",
+    "db": "((((((..........))))))",
+    "mfeKcal": -5.94,
+    "metrics": {
+      "predicted": 6,
+      "reference": 7,
+      "shared": 6,
+      "exact": false,
+      "sensitivity": 0.8571428571428571,
+      "precision": 1.0,
+      "f1": 0.9230769230769231,
+      "distance": 1
+    },
+    "mask4and18": {
+      "predicted": 4,
+      "reference": 5,
+      "shared": 4,
+      "exact": false,
+      "sensitivity": 0.8,
+      "precision": 1.0,
+      "f1": 0.8888888888888888,
+      "distance": 1
+    },
+    "count": 2,
+    "ranks": {
+      "energy": null,
+      "expectedDistance": null,
+      "MEA1": null
+    }
+  },
+  {
+    "id": "2JWV",
+    "type": "RNA",
+    "state": "free",
+    "db": "(((((....((((....))))...)))))",
+    "mfeKcal": -7.42,
+    "metrics": {
+      "predicted": 9,
+      "reference": 9,
+      "shared": 9,
+      "exact": true,
+      "sensitivity": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "distance": 0
+    },
+    "count": 1,
+    "ranks": {
+      "energy": 1,
+      "expectedDistance": 1,
+      "MEA1": 1
+    }
+  }
+]

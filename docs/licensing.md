@@ -34,3 +34,9 @@ Alleen controlecode en afgeleide energieresultaten zijn opgenomen. De externe br
 ## Fase 4
 
 [De losse analyse](../benchmarks/literature/phase4-ions.py) berekent een gepubliceerde wiskundige relatie met de in [S5–S8](https://doi.org/10.1021/acssynbio.9b00523.s001) vermelde coëfficiënten. De herkomst en beperkingen staan in het [bronnenregister](scientific-sources.md#ionen-en-temperatuur-in-fase-4). Geen NUPACK-software, parameterbestanden, brontabellen of figuren gebruikt. Deze controle verleent geen distributierechten op materiaal van de auteurs. Geen nieuwe parameters in de app of Core. De CSr3-bron blijft bij de auteurs.
+
+## NMR-pilot fase 6
+
+De [structuurregistratie](../benchmarks/experimental/registry.json) verwijst naar openbare [wwPDB-archiefgegevens onder CC0](https://www.rcsb.org/pages/policies). Bronvermelding per depositie via PDB-ID en primaire DOI. De PDB-bestanden blijven buiten de repository. De contactaantallen zijn lokaal afgeleid. De teksten, figuren en supplementen van de publicaties zijn niet overgenomen.
+
+[Biotite 1.5.0](https://pypi.org/project/biotite/1.5.0/) is uitsluitend een lokaal analysehulpmiddel. Het geïnstalleerde pakket vermeldt BSD-3-Clause, © 2017 The Biotite contributors. Bij herdistributie van de software copyright, voorwaarden en disclaimer behouden en geen aanbeveling door auteurs suggereren. Er zijn geen Biotite-code, bibliotheken of modeltabellen in de PWA opgenomen.

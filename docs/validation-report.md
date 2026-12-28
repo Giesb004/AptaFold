@@ -68,3 +68,7 @@ Deze tests gebruiken de bestaande WASM en een lokale Chromium-sessie. Geen herbo
 ## Fase 5 • Geïntegreerde benchmark
 
 [Rapport, methode en herhaalcommando's](../benchmarks/literature/phase5.md). Eén lokaal protocol vergelijkt MFE-varianten, centroid, de standaardlijst en twee energievensters met drie ordeningen. Exacte overeenkomst, F1, precisie, sensitiviteit, paarafstand, top-k en dekking hebben expliciete noemers. De vergelijking per artikel en constructreeks blijft gescheiden van CSr3. De nieuwe benchmark gebruikt geen gereserveerde testfamilies en verandert geen appinstellingen.
+
+## Fase 6 • Experimentele bronnen
+
+De [NMR-pilot](../benchmarks/experimental/README.md) registreert elf deposities, annoteert vier en vergelijkt drie met de native referentie en de appadapter. Het protocol en de afgeleide paarsets zijn vóór voorspelling vastgelegd in e7346fb. De twee DNA-vergelijkingen betreffen gebonden complexen, de RNA-vergelijking een vrij aptameer. De reserves zijn ongescoord. Er is nog geen onafhankelijk beoordeelde vrije ssDNA-testset. De primaire vergelijking uit het [protocol](../benchmarks/experimental/protocol.md) blijft open.
