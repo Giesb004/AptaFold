@@ -1,4 +1,5 @@
-node_modules/
-dist/
 *.zip
 .DS_Store
+E2-5-1-diagram.*
+dist/
+node_modules/
