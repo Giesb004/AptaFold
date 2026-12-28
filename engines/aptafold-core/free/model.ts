@@ -62,11 +62,20 @@ export function freeDna(
   const quad = (a: number, b: number, c: number, d: number) =>
     seq[a] + seq[b] + "/" + seq[c] + seq[d];
 
-  // Terminal mismatch stabilisation. The table holds no entry when the two
-  // flanking bases would themselves form a canonical pair; upstream treats that
-  // as no contribution, since in a loop those bases are unpaired by definition.
+  // Direct lookup, never mirrored. In the mismatch tables the first pair is
+  // the closing pair of the helix and the second is the unpaired mismatch, so
+  // the two roles are not interchangeable: mirroring "GA/TT" lands on "TT/AG",
+  // which describes a Watson-Crick closing pair carrying a G-T mismatch, a
+  // different measurement. Mirroring stays valid in stack(), where both pairs
+  // sit inside the helix and the stack reads the same from either strand.
+  const exact = (name: keyof typeof t, k: string) =>
+    (t[name] as Record<string, number>)[k];
+
+  // Terminal mismatch stabilisation. Absent for every G-T closing pair: the
+  // published table covers Watson-Crick closing pairs only. No contribution is
+  // assigned rather than borrowing a value measured for something else.
   const terminal = (a: number, b: number, c: number, d: number) =>
-    get("terminalMismatch", quad(a, b, c, d)) ?? 0;
+    exact("terminalMismatch", quad(a, b, c, d)) ?? 0;
 
   // A mismatch stacked on a closing pair. Never falls back to the canonical
   // table: two bases that would pair are still unpaired inside a loop, so they
@@ -74,7 +83,7 @@ export function freeDna(
   // stack_e and skips the mismatched bases entirely, which makes a fabricated
   // 1x1 loop cheaper than a continuous helix. Not followed here.
   const mismatch = (a: number, b: number, c: number, d: number) =>
-    get("internalMismatch", quad(a, b, c, d)) ?? 0;
+    exact("internalMismatch", quad(a, b, c, d)) ?? 0;
 
   const canPair = (a: string, b: string) =>
     watson[a] === b || (wobble && ((a === "G" && b === "T") || (a === "T" && b === "G")));

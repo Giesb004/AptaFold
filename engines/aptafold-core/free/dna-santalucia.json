@@ -34,7 +34,7 @@
   "terminalMismatch": {
    "primary": "SantaLucia & Peyret 2001, patent application WO 01/94611",
    "crosschecked": "Biopython DNA_TMM1, 48/48 shared entries identical",
-   "rights": "PATENT APPLICATION, not a journal article. Copyright in the numbers is one question, patent rights another. Filing is from 2001, so a granted patent would have expired around 2021. Needs separate review before release."
+   "rights": "Traced to a patent application rather than a journal article. Recorded as ceased: priority 7 June 2000, filed 7 June 2001, published 13 December 2001, lapsed around 7 December 2002, and 20 years from filing ran out in June 2021 in any case. A patent covers a method, not measured numbers. Redistributed under the MIT and BSD-3 terms of the implementations the values were taken and confirmed from. Not a legal opinion; the ceased status was established outside this repository and is not verifiable from here."
   },
   "danglingEnd": {
    "primary": "Bommarito, Peyret & SantaLucia 2000, Nucleic Acids Res 28:1929",

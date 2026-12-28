@@ -1,6 +1,6 @@
 # Vrij te gebruiken DNA-parameterset
 
-**Besluit.** De set is samengesteld en geverifieerd, maar nog niet vrijgegeven. De stapelings- en mismatchlaag is kruisgecontroleerd tegen twee onafhankelijk gelicentieerde implementaties zonder één afwijking. De luslaag rust op één bron en de terminale mismatches zijn afkomstig uit een octrooiaanvraag. Deze twee punten blokkeren een vrije licentie voor de set als geheel.
+**Besluit.** De set is samengesteld en geverifieerd. De stapelings- en mismatchlaag is kruisgecontroleerd tegen twee onafhankelijk gelicentieerde implementaties zonder één afwijking. Eén punt blokkeert een vrije licentie voor de set als geheel: de luslaag rust op één bron zonder herkomst per getal. De terminale mismatches golden eerder als tweede blokkade wegens een octrooiaanvraag; die is vervallen, zie hieronder.
 
 Dit is de eerste parameterset die de repository zelf meelevert. Alle eerdere tabellen blijven buiten Git omdat de ViennaRNA-voorwaarden betaalde herdistributie verbieden. MIT en BSD-3 staan herdistributie met bronvermelding juist wel toe. Daarom staat [dna-santalucia.json](../../engines/aptafold-core/free/dna-santalucia.json) wel in de repository en de Mathews 2004-tabellen niet.
 
@@ -13,7 +13,7 @@ De set is **niet** Mathews 2004 en **niet** NUPACK dna04. Hij is grover dan beid
 | stack | 10 | SantaLucia & Hicks 2004, geharmoniseerd uit [SantaLucia 1998](https://doi.org/10.1073/pnas.95.4.1460) | 14/14 gelijk aan Biopython `DNA_NN4` | Tijdschriftartikelen |
 | init | 4 | SantaLucia & Hicks 2004, initiatie en symmetrie | idem | Tijdschriftartikelen |
 | internalMismatch | 51 | Allawi & SantaLucia 1997/1998, [Peyret et al. 1999](https://doi.org/10.1021/bi9825091), Watkins & SantaLucia 2005 | 51/51 gelijk aan `DNA_IMM1` | Tijdschriftartikelen |
-| terminalMismatch | 48 | SantaLucia & Peyret 2001, **octrooiaanvraag WO 01/94611** | 48/48 gelijk aan `DNA_TMM1` | **Zie waarschuwing** |
+| terminalMismatch | 48 | SantaLucia & Peyret 2001, octrooiaanvraag WO 01/94611 (vervallen) | 48/48 gelijk aan `DNA_TMM1` | Vrij bruikbaar |
 | danglingEnd | 32 | [Bommarito, Peyret & SantaLucia 2000](https://doi.org/10.1093/nar/28.9.1929) | 32/32 gelijk aan `DNA_DE1` | Tijdschriftartikel |
 | hairpinLoop | 30 | Door seqfold toegeschreven aan SantaLucia & Hicks 2004 | **geen** | Herkomst per getal niet gedocumenteerd |
 | bulgeLoop | 30 | idem | **geen** | idem |
@@ -23,7 +23,9 @@ De set is **niet** Mathews 2004 en **niet** NUPACK dna04. Hij is grover dan beid
 
 De compilatie komt uit [seqfold](https://github.com/Lattice-Automation/seqfold) `src/core/data.rs` onder MIT, © 2019 Lattice Automation. De kruiscontrole gebruikt [Biopython 1.86](https://github.com/biopython/biopython/blob/biopython-186/Bio/SeqUtils/MeltingTemp.py), dat voor dat bestand een BSD-3-Clause-keuze biedt. Beide vermeldingen staan in [additional-notices.txt](../../public/additional-notices.txt). Zie verder [rechten](../../docs/licensing.md) en [bronnen](../../docs/scientific-sources.md).
 
-**Waarschuwing bij terminalMismatch.** Biopython schrijft deze tabel toe aan octrooiaanvraag WO 01/94611, niet aan een artikel. Auteursrecht op meetwaarden en octrooirecht zijn verschillende vragen. De aanvraag dateert uit 2001, dus een daaruit verleend octrooi zou omstreeks 2021 zijn verlopen. Dit is een technische vaststelling en geen juridische beoordeling. Laat dit punt apart toetsen vóór vrijgave. De tabel is in de set gehouden en afzonderlijk gemarkeerd, zodat hij zonder de rest verwijderd kan worden.
+**Over terminalMismatch.** Biopython schrijft deze tabel toe aan octrooiaanvraag WO 01/94611, niet aan een artikel. De aanvraag is vervallen: prioriteit 7 juni 2000, indiening 7 juni 2001, publicatie 13 december 2001, verval omstreeks 7 december 2002, en twintig jaar vanaf indiening liep hoe dan ook in juni 2021 af. Een octrooi beschermt bovendien een methode en niet gemeten getallen. De tabel wordt daarom als vrij bruikbaar behandeld, herverspreid onder de MIT- en BSD-3-voorwaarden van de implementaties waaruit de waarden zijn overgenomen en bevestigd. Geen juridisch oordeel; de vervallen status is buiten deze repository vastgesteld en is vanuit deze sessie niet te verifiëren.
+
+**De tabel dekt alleen Watson-Crick sluitende paren.** Dat is een datavraag, geen rechtenvraag: er staan nul G·T-sluitende ingangen in, bij geen enkele bron. Zie de [G·T-vergelijking](free-vs-vienna.md).
 
 **Waarschuwing bij de luslaag.** Voor hairpinLoop, bulgeLoop, internalLoop, multibranch en specialHairpin is geen tweede vrij gelicentieerde implementatie gevonden. De getallen zijn dus niet onafhankelijk bevestigd en seqfold documenteert de herkomst niet per getal. Dit is precies de laag die de [smeltreeks](../experimental/melting.md) als zwak aanwijst.
 
