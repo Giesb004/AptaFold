@@ -27,7 +27,14 @@ export type HairpinShape = {
 // 20 combinations with a G-T pair are present. Admitting it as a pair type is
 // therefore a modelling choice, not an extrapolation, except at helix ends:
 // see end() and hairpin() below. Set wobble false to fold Watson-Crick only.
-export type FreeOptions = { wobble?: boolean };
+export type FreeOptions = {
+  wobble?: boolean;
+  // Keep G-T strictly inside a helix: never closing a hairpin, bulge,
+  // internal loop or multiloop, and never at a helix end. The stacking data
+  // reach that far and no further, so beyond it the model is bounded rather
+  // than extrapolated. Switch off only to study the effect.
+  wobbleInHelixOnly?: boolean;
+};
 
 export function freeDna(
   seq: string,
@@ -36,6 +43,7 @@ export function freeDna(
   options?: FreeOptions,
 ) {
   const wobble = options?.wobble ?? true;
+  const confine = options?.wobbleInHelixOnly ?? true;
   if (!seq.length || seq.length > maxLength || /[^ACGT]/.test(seq))
     throw Error("Expected 1-" + maxLength + " DNA bases");
   if (shape) {
@@ -88,6 +96,12 @@ export function freeDna(
   const canPair = (a: string, b: string) =>
     watson[a] === b || (wobble && ((a === "G" && b === "T") || (a === "T" && b === "G")));
   const valid = (i: number, j: number) => j - i >= 4 && canPair(seq[i], seq[j]);
+  // A G-T pair with nothing measured for it in this position. Returning an
+  // infinite cost removes the structure from both the recursion and the
+  // evaluator, so the two stay in step and the enumeration check still holds.
+  const isWobble = (i: number, j: number) =>
+    confine && seq[i] !== watson[seq[j]];
+  const barred = Number.POSITIVE_INFINITY;
 
   // A stack resolves through the nearest-neighbour table, falling back to the
   // internal mismatch table when one of the two pairs is not Watson-Crick.
@@ -107,6 +121,7 @@ export function freeDna(
     len <= 30 ? need(name, String(len)) : jacobson(name, len);
 
   function hairpin(i: number, j: number) {
+    if (isWobble(i, j)) return barred;
     const len = j - i - 1;
     if (len < 3) return Infinity;
     let g = loop("hairpinLoop", len);
@@ -129,6 +144,9 @@ export function freeDna(
     const left = k - i - 1,
       right = j - l - 1;
     if (left === 0 && right === 0) return cents(stack(i, k, j, l));
+    // Past this line the pair bounds a bulge or an internal loop, so a wobble
+    // would sit at a helix end.
+    if (isWobble(i, j) || isWobble(k, l)) return barred;
     if (left === 0 || right === 0) {
       const len = Math.max(left, right);
       let g = loop("bulgeLoop", len);
@@ -157,6 +175,8 @@ export function freeDna(
   // It matches the terminal non-GC convention ViennaRNA uses. Flagged, not
   // measured.
   function end(i: number, j: number, cyclic: boolean) {
+    // Every branch of a multiloop or of the exterior loop is a helix end.
+    if (isWobble(i, j)) return barred;
     const gc =
       (seq[i] === "G" && seq[j] === "C") || (seq[i] === "C" && seq[j] === "G");
     const penalty = gc ? 0 : need("init", "init_A/T");
@@ -172,6 +192,7 @@ export function freeDna(
     n,
     shape: shape ?? null,
     wobble,
+    wobbleInHelixOnly: confine,
     p: {
       rt: f.rt,
       tempC: f.tempC,

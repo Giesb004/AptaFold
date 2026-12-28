@@ -68,7 +68,8 @@ let runs = 0,
   counted = 0,
   worstMfe = 0,
   worstZ = 0,
-  worstPair = 0;
+  worstPair = 0,
+  barred = 0;
 
 for (const { tempC, mono, mg } of conditions) {
   const tables = at(set, tempC);
@@ -87,7 +88,12 @@ for (const { tempC, mono, mg } of conditions) {
     const pairWeight = new Map();
     for (const db of all) {
       const e = evaluate(model, db).minimum;
-      assert.ok(Number.isFinite(e), db);
+      // An infinite cost is how the model bars a structure it has no measured
+      // parameters for, such as a G-T pair at a helix end. Log-sum-exp gives it
+      // weight zero and the minimum search skips it, so the recursion and this
+      // reference stay in step; anything else must be finite.
+      if (e === Infinity) barred++;
+      else assert.ok(Number.isFinite(e), db);
       if (e < best - 1e-9) (best = e), (bestDb = db);
       weights.push(-e / rt);
       const stackArr = [];
@@ -103,6 +109,8 @@ for (const { tempC, mono, mg } of conditions) {
     }
     const lse = (xs) => {
       const m = Math.max(...xs);
+      // Every term barred: weight zero, not NaN from exp(-Inf - -Inf).
+      if (m === -Infinity) return -Infinity;
       return m + Math.log(xs.reduce((a, b) => a + Math.exp(b - m), 0));
     };
     const logZ = lse(weights);
@@ -164,6 +172,7 @@ console.log(
     structuresEvaluated: counted,
     worstMfe: Number(worstMfe.toExponential(2)),
     worstLogZ: Number(worstZ.toExponential(2)),
+    barredStructures: barred,
     worstPair: Number(worstPair.toExponential(2)),
   }),
 );
