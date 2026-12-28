@@ -1,4 +1,5 @@
 // Fixed-condition research model. No table data are distributed here.
+import { monovalent, type Salt } from "./salt.ts";
 import { junctions, stacking } from "./stacking.ts";
 import type { Term } from "./stacking.ts";
 import { parsePairs } from "../shared/index.ts";
@@ -19,7 +20,7 @@ const alphabet = ["CG", "GC", "GT", "TG", "AT", "TA"];
 export async function parameters(
   bytes: Uint8Array,
   tempC: 25 | 37,
-  saltM: 1 | 1.021,
+  saltM: Salt,
 ) {
   const copy = new Uint8Array(bytes);
   const hash = Array.from(
@@ -28,8 +29,7 @@ export async function parameters(
   ).join("");
   if (hash !== parameterHash)
     throw Error("Expected ViennaRNA 2.8.0 dna_mathews2004.par");
-  if (![25, 37].includes(tempC) || ![1, 1.021].includes(saltM))
-    throw Error("Unsupported conditions");
+  const salt = monovalent(tempC, saltM);
   const file = new TextDecoder().decode(copy);
   function section(name: string, n: number) {
     const data = file
@@ -53,15 +53,15 @@ export async function parameters(
   const [u, uh, c, ch, b, bh] = section("ML_params", 6);
   const [asym, ah, cap] = section("NINIO", 3);
   const [, , weak, wh] = section("Misc", 4);
-  // The pinned integer salt terms at 1 M are checked in benchmarks/core/reference.py.
   return {
     hash,
     tempC,
     saltM,
     rt: 0.00198717 * kelvin,
-    unpaired: scale(u, uh),
-    close: scale(c, ch) + (saltM === 1 ? 1 : 0),
-    branch: scale(b, bh),
+    salt,
+    unpaired: scale(u, uh) + salt.slope,
+    close: scale(c, ch) + salt.intercept + salt.slope,
+    branch: scale(b, bh) + salt.slope,
     asym: scale(asym, ah),
     cap,
     weak: scale(weak, wh),
@@ -116,9 +116,20 @@ export function dna(
   function hairpin(i: number, j: number) {
     const k = j - i - 1,
       t = types[i][j];
-    return size(p.hp, k) + (k === 3 ? penalty(t) : mm(p.h, t, i + 1, j - 1));
+    return (
+      p.salt.loop[k + 1] +
+      size(p.hp, k) +
+      (k === 3 ? penalty(t) : mm(p.h, t, i + 1, j - 1))
+    );
   }
   function inner(i: number, j: number, k: number, l: number) {
+    const count = k - i + j - l;
+    if (count > 32) throw Error("Internal loop exceeds 30 bases");
+    return (
+      (count === 2 ? p.salt.stack : p.salt.loop[count]) + innerBase(i, j, k, l)
+    );
+  }
+  function innerBase(i: number, j: number, k: number, l: number) {
     const a = k - i - 1,
       b = j - l - 1,
       s = a + b,
@@ -126,7 +137,6 @@ export function dna(
       v = types[l][k],
       z = 7 * t + v;
     if (!s) return p.stack[z];
-    if (s > 30) throw Error("Internal loop exceeds 30 bases");
     if (!a || !b)
       return p.bulge[s] + (s === 1 ? p.stack[z] : penalty(t) + penalty(v));
     const x = bases[i + 1],
@@ -200,9 +210,32 @@ export function dna(
     extra,
     allowCoax,
     micro: !!interaction,
+    ionContrast: null as null | { monoM: number; mgM: number; perPair: number },
   };
 }
 export type Model = ReturnType<typeof dna>;
+
+// Historical sensitivity analysis only. Fornace et al. (2020), SI S5–S8.
+// Always contrast against the same 1 M reference, never a salt-adjusted fold.
+export function pairContrast(model: Model, monoM: number, mgM: number): Model {
+  if (model.p.saltM !== 1 || model.ionContrast)
+    throw Error("Requires unmodified 1 M reference");
+  if (
+    !Number.isFinite(monoM) ||
+    !Number.isFinite(mgM) ||
+    monoM < 0.05 ||
+    monoM > 1 ||
+    mgM < 0 ||
+    mgM > 0.2
+  )
+    throw Error("Unsupported ion contrast");
+  const perPair =
+    (-0.114 *
+      Math.log(monoM + 3.3 * Math.sqrt(mgM)) *
+      (model.p.tempC + 273.15)) /
+    310.15;
+  return { ...model, ionContrast: { monoM, mgM, perPair } };
+}
 
 // Fixed structure traversal, separate from the search grammar.
 export function evaluate(m: Model, db: string) {
@@ -227,6 +260,7 @@ export function evaluate(m: Model, db: string) {
     internal: 0,
     multi: 0,
     exterior: 0,
+    ionContrast: (m.ionContrast?.perPair ?? 0) * 100 * mates.size,
   };
   for (const [x, y] of mates) {
     const i = x - 1,

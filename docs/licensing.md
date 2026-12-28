@@ -44,3 +44,7 @@ De [structuurregistratie](../benchmarks/experimental/registry.json) verwijst naa
 ## DNA-prototype van AptaFold Core
 
 De [lokale lezer](../engines/aptafold-core/dna.ts) accepteert uitsluitend het ongewijzigde [dna_mathews2004.par](https://github.com/ViennaRNA/ViennaRNA/blob/v2.8.0/misc/dna_mathews2004.par) uit ViennaRNA 2.8.0. De [controlebeschrijving](../benchmarks/core/) vermeldt SHA-256, schaalconventies, constanten en zoutcontrole. Met dank aan de ViennaRNA-auteurs en het Institute for Theoretical Chemistry, University of Vienna. De voorwaarden en onzekerheid over afzonderlijke tabelrechten uit fase 1 blijven gelden. Geen opname van dit bestand in Git, app of offlinecache. Geen vrijgave voor herdistributie van een nieuwe parameterset.
+
+## Zoutberekening in Core
+
+De [bronnen en modelconventies](../benchmarks/core/salt.md) zijn vastgelegd voor ViennaRNA 2.8.0 en de afzonderlijke gepubliceerde gevoeligheidsformule. Met dank aan de ViennaRNA-auteurs en het Institute for Theoretical Chemistry, University of Vienna. Behoud de hierboven genoemde voorwaarden bij verdere verspreiding en beoordeel de implementatie vóór productintegratie. De numerieke integratie gebruikt eigen TypeScript zonder Cephes of nieuwe externe tabellen. Er zijn geen bestanden of programmabibliotheken van NUPACK opgenomen.

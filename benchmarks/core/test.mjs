@@ -1,6 +1,11 @@
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
-import { parameters, dna, evaluate } from "../../engines/aptafold-core/dna.ts";
+import {
+  parameters,
+  dna,
+  evaluate,
+  pairContrast,
+} from "../../engines/aptafold-core/dna.ts";
 import { fold } from "../../engines/aptafold-core/fold.ts";
 import { parsePairs } from "../../engines/shared/index.ts";
 
@@ -62,6 +67,31 @@ const close = (a, b) =>
   assert.ok(Math.abs(a - b) < 1e-8, JSON.stringify([a, b]));
 let count = 0,
   runs = 0;
+const low = await parameters(bytes, 25, 0.05);
+const base = dna("GAAAC", p);
+for (const args of [
+  [0.049, 0],
+  [1.01, 0],
+  [0.15, -1],
+  [0.15, NaN],
+  [0.15, 0.21],
+  [Infinity, 0],
+])
+  assert.throws(() => pairContrast(base, ...args));
+assert.throws(() => pairContrast(dna("GAAAC", low), 0.05, 0));
+assert.throws(() => pairContrast(pairContrast(base, 0.05, 0), 0.05, 0));
+close(pairContrast(base, 1, 0).ionContrast.perPair, 0);
+close(
+  pairContrast(base, 0.17, 0.01).ionContrast.perPair,
+  (0.114 * Math.log(2) * 298.15) / 310.15,
+);
+for (const n of [29, 30, 31]) {
+  const model = dna("G" + "A".repeat(n) + "C", low);
+  const energy = evaluate(model, "(" + ".".repeat(n) + ")").minimum;
+  const v = fold(model);
+  close(v.probabilities[0][n + 1], 1 / (1 + Math.exp(energy / low.rt)));
+  assert.ok(v.probabilities[0][n + 1] > 0);
+}
 for (const seq of [
   "A",
   "AGAAACT",
@@ -75,13 +105,20 @@ for (const seq of [
   assert.equal(all.length, new Set(all).size);
   for (const fn of [
     undefined,
+    "low",
+    "mixed",
     "exclusive",
     "junction-proxy",
     () => 0,
     fixture,
     (_c, _e, k) => (k === "coax" ? -20 : 0),
   ]) {
-    const m = dna(seq, p, fn),
+    const m =
+        fn === "low"
+          ? dna(seq, low)
+          : fn === "mixed"
+            ? pairContrast(dna(seq, p), 0.147, 0.001)
+            : dna(seq, p, fn),
       v = fold(m);
     const mass = Array.from(seq, () => new Float64Array(m.n));
     let z = 0,

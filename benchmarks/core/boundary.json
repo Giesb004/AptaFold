@@ -1,0 +1,158 @@
+[
+  {
+    "temp": 25,
+    "salt": 0.05,
+    "summary": [
+      {
+        "mode": "complete",
+        "maxPair": 0.10716995,
+        "maxDelta": 0.17465557,
+        "worst": [
+          "s25_Kana6-1",
+          12,
+          31
+        ]
+      },
+      {
+        "mode": "omit31",
+        "maxPair": 0.00095024,
+        "maxDelta": 0.00072603,
+        "worst": [
+          "CSL1",
+          12,
+          42
+        ]
+      }
+    ]
+  },
+  {
+    "temp": 25,
+    "salt": 0.147,
+    "summary": [
+      {
+        "mode": "complete",
+        "maxPair": 0.03695598,
+        "maxDelta": 0.04544911,
+        "worst": [
+          "s25_Kana6-1",
+          12,
+          31
+        ]
+      },
+      {
+        "mode": "omit31",
+        "maxPair": 0.00022116,
+        "maxDelta": 0.00015442,
+        "worst": [
+          "CSL1",
+          12,
+          42
+        ]
+      }
+    ]
+  },
+  {
+    "temp": 25,
+    "salt": 0.15,
+    "summary": [
+      {
+        "mode": "complete",
+        "maxPair": 0.03606737,
+        "maxDelta": 0.04440895,
+        "worst": [
+          "s25_Kana6-1",
+          12,
+          31
+        ]
+      },
+      {
+        "mode": "omit31",
+        "maxPair": 0.00021548,
+        "maxDelta": 0.0001502,
+        "worst": [
+          "CSL1",
+          12,
+          42
+        ]
+      }
+    ]
+  },
+  {
+    "temp": 37,
+    "salt": 0.05,
+    "summary": [
+      {
+        "mode": "complete",
+        "maxPair": 0.14153019,
+        "maxDelta": 0.13264201,
+        "worst": [
+          "s25_Kana6-1",
+          6,
+          37
+        ]
+      },
+      {
+        "mode": "omit31",
+        "maxPair": 0.00085113,
+        "maxDelta": 0.00115901,
+        "worst": [
+          "CSL1",
+          12,
+          42
+        ]
+      }
+    ]
+  },
+  {
+    "temp": 37,
+    "salt": 0.147,
+    "summary": [
+      {
+        "mode": "complete",
+        "maxPair": 0.05134788,
+        "maxDelta": 0.07586976,
+        "worst": [
+          "s25_Kana6-1",
+          12,
+          31
+        ]
+      },
+      {
+        "mode": "omit31",
+        "maxPair": 0.00026059,
+        "maxDelta": 0.00028748,
+        "worst": [
+          "CSL1",
+          13,
+          41
+        ]
+      }
+    ]
+  },
+  {
+    "temp": 37,
+    "salt": 0.15,
+    "summary": [
+      {
+        "mode": "complete",
+        "maxPair": 0.05045738,
+        "maxDelta": 0.07447636,
+        "worst": [
+          "s25_Kana6-1",
+          12,
+          31
+        ]
+      },
+      {
+        "mode": "omit31",
+        "maxPair": 0.00025537,
+        "maxDelta": 0.00027748,
+        "worst": [
+          "CSL1",
+          12,
+          42
+        ]
+      }
+    ]
+  }
+]

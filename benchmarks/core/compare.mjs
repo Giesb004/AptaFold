@@ -6,11 +6,19 @@ import { parsePairs } from "../../engines/shared/index.ts";
 import { score } from "../metrics.mjs";
 const bytes = readFileSync(process.argv[2]);
 const report = [];
+const low = process.argv[4] === "low";
+const grid = new Set(
+  [25, 37].flatMap((t) =>
+    (low ? [0.05, 0.147, 0.15] : [1, 1.021]).map((s) => t + "/" + s),
+  ),
+);
 const close = (a, b) => Math.abs(a - b) < 1e-8;
 for (const line of readFileSync(process.argv[3], "utf8").trim().split("\n")) {
-  const { temp, salt, motifs, rows } = JSON.parse(line);
+  const { temp, salt, motifs, rows, terms } = JSON.parse(line);
   assert.equal(motifs.length, 416);
   const p = await parameters(bytes, temp, salt);
+  assert.ok(grid.delete(temp + "/" + salt));
+  if (low) assert.deepEqual(p.salt, terms);
   for (const [seq, db, native] of motifs) {
     const fixed = evaluate(dna(seq, p), db);
     assert.ok(
@@ -84,5 +92,5 @@ for (const line of readFileSync(process.argv[3], "utf8").trim().split("\n")) {
     });
   }
 }
-assert.equal(report.length, 8);
+assert.equal(grid.size, 0);
 console.log(JSON.stringify(report, null, 2));

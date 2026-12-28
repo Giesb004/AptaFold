@@ -84,3 +84,7 @@ De [vergelijking van drie modellen](../benchmarks/core/junction.md) laat vier ex
 ## NMR-controle van de armkeuze
 
 De [lokale driewegproef](../benchmarks/experimental/twj.md) reproduceert de gerapporteerde voorkeur voor A/B in TWJ1 en A/C in TWJ10–12 bij opgegeven lussen. Eén verwante ontwikkelreeks, afwijkende zoutcondities en ontbrekende gemeten populaties beperken de interpretatie. De bestaande vouwregels, parameterkeuze en productiestandaard blijven behouden.
+
+## Zout en de partitiefunctie van ViennaRNA 2.8.0
+
+De [zoutproef](../benchmarks/core/salt.md) bevestigt 786 van 786 minimumenergieën bij 50, 147 en 150 mM. Voor paarwaarschijnlijkheden is een grensgeval gereproduceerd met native ViennaRNA en de bestaande WASM. Bij bepaalde lussen met 31 ruggengraatverbindingen lijkt de partitiefunctie toestanden over te slaan. Beoordeel daarop gebaseerde kansen en rangschikkingen met die beperking. De afzonderlijke Mg²⁺-proef toetst modelgevoeligheid. De app is ongewijzigd.

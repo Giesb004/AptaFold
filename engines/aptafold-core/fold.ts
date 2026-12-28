@@ -131,7 +131,11 @@ export function fold(m: Model) {
 
   function edges(cell: Cell, emit: Emit) {
     const { kind, i, j } = cell;
-    if (kind === "B") paired(i, j, emit);
+    if (kind === "B" && m.ionContrast) {
+      // Each pair introduces exactly one B cell, in both passes.
+      const shift = m.ionContrast.perPair * 100;
+      paired(i, j, (cost, a, b, c) => emit(cost + shift, a, b, c));
+    } else if (kind === "B") paired(i, j, emit);
     else segment(kind, i, j, emit);
   }
   function inside(kind: Kind, i: number, j: number) {
