@@ -1,0 +1,20 @@
+{
+  "engine": "ViennaRNA",
+  "version": "2.8.0",
+  "tempC": 25,
+  "monovalentM": 1,
+  "defaults": "DNA Mathews 2004, dangles=2",
+  "candidateLimit": 200,
+  "python": "3.12.14",
+  "system": "Linux",
+  "machine": "x86_64",
+  "sha256": {
+    "results.json": "4dfa01bc5868246c2b7eb77894ff0fa10e5b2426f75341edd72ada4a0ff299f8",
+    "ranking.json": "ab148a5ace46ccf4ad209fe44db77a53101a7b525f56bbfda7d82879ba20c302",
+    "phase2.csv": "1cbfc3761b4a223d8323661b86b88eda7871832632362e04e9a496facee8b8ad",
+    "cortisol/sample.json": "344a9dcf39d637ddb8b0ea9e3bcc296f83b664bc65c52cce01507390865986bc",
+    "cortisol/summary.json": "c34ebf563e1c4e2e5b481be0bd7477aebfba7221109aa5e40c2b878fa3a54801",
+    "phase2-cortisol.json": "bff33e84f7071e7a2aea828cc8549700f11c937a38287686efa94000846e1b85",
+    "CSr3_combined.csv": "fe32a49e54dc226a592c0e315f91cc01db902ec65073385437bf58eefc83c57f"
+  }
+}

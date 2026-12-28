@@ -1,0 +1,13 @@
+dataset,window,method,n,gained,lost,deltaPP,equalPaperPP,omitMinPP,omitMaxPP
+A,1,expectedDistance,31,1,0,3.2258,11.1111,0,12.5
+A,1,MEA1,31,2,0,6.4516,13.3333,2.5,15.0
+A,2,expectedDistance,30,3,1,6.6667,4.4444,0,5.0
+A,2,MEA1,30,3,1,6.6667,5.0,2.5,5.625
+B100,1,expectedDistance,100,5,0,5.0,,,
+B100,1,MEA1,100,4,0,4.0,,,
+B100,2,expectedDistance,100,8,10,-2.0,,,
+B100,2,MEA1,100,6,8,-2.0,,,
+B,1,expectedDistance,25000,1419,1017,1.608,,,
+B,1,MEA1,25000,1299,1063,0.944,,,
+B,2,expectedDistance,24624,2305,3350,-4.2438,,,
+B,2,MEA1,24624,1952,3080,-4.5809,,,

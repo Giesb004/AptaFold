@@ -1,5 +1,7 @@
 # Reproduceerbare controles
 
+Zie ook de [geïntegreerde DNA-benchmark](literature/phase5.md) met de volledige CSr3-selectie en de uitsplitsing per publicatie.
+
 Gebruik Node 24 (getest met 24.22.3, ingebouwde TypeScript-ondersteuning) vanuit de repositoryroot. Geen netwerkverkeer bij de benchmark. Na npm ci kunnen de volgende opdrachten lokaal draaien.
 
 ```sh

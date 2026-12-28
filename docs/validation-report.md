@@ -64,3 +64,7 @@ Het [wiskundige prototype](../benchmarks/literature/phase3.md) telt stapelingsto
 | npm ci, npm run build en npm test | Lokale build met PWA geslaagd. Chromium controleerde onder meer offline DNA-berekeningen, handmatige invoer, vergelijking, CT-import, projectherstel en SVG-, PNG-, PDF- en JSON-export. De eerste PDF-download overschreed vier seconden. Alleen de PDF-test kreeg 30 seconden en controleert nu ook de PDF-header. De volledige test slaagde daarna. |
 
 Deze tests gebruiken de bestaande WASM en een lokale Chromium-sessie. Geen herbouw van de native bibliotheek of test op fysieke mobiele apparaten. De technische controles valideren geen biologische nauwkeurigheid.
+
+## Fase 5 • Geïntegreerde benchmark
+
+[Rapport, methode en herhaalcommando's](../benchmarks/literature/phase5.md). Eén lokaal protocol vergelijkt MFE-varianten, centroid, de standaardlijst en twee energievensters met drie ordeningen. Exacte overeenkomst, F1, precisie, sensitiviteit, paarafstand, top-k en dekking hebben expliciete noemers. De vergelijking per artikel en constructreeks blijft gescheiden van CSr3. De nieuwe benchmark gebruikt geen gereserveerde testfamilies en verandert geen appinstellingen.
