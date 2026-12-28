@@ -22,11 +22,20 @@ export type HairpinShape = {
   ref?: number;
 };
 
+// G-T is not Watson-Crick. SantaLucia's formalism treats it as a mismatch,
+// and the stacking data for it live in the internal mismatch table, where all
+// 20 combinations with a G-T pair are present. Admitting it as a pair type is
+// therefore a modelling choice, not an extrapolation, except at helix ends:
+// see end() and hairpin() below. Set wobble false to fold Watson-Crick only.
+export type FreeOptions = { wobble?: boolean };
+
 export function freeDna(
   seq: string,
   f: FreeTables,
   shape?: HairpinShape,
+  options?: FreeOptions,
 ) {
+  const wobble = options?.wobble ?? true;
   if (!seq.length || seq.length > maxLength || /[^ACGT]/.test(seq))
     throw Error("Expected 1-" + maxLength + " DNA bases");
   if (shape) {
@@ -67,10 +76,9 @@ export function freeDna(
   const mismatch = (a: number, b: number, c: number, d: number) =>
     get("internalMismatch", quad(a, b, c, d)) ?? 0;
 
-  // Watson-Crick only. The set carries no canonical GT parameters, so unlike
-  // dna.ts this model does not pair G with T at all.
-  const valid = (i: number, j: number) =>
-    j - i >= 4 && watson[seq[i]] === seq[j];
+  const canPair = (a: string, b: string) =>
+    watson[a] === b || (wobble && ((a === "G" && b === "T") || (a === "T" && b === "G")));
+  const valid = (i: number, j: number) => j - i >= 4 && canPair(seq[i], seq[j]);
 
   // A stack resolves through the nearest-neighbour table, falling back to the
   // internal mismatch table when one of the two pairs is not Watson-Crick.
@@ -134,9 +142,16 @@ export function freeDna(
   // multibranch loop. No dangling-end term: the set has one, but seqfold only
   // applies it at the two sequence termini, and adding it to every helix end
   // would be this project's invention rather than the published model.
+  // Terminal penalty on every helix end that is not G-C. SantaLucia measured
+  // this for a terminal A-T; charging the same amount for a terminal G-T is an
+  // extension, taken because leaving a wobble end free would make it costless.
+  // It matches the terminal non-GC convention ViennaRNA uses. Flagged, not
+  // measured.
   function end(i: number, j: number, cyclic: boolean) {
-    const at = seq[i] === "A" || seq[i] === "T" ? need("init", "init_A/T") : 0;
-    return cents(at) + (cyclic ? cents(t.multibranch.branch) : 0);
+    const gc =
+      (seq[i] === "G" && seq[j] === "C") || (seq[i] === "C" && seq[j] === "G");
+    const penalty = gc ? 0 : need("init", "init_A/T");
+    return cents(penalty) + (cyclic ? cents(t.multibranch.branch) : 0);
   }
 
   function extra(): number {
@@ -147,6 +162,7 @@ export function freeDna(
     seq,
     n,
     shape: shape ?? null,
+    wobble,
     p: {
       rt: f.rt,
       tempC: f.tempC,

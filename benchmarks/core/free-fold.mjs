@@ -150,8 +150,12 @@ assert.equal(probe.allowCoax(true), false);
 assert.throws(() => freeSalt(probe, 0.04, 0));
 assert.throws(() => freeSalt(probe, 1, 0.3));
 assert.throws(() => freeSalt(freeSalt(probe, 0.15, 0), 0.15, 0));
-// G-T must not pair on this set, unlike the ViennaRNA-based model.
-assert.equal(freeDna("GTTTTTTTTG", tables25).valid(0, 9), false);
+// G-T pairs by default and is refused when wobble is switched off.
+assert.equal(freeDna("GTTTTTTTTT", tables25).valid(0, 9), true);
+assert.equal(
+  freeDna("GTTTTTTTTT", tables25, undefined, { wobble: false }).valid(0, 9),
+  false,
+);
 assert.equal(probe.valid(0, 8), true);
 
 console.log(

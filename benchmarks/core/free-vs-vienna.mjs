@@ -57,8 +57,8 @@ const wobble = (seq, db) => {
     }
   return n;
 };
-let gtCases = 0,
-  gtPairs = 0;
+let gtVienna = 0,
+  gtFree = 0;
 let identical = 0,
   freeSum = 0,
   viennaSum = 0,
@@ -74,6 +74,8 @@ for (const r of list) {
   const vm = dna(r.seq, vp);
   const fDb = fold(fm).db;
   const vDb = fold(vm).db;
+  gtVienna += wobble(r.seq, vDb);
+  gtFree += wobble(r.seq, fDb);
   const same = fDb === vDb;
   if (same) identical++;
   const fF1 = f1(pairs(fDb), published);
@@ -102,7 +104,6 @@ for (const r of list) {
       // rather than as an unexplained failure.
       unevaluable++;
       const gt = wobble(r.seq, vDb);
-      if (gt) (gtCases++, (gtPairs += gt));
       rows.push([
         r.id,
         r.seq.length,
@@ -147,7 +148,7 @@ console.log(
       vienna: +(viennaSum / n).toFixed(4),
     },
     meanAgreementBetweenSets: +(agreeSum / n).toFixed(4),
-    viennaUsedWobble: { constructs: gtCases, pairs: gtPairs },
+    wobblePairsPredicted: { vienna: gtVienna, free: gtFree },
     dominantTerm: blame,
     unevaluable,
   }),
