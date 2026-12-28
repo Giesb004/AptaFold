@@ -1,0 +1,188 @@
+{
+  "sodium": [
+    {
+      "n": 4,
+      "fixed": [
+        66,
+        67
+      ],
+      "occupancy": [
+        70,
+        71
+      ],
+      "exclusive": [
+        71,
+        72
+      ],
+      "coax": [
+        71,
+        72
+      ],
+      "exclusiveErrorC": 8.1,
+      "coaxErrorC": 8.1,
+      "fixedErrorC": 3.1,
+      "occupancyErrorC": 7.1,
+      "fixedErrorG37": -0.53952
+    },
+    {
+      "n": 8,
+      "fixed": [
+        52,
+        53
+      ],
+      "occupancy": [
+        53,
+        54
+      ],
+      "exclusive": [
+        53,
+        54
+      ],
+      "coax": [
+        53,
+        54
+      ],
+      "exclusiveErrorC": 3,
+      "coaxErrorC": 3,
+      "fixedErrorC": 2,
+      "occupancyErrorC": 3,
+      "fixedErrorG37": -0.83137
+    },
+    {
+      "n": 12,
+      "fixed": [
+        50,
+        51
+      ],
+      "occupancy": [
+        51,
+        52
+      ],
+      "exclusive": [
+        51,
+        52
+      ],
+      "coax": [
+        51,
+        52
+      ],
+      "exclusiveErrorC": 10.4,
+      "coaxErrorC": 10.4,
+      "fixedErrorC": 9.4,
+      "occupancyErrorC": 10.4,
+      "fixedErrorG37": -1.68159
+    },
+    {
+      "n": 16,
+      "fixed": [
+        47,
+        48
+      ],
+      "occupancy": [
+        47,
+        48
+      ],
+      "exclusive": [
+        47,
+        48
+      ],
+      "coax": [
+        47,
+        48
+      ],
+      "exclusiveErrorC": 12.4,
+      "coaxErrorC": 12.4,
+      "fixedErrorC": 12.4,
+      "occupancyErrorC": 12.4,
+      "fixedErrorG37": -2.14908
+    },
+    {
+      "n": 20,
+      "fixed": [
+        45,
+        46
+      ],
+      "occupancy": [
+        45,
+        46
+      ],
+      "exclusive": [
+        45,
+        46
+      ],
+      "coax": [
+        45,
+        46
+      ],
+      "exclusiveErrorC": 15.9,
+      "coaxErrorC": 15.9,
+      "fixedErrorC": 15.9,
+      "occupancyErrorC": 15.9,
+      "fixedErrorG37": -2.825
+    }
+  ],
+  "errors": {
+    "fixedErrorC": {
+      "count": 5,
+      "bias": 8.56,
+      "mae": 8.56
+    },
+    "occupancyErrorC": {
+      "count": 5,
+      "bias": 9.76,
+      "mae": 9.76
+    },
+    "exclusiveErrorC": {
+      "count": 5,
+      "bias": 9.96,
+      "mae": 9.96
+    },
+    "coaxErrorC": {
+      "count": 5,
+      "bias": 9.96,
+      "mae": 9.96
+    },
+    "fixedErrorG37": {
+      "count": 5,
+      "bias": -1.60531,
+      "mae": 1.60531
+    }
+  },
+  "loopContrast": {
+    "model": 2.34,
+    "vanTHoff": 4.62548,
+    "range": [
+      3.83297,
+      5.47985
+    ]
+  },
+  "mg": [
+    {
+      "n": 8,
+      "shiftTm": 1.4,
+      "shiftG37": 0.0882,
+      "range": [
+        -0.8188,
+        0.99531
+      ]
+    },
+    {
+      "n": 12,
+      "shiftTm": 5.4,
+      "shiftG37": -0.71233,
+      "range": [
+        -1.4493,
+        0.02542
+      ]
+    },
+    {
+      "n": 20,
+      "shiftTm": 5.8,
+      "shiftG37": -1.06795,
+      "range": [
+        -1.6598,
+        -0.47517
+      ]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+[
+  {
+    "tempC": 25,
+    "monoM": 0.147,
+    "mgM": null,
+    "scores": [
+      {
+        "mode": "baseline",
+        "exact": 6,
+        "exactOutsideE2": 6,
+        "defined": 29,
+        "f1": 0.5896556,
+        "meanNll": 4.4463226
+      },
+      {
+        "mode": "exclusive",
+        "exact": 6,
+        "exactOutsideE2": 6,
+        "defined": 29,
+        "f1": 0.5981141,
+        "meanNll": 4.6988504
+      },
+      {
+        "mode": "junction-proxy",
+        "exact": 10,
+        "exactOutsideE2": 6,
+        "defined": 29,
+        "f1": 0.6135865,
+        "meanNll": 4.8740244
+      }
+    ],
+    "meanContactProbability": 0.2688226
+  },
+  {
+    "tempC": 25,
+    "monoM": 0.147,
+    "mgM": 0,
+    "scores": [
+      {
+        "mode": "baseline",
+        "exact": 6,
+        "exactOutsideE2": 6,
+        "defined": 29,
+        "f1": 0.6040763,
+        "meanNll": 4.9187135
+      },
+      {
+        "mode": "exclusive",
+        "exact": 6,
+        "exactOutsideE2": 6,
+        "defined": 29,
+        "f1": 0.639723,
+        "meanNll": 5.3885478
+      },
+      {
+        "mode": "junction-proxy",
+        "exact": 10,
+        "exactOutsideE2": 6,
+        "defined": 29,
+        "f1": 0.6333045,
+        "meanNll": 5.6178941
+      }
+    ],
+    "meanContactProbability": 0.3085313
+  },
+  {
+    "tempC": 25,
+    "monoM": 0.147,
+    "mgM": 0.001,
+    "scores": [
+      {
+        "mode": "baseline",
+        "exact": 6,
+        "exactOutsideE2": 6,
+        "defined": 29,
+        "f1": 0.6205104,
+        "meanNll": 4.9822669
+      },
+      {
+        "mode": "exclusive",
+        "exact": 6,
+        "exactOutsideE2": 6,
+        "defined": 29,
+        "f1": 0.6267509,
+        "meanNll": 5.4025998
+      },
+      {
+        "mode": "junction-proxy",
+        "exact": 10,
+        "exactOutsideE2": 6,
+        "defined": 29,
+        "f1": 0.6190217,
+        "meanNll": 5.6701726
+      }
+    ],
+    "meanContactProbability": 0.325243
+  },
+  {
+    "tempC": 25,
+    "monoM": 0.147,
+    "mgM": 0.005,
+    "scores": [
+      {
+        "mode": "baseline",
+        "exact": 6,
+        "exactOutsideE2": 6,
+        "defined": 29,
+        "f1": 0.614142,
+        "meanNll": 5.0615309
+      },
+      {
+        "mode": "exclusive",
+        "exact": 6,
+        "exactOutsideE2": 6,
+        "defined": 29,
+        "f1": 0.6267509,
+        "meanNll": 5.4396012
+      },
+      {
+        "mode": "junction-proxy",
+        "exact": 10,
+        "exactOutsideE2": 6,
+        "defined": 29,
+        "f1": 0.6188087,
+        "meanNll": 5.7351413
+      }
+    ],
+    "meanContactProbability": 0.3367983
+  }
+]

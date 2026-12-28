@@ -13,7 +13,9 @@ const bytes = readFileSync(process.argv[2]);
 const p = await parameters(bytes, 25, 1);
 await assert.rejects(parameters(bytes.subarray(1), 25, 1));
 await assert.rejects(parameters(bytes, 30, 1));
-await assert.rejects(parameters(bytes, 25, 0.1));
+await assert.rejects(parameters(bytes, 25, 0.101));
+for (const t of [NaN, 19, 80.1, 40.5, 81])
+  await assert.rejects(parameters(bytes, t, 0.1));
 for (const seq of ["", "U", "a", "N", "A".repeat(101)])
   assert.throws(() => dna(seq, p));
 for (const db of ["(...)", "..(.)", "..[..", "....", "....("])

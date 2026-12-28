@@ -68,3 +68,5 @@ node check.mjs
 ```
 
 [De evaluator](evaluate.py) verifieert de protocol- en referentiehashes en gebruikt afzonderlijke processen voor DNA en RNA. [De WASM-controle](check.mjs) vergelijkt de MFE, paarmaten en aanwezigheid in het venster met de bestaande appadapter. De referenties en resultaten zijn opnieuw gegenereerd en bytegelijk bevonden.
+
+De afzonderlijke [DNA-smeltproef](melting.md) toetst de lengteafhankelijkheid van haarspelden op één ontwikkelreeks.

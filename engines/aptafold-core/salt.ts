@@ -1,6 +1,6 @@
 // Monovalent research model (Yao et al. 2023, ViennaRNA 2.8.0 conventions).
 // Lengths in angstrom, energies in hundredths of kcal/mol.
-export type Salt = 0.05 | 0.147 | 0.15 | 1 | 1.021;
+export type Salt = 0.05 | 0.1 | 0.147 | 0.15 | 1 | 1.021;
 
 // Integral representations of K0(x) and E1(x) after t = exp(u) for E1.
 // On the supported grid x >= 0.48. Both tails beyond u=6 are negligible.
@@ -15,10 +15,12 @@ function integral(x: number, kernel: (u: number) => number) {
   return (sum * h) / 3;
 }
 const nearest = (x: number) => Math.sign(x) * Math.round(Math.abs(x)) || 0;
-export function monovalent(tempC: 25 | 37, saltM: Salt) {
+export function monovalent(tempC: number, saltM: Salt) {
   if (
-    ![25, 37].includes(tempC) ||
-    ![0.05, 0.147, 0.15, 1, 1.021].includes(saltM)
+    saltM === 0.1
+      ? !Number.isInteger(tempC) || tempC < 20 || tempC > 80
+      : ![25, 37].includes(tempC) ||
+        ![0.05, 0.147, 0.15, 1, 1.021].includes(saltM)
   )
     throw Error("Unsupported conditions");
   const T = tempC + 273.15,

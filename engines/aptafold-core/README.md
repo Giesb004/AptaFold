@@ -4,7 +4,7 @@ Het zelfstandige [DNA-onderzoeksprototype](../../benchmarks/core/) gebruikt een 
 
 ## Lokale onderzoeksinterface
 
-- `await parameters(bytes, tempC, saltM)` uit [dna.ts](dna.ts) controleert de hash van de Uint8Array en accepteert uitsluitend 25 of 37 °C en 0,050, 0,147, 0,150, 1 of 1,021 M. Bewaar de tabellen ongewijzigd.
+- `await parameters(bytes, tempC, saltM)` uit [dna.ts](dna.ts) controleert de hash van de Uint8Array en accepteert 25 of 37 °C bij 0,050, 0,147, 0,150, 1 of 1,021 M. Voor de [smeltproef](../../benchmarks/experimental/melting.md) is bij 0,100 M een apart raster van 20 tot en met 80 °C in gehele graden beschikbaar. Bewaar de tabellen ongewijzigd.
 - `dna(seq, p)` maakt het standaardmodel voor de vergelijking. `dna(seq, p, interaction)` schakelt over op expliciete microtoestanden. De pure functie `interaction(cyclic, end, kind, next)` levert de extra energie in kcal/mol voor left, right, both of coax. De indices zijn nulgebaseerd. Het sluitende paar is omgekeerd georiënteerd. Alleen coax krijgt een volgend uiteinde. De functie kan meermaals worden aangeroepen voor dezelfde invoer. Ontbrekende scores geven een fout.
 - De expliciete proefopties `dna(seq, p, "exclusive")` en `dna(seq, p, "junction-proxy")` gebruiken dezelfde eindtermen. De tweede optie staat bovendien coaxiale contacten in gesloten vertakkingen toe via een duplexbenadering. Zie de [vergelijking en beperkingen](../../benchmarks/core/junction.md).
 - `pairContrast(model, monoM, mgM)` maakt voor [gevoeligheidsonderzoek](../../benchmarks/core/salt.md) een afzonderlijk model vanuit de 1 M-referentie. De proefcondities staan in `ionContrast`, de basistabellen in `p`. Geen gevalideerde magnesiumoptie voor de app.

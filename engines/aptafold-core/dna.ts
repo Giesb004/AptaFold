@@ -19,7 +19,7 @@ const alphabet = ["CG", "GC", "GT", "TG", "AT", "TA"];
 
 export async function parameters(
   bytes: Uint8Array,
-  tempC: 25 | 37,
+  tempC: number,
   saltM: Salt,
 ) {
   const copy = new Uint8Array(bytes);

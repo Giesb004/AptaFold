@@ -64,3 +64,16 @@ do
   diff -u "benchmarks/core/$file.json" "$work/$file.json"
 done
 ```
+
+## Combinatie met stapeling
+
+De [gecombineerde proef](combined.json) kruist bij 25 °C en 147 mM de vier bovenstaande ioninstellingen met de drie [stapelingsvarianten](junction.md). De 31 referenties zijn gepubliceerde voorspellingen. De proef omvat 372 vouwberekeningen. De eerste rij gebruikt het elektrostatische model. De overige rijen gebruiken afzonderlijk de historische verschuiving per paar ten opzichte van 1 M.
+
+| Ionmodel | F1 basis | F1 exclusief | F1 coaxiaal |
+|---|---:|---:|---:|
+| Monovalent | 0,5897 | 0,5981 | 0,6136 |
+| Per paar, 0 mM Mg²⁺ | 0,6041 | 0,6397 | 0,6333 |
+| Per paar, 1 mM Mg²⁺ | 0,6205 | 0,6268 | 0,6190 |
+| Per paar, 5 mM Mg²⁺ | 0,6141 | 0,6268 | 0,6188 |
+
+F1 is bij 29 constructen gedefinieerd. Twee lege paarsets tellen bij exacte overeenkomst wel mee. Voor alle vier de rijen zijn er 6/31 exacte treffers voor basis en exclusief en 10/31 voor coaxiaal. Buiten E2-5 blijven alle varianten op 6/27. De gemiddelde negatieve logkans van de gepubliceerde structuur neemt in elke rij toe wanneer coaxiale contacten worden toegestaan. De winst in exacte minima vertaalt zich dus niet in een betere gemiddelde logscore. Deze proef geeft geen bewijs voor een optimale ioninstelling. [Reproductie en afzonderlijke smeltproef](../experimental/melting.md#reproductie).

@@ -48,3 +48,7 @@ De [lokale lezer](../engines/aptafold-core/dna.ts) accepteert uitsluitend het on
 ## Zoutberekening in Core
 
 De [bronnen en modelconventies](../benchmarks/core/salt.md) zijn vastgelegd voor ViennaRNA 2.8.0 en de afzonderlijke gepubliceerde gevoeligheidsformule. Met dank aan de ViennaRNA-auteurs en het Institute for Theoretical Chemistry, University of Vienna. Behoud de hierboven genoemde voorwaarden bij verdere verspreiding en beoordeel de implementatie vóór productintegratie. De numerieke integratie gebruikt eigen TypeScript zonder Cephes of nieuwe externe tabellen. Er zijn geen bestanden of programmabibliotheken van NUPACK opgenomen.
+
+## DNA-smeltproef
+
+[Kuznetsov, Ren, Woodson en Ansari, Nucleic Acids Research 36 (2008) 1098–1112](https://doi.org/10.1093/nar/gkm1083), tabel 1, [CC BY-NC 2.0 UK](https://creativecommons.org/licenses/by-nc/2.0/uk/). De natriumreeks is in dit artikel toegeschreven aan Shen, Kuznetsov en Ansari (2001). De niet-commerciële onderzoeksproef leest het artikel lokaal en berekent eigen verschillen en gevoeligheidsbereiken. De brontabel, HTML, figuren en ruwe meetbestanden blijven buiten de repository en de app. Controleer hergebruik en afgeleide gegevens afzonderlijk vóór commerciële distributie.

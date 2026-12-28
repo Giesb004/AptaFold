@@ -88,3 +88,7 @@ De [lokale driewegproef](../benchmarks/experimental/twj.md) reproduceert de gera
 ## Zout en de partitiefunctie van ViennaRNA 2.8.0
 
 De [zoutproef](../benchmarks/core/salt.md) bevestigt 786 van 786 minimumenergieën bij 50, 147 en 150 mM. Voor paarwaarschijnlijkheden is een grensgeval gereproduceerd met native ViennaRNA en de bestaande WASM. Bij bepaalde lussen met 31 ruggengraatverbindingen lijkt de partitiefunctie toestanden over te slaan. Beoordeel daarop gebaseerde kansen en rangschikkingen met die beperking. De afzonderlijke Mg²⁺-proef toetst modelgevoeligheid. De app is ongewijzigd.
+
+## DNA-smeltreeks en gecombineerde ionproef
+
+De [poly(dT)-proef](../benchmarks/experimental/melting.md) geeft gemiddeld 8,56 °C overschatting bij de vaste stam voor vijf verwante constructen in nominale 100 mM NaCl. De 305 combinaties van sequentie en temperatuur komen overeen met native ViennaRNA voor vaste energie en MFE. De magnesiumbuffers vallen buiten het toepassingsgebied van de mengselformule. De [combinatie van stapeling en ionmodellen](../benchmarks/core/salt.md#combinatie-met-stapeling) geeft uitsluitend extra exacte treffers binnen E2-5. Geen aanpassing van de standaard.
