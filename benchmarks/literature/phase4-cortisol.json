@@ -1,0 +1,64 @@
+{
+  "source": "fe32a49e54dc226a592c0e315f91cc01db902ec65073385437bf58eefc83c57f",
+  "count": 25000,
+  "runs": [
+    {
+      "tempC": 25,
+      "saltM": 1,
+      "exact": 4301,
+      "n": 25000,
+      "f1": 0.5481135763
+    },
+    {
+      "tempC": 25,
+      "saltM": 0.147,
+      "exact": 5723,
+      "n": 24998,
+      "f1": 0.5799370413
+    },
+    {
+      "tempC": 37,
+      "saltM": 1,
+      "exact": 5338,
+      "n": 24998,
+      "f1": 0.5721747018
+    },
+    {
+      "tempC": 37,
+      "saltM": 0.147,
+      "exact": 3469,
+      "n": 24998,
+      "f1": 0.433048685
+    }
+  ],
+  "changes": [
+    {
+      "start": 0,
+      "end": 1,
+      "changed": 9662,
+      "gained": 2115,
+      "lost": 693
+    },
+    {
+      "start": 2,
+      "end": 3,
+      "changed": 13741,
+      "gained": 614,
+      "lost": 2483
+    },
+    {
+      "start": 0,
+      "end": 2,
+      "changed": 13790,
+      "gained": 2365,
+      "lost": 1328
+    },
+    {
+      "start": 1,
+      "end": 3,
+      "changed": 16257,
+      "gained": 1057,
+      "lost": 3311
+    }
+  ]
+}

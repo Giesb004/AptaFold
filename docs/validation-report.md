@@ -50,3 +50,17 @@ De [coaxiale MFE-controle](../benchmarks/literature/phase2.md) laat vier extra t
 ## Fase 3 van het DNA-onderzoek
 
 Het [wiskundige prototype](../benchmarks/literature/phase3.md) telt stapelingstoestanden en berekent vrije energieën en conditionele paarkansen op expliciet opgegeven paarsets. Onafhankelijke enumeratie bevestigt de overdrachtsberekening voor 1.443 lusgeometrieën. De literatuurcontroles tellen mogelijke toestanden zonder nieuwe fysische parameters. De app blijft uitsluitend ViennaRNA gebruiken.
+
+## Fase 4 en controle van de rekentools
+
+[Resultaten en herhaalcommando's](../benchmarks/literature/phase4.md). De monovalente referentie is behouden. Geen magnesiuminvoer toegevoegd.
+
+| Lokale controle | Uitkomst |
+|---|---|
+| python3 -B engine/validate.py | 24 combinaties (DNA en RNA, vier sequenties per chemie, drie condities). Native en WASM stemmen overeen voor MFE, centroid, ensemble-energie, paarkansen, Zuker-alternatieven en Wuchty-vensters van 0 en 1 kcal/mol. |
+| Fase 4 | 124 extra native/WASM-vergelijkingen geslaagd. Bij 100.000 native CSr3-berekeningen klopten de terugberekende MFE-energieën. |
+| Eerdere onderzoekstools | CSV's fase 1 en fase 2 voor 31 constructen bytegelijk. Fase 3 inclusief 25.000 geometrieën geslaagd. check.py, compare.mjs, ranking.py, de tabellen uit by-paper.mjs en de CSr3-steekproef via sample.mjs en verify.py gecontroleerd. De handmatige interpretatie onder de tabellen wordt niet door by-paper.mjs gegenereerd. |
+| npm run test:core, node ct.test.mjs en node benchmarks/run.mjs | Synthetische tests en CT-controles geslaagd. Acht ontwikkelgevallen zonder fouten. De gereserveerde testset bleef gesloten. |
+| npm ci, npm run build en npm test | Lokale build met PWA geslaagd. Chromium controleerde onder meer offline DNA-berekeningen, handmatige invoer, vergelijking, CT-import, projectherstel en SVG-, PNG-, PDF- en JSON-export. De eerste PDF-download overschreed vier seconden. Alleen de PDF-test kreeg 30 seconden en controleert nu ook de PDF-header. De volledige test slaagde daarna. |
+
+Deze tests gebruiken de bestaande WASM en een lokale Chromium-sessie. Geen herbouw van de native bibliotheek of test op fysieke mobiele apparaten. De technische controles valideren geen biologische nauwkeurigheid.

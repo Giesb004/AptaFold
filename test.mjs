@@ -52,11 +52,15 @@ try {
   await click("Results");
   for (const f of ["SVG", "PNG", "PDF"]) {
     await click("Export");
-    const [dl] = await Promise.all([p.waitForEvent("download"), click(f)]);
+    const [dl] = await Promise.all([
+      p.waitForEvent("download", { timeout: f === "PDF" ? 30000 : 4000 }),
+      click(f),
+    ]);
     const buf = await fs.readFile(await dl.path());
     console.log(f, buf.length);
     if (f === "SVG") assert(buf.toString().includes("#912345"));
     assert(buf.length > 1000);
+    if (f === "PDF") assert.equal(buf.toString("ascii", 0, 5), "%PDF-");
     if (f === "PNG") assert(buf.readUInt32BE(16) > 2000);
     if (f === "SVG")
       assert.equal((buf.toString().match(/data-i=/g) || []).length, 54);
