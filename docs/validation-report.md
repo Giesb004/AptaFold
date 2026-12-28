@@ -96,3 +96,7 @@ De [poly(dT)-proef](../benchmarks/experimental/melting.md) geeft gemiddeld 8,56 
 ## Vrij te gebruiken DNA-parameterset
 
 De [samengestelde set](../benchmarks/core/free.md) is de eerste parametertabel in de repository zelf. De stapelings-, mismatch- en overhangtabellen zijn kruisgecontroleerd tegen seqfold onder MIT en Biopython onder BSD-3: 507 vergelijkingen, nul afwijkingen, en de omrekening van ΔH en ΔS naar ΔG₃₇ reproduceert de gepubliceerde kolom binnen 0,0147 kcal/mol. De luslaag rust op één bron zonder herkomst per getal en de terminale mismatches komen uit een octrooiaanvraag. De set is daarom samengesteld en geverifieerd, maar niet vrijgegeven, en stuurt de vouwcode niet aan. De app en haar standaardinstellingen blijven ongewijzigd.
+
+## Vrije set tegen de gemeten smeltreeks
+
+De [vergelijking](../benchmarks/experimental/free-melting.md) zet de vrije parameterset naast de ViennaRNA-set op de vijf gemeten poly(dT)-haarspelden. De gemiddelde absolute fout daalt van 8,56 naar 6,72 °C en de bias van +8,56 naar +2,76, maar de spreiding stijgt van 13,9 naar 19,8: de vrije set onderschat de korte lus en overschat de lange, zodat de fouten elkaar in het gemiddelde deels opheffen. Voor de lengteafhankelijkheid bij 37 °C geeft de vrije set 2,20 kcal/mol tegen 2,34 voor ViennaRNA en 4,63 volgens de meting. Twee onafhankelijk samengestelde sets uit dezelfde traditie komen dus op vrijwel hetzelfde en beide op ongeveer de helft van het gemeten effect. Het gebrek zit in de vorm van de lusterm, niet in de parameterwaarden. De app blijft ongewijzigd.

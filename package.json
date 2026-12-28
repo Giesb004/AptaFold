@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "benchmark": "node benchmarks/run.mjs",
     "test:core": "node benchmarks/test.mjs",
-    "test:free": "node benchmarks/core/free.mjs"
+    "test:free": "node benchmarks/core/free.mjs && node benchmarks/core/free-fold.mjs"
   },
   "keywords": [],
   "author": "",
