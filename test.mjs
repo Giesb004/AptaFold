@@ -15,16 +15,23 @@ try {
     if (m.type === "error") console.log(m.text());
   });
   p.setDefaultTimeout(4000);
+  const fetched = [];
+  p.on("request", (r) => fetched.push(r.url()));
   await p.goto("http://127.0.0.1:4173");
   await p.locator(".energy strong").waitFor();
   await p.evaluate(() => document.fonts.ready);
   await p.screenshot({ path: "/tmp/test.png" });
   const state = () =>
     p.evaluate(() => JSON.parse(localStorage["aptafold-1"]).list[0]);
+  assert.equal(
+    fetched.filter((u) => u.endsWith(".wasm")).length,
+    0,
+    "the released build must not fetch a WebAssembly module",
+  );
   const old = await state();
-  assert.equal(old.provenance.engine, "ViennaRNA");
-  assert.equal(old.provenance.version, "2.8.0");
-  assert.equal(old.provenance.parameters, "Turner 2004");
+  assert.equal(old.provenance.engine, "AptaFold Core");
+  assert.equal(old.provenance.parameters, "SantaLucia unified DNA, freely licensed set");
+  assert.equal(old.type, "DNA");
   const r = await p.locator('#art [data-i="1"]').boundingBox();
   await p.mouse.move(r.x + r.width / 2, r.y + r.height / 2);
   await p.mouse.down();
@@ -40,8 +47,9 @@ try {
   assert.deepEqual((await state()).points, old.points);
   await click("Redo");
   assert.deepEqual((await state()).points, after.points);
-  await p.locator(".card").nth(2).click();
-  assert.equal((await state()).index, 2);
+  // This engine reports the minimum and, when it differs, the centroid; it
+  // enumerates no Zuker alternatives, so one card is the normal case.
+  assert.equal(await p.locator(".card").count(), 1);
   await p.locator(".card").first().click();
   assert.deepEqual((await state()).points, after.points);
   await click("Style");
@@ -63,30 +71,16 @@ try {
     if (f === "PDF") assert.equal(buf.toString("ascii", 0, 5), "%PDF-");
     if (f === "PNG") assert(buf.readUInt32BE(16) > 2000);
     if (f === "SVG")
-      assert.equal((buf.toString().match(/data-i=/g) || []).length, 54);
+      assert.equal((buf.toString().match(/data-i=/g) || []).length, 51);
   }
   await p.evaluate(() => navigator.serviceWorker.ready.then(() => true));
   await p.context().setOffline(true);
   await p.reload();
-  await click("DNA");
-  const reference = JSON.parse(
-    await fs.readFile("benchmarks/literature/results.json", "utf8"),
-  ).rows[0];
-  await p.locator("textarea").first().fill(reference.seq);
-  await p.getByText("Advanced settings", { exact: true }).click();
-  await p.locator("#alternatives").selectOption("window");
-  await p.locator("#band").fill("1.00");
-  await click("Predict structure");
-  await p.getByText(/Wuchty · MFE/).waitFor();
-  assert.equal(await p.locator(".card").count(), 6);
-  await p.locator(".card").nth(4).click();
-  assert.equal(await p.locator(".db").textContent(), reference.db);
-  assert.equal((await state()).provenance.windowKcal, 1);
-  await p.locator("#alternatives").selectOption("zuker");
-  await p.getByText("Advanced settings", { exact: true }).click();
+  assert.equal(await p.locator("#alternatives").count(), 0);
   await p.locator("textarea").first().fill("GGGGTTTTCCCC");
   await click("Predict structure");
-  await p.locator(".energy strong").getByText("−3.79").waitFor();
+  await p.locator(".energy strong").getByText("−4.42").waitFor();
+  assert.equal(await p.locator(".db").textContent(), "((((....))))");
   await click("Add");
   await p.locator("textarea").first().fill("GGGAAACCC");
   await p.locator("summary").first().click();
@@ -151,6 +145,21 @@ try {
   await click("Workspace");
   await p.getByRole("button", { name: /mfold · DNA/ }).click();
   await p.getByText("mfold · Imported CT").waitFor();
+
+  // A sequence whose centroid parts company with the minimum, so the card
+  // navigation stays covered now that no alternatives are enumerated. Left to
+  // the end, because the earlier steps depend on which aptamers exist.
+  await p.setViewportSize({ width: 1366, height: 850 });
+  await p.waitForTimeout(200);
+  await click("Show sequence");
+  await click("Add");
+  await p.locator("textarea").first().fill("GCGTAGATCGAGGCTATTAGGAGGTGGGATGCGTCAGGGC");
+  await click("Predict structure");
+  await p.getByText("Centroid", { exact: true }).waitFor();
+  assert.equal(await p.locator(".card").count(), 2);
+  const minimum = await p.locator(".db").textContent();
+  await p.locator(".card").nth(1).click();
+  assert.notEqual(await p.locator(".db").textContent(), minimum);
 } finally {
   await b.close();
   server.httpServer.close();

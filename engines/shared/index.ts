@@ -5,6 +5,7 @@ export type Request = {
   tempC: number;
   saltM: number;
   windowKcal?: number;
+  magnesiumM?: number;
 };
 export type Provenance = {
   engine: string;
@@ -12,6 +13,7 @@ export type Provenance = {
   parameters: string;
   temperatureC: number;
   monovalentM: number;
+  magnesiumM?: number;
   alternatives: "Zuker" | "Wuchty";
   windowKcal?: number;
   doi: string;
@@ -37,7 +39,9 @@ export interface Engine {
     magnesium: boolean;
   };
   validate: (request: Request) => string;
-  predict: (request: Request, bytes: Uint8Array) => Promise<Prediction>;
+  // bytes carry a WebAssembly module for engines that need one; an engine
+  // implemented in TypeScript ignores it.
+  predict: (request: Request, bytes?: Uint8Array) => Promise<Prediction>;
 }
 export function sequenceIssue(seq: string, type: string, max: number) {
   if (

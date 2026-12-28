@@ -1,14 +1,15 @@
-import { defaultEngine } from "./engines";
+import { defaultEngine, parameterName } from "./engines";
+const wasmEngine = defaultEngine.id === "ViennaRNA";
+export { parameterName as params };
 import {
   sequenceIssue,
   type Provenance,
   type Request,
   type Prediction,
 } from "./engines/shared";
-import { parameters as params } from "./engines/viennarna";
-export { params };
 import { colors, bounds, layout, bonds, type Point } from "./figure";
-export const demo = "GGGCAUAAGCCGACGAAAUGUCGGCAAACGGAUCUUCGAAGAUCCGAAAUGCCC";
+// Fentanyl aptamer E2-5-1, Motif-SELEX, JACS Au 2025 (10.1021/jacsau.5c01357).
+export const demo = "GGGACGACCAAAATGGGAGCATTGGTCGTTGTAAAACTGCTTGGTCGTCCC";
 export type Draft = {
   name: string;
   seq: string;
@@ -20,9 +21,9 @@ export type Draft = {
   meta: Record<string, string>;
 };
 export const initial: Draft = {
-  name: "Aptamer 1",
+  name: "E2-5-1",
   seq: demo,
-  type: "RNA",
+  type: "DNA",
   temp: "25",
   salt: "1",
   db: "",
@@ -46,7 +47,8 @@ export const style = {
   mode: "Nucleotide",
   palette: colors,
   nodes: false,
-  backbone: false,
+  // The chain reads as a chain only when it is drawn.
+  backbone: true,
   width: 1.2,
   size: 17,
 };
@@ -103,10 +105,13 @@ export async function predict(d: Draft): Promise<Apt> {
       };
       worker.onerror = () => {
         finish();
-        reject(Error("Could not load ViennaRNA"));
+        reject(Error("Could not load " + defaultEngine.id));
       };
       worker.postMessage({
-        url: new URL("fold.wasm", document.baseURI).href,
+        // Only an engine built on WebAssembly needs a module alongside it.
+        url: wasmEngine
+          ? new URL("fold.wasm", document.baseURI).href
+          : undefined,
         engine: defaultEngine.id,
         request: request(d),
       });

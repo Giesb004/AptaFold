@@ -1,18 +1,19 @@
 {
   "name": "aptafold",
   "version": "1.0.0",
-  "description": "Local DNA and RNA secondary structure editor",
+  "description": "Local DNA secondary structure editor and diagram tool",
   "scripts": {
     "test": "node test.mjs",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "benchmark": "node benchmarks/run.mjs",
     "test:core": "node benchmarks/test.mjs",
-    "test:free": "node benchmarks/core/free.mjs && node benchmarks/core/free-fold.mjs"
+    "test:free": "node benchmarks/core/free.mjs && node benchmarks/core/free-fold.mjs",
+    "test:layout": "node radial.test.mjs"
   },
   "keywords": [],
   "author": "",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.1",

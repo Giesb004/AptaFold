@@ -37,7 +37,11 @@ assert.throws(() =>
   ),
 );
 assert.throws(() => parsePairs(")(..", 4));
-assert.throws(() => resolveEngine("AptaFold Core"));
+// Resolution is asynchronous now that ViennaRNA is imported only in a
+// development build, and AptaFold Core is a real engine rather than a name to
+// reject.
+await assert.rejects(() => resolveEngine("No Such Engine"));
+assert.equal((await resolveEngine("AptaFold Core")).id, "AptaFold Core");
 const row = {
   id: "a",
   source: "s",
@@ -71,16 +75,49 @@ assert.equal(
   1,
 );
 const req = { seq: "GGGGTTTTCCCC", type: "DNA", tempC: 25, saltM: 1 };
+
+// The shipped engine. DNA only, no energy window, magnesium supported.
 for (const patch of [
   { type: "RNA" },
+  { seq: "N" },
+  { saltM: NaN },
+  { saltM: 1.5 },
+  { tempC: Infinity },
+  { magnesiumM: 0.5 },
+  { windowKcal: 1 },
+  { nonsense: 1 },
+  { seq: "G".repeat(101) },
+])
+  assert(eng.validate({ ...req, ...patch }), JSON.stringify(patch));
+assert.equal(eng.validate(req), "");
+assert.equal(eng.validate({ ...req, magnesiumM: 0.01 }), "");
+{
+  const result = await eng.predict(req);
+  assert.equal(result.provenance.engine, "AptaFold Core");
+  assert.equal(result.structures[0].db, "((((....))))");
+  assert.equal(result.structures[0].kind, "MFE");
+  assert(result.ensemble <= result.structures[0].e + 1e-9);
+  for (const p of Object.values(result.pairs)) assert(p > 0 && p <= 1);
+  // Magnesium stabilises, so the minimum cannot rise.
+  const salty = await eng.predict({ ...req, magnesiumM: 0.01 });
+  assert(salty.structures[0].e <= result.structures[0].e + 1e-9);
+  assert.equal(salty.provenance.magnesiumM, 0.01);
+  // Too short to pair at all.
+  const tiny = await eng.predict({ ...req, seq: "ACG" });
+  assert.equal(tiny.structures[0].db, "...");
+}
+
+// ViennaRNA is kept for cross-checks and for RNA, outside the released build.
+const { vienna } = await import("../engines/viennarna/index.ts");
+for (const patch of [
   { seq: "N" },
   { saltM: NaN },
   { tempC: Infinity },
   { mgM: 0.1 },
   { seq: "G".repeat(301) },
 ])
-  assert(eng.validate({ ...req, ...patch }));
-const bytes = readFileSync("public/fold.wasm");
+  assert(vienna.validate({ ...req, ...patch }));
+const bytes = readFileSync("dev/fold.wasm");
 for (const [type, seq] of [
   ["DNA", "GGGGTTTTCCCC"],
   ["RNA", "GGGGUUUUCCCC"],
@@ -88,7 +125,7 @@ for (const [type, seq] of [
   ["RNA", "ACG"],
   ["RNA", "AAAA"],
 ]) {
-  const result = await eng.predict({ ...req, type, seq }, bytes);
+  const result = await vienna.predict({ ...req, type, seq }, bytes);
   assert.equal(
     result.provenance.parameters,
     type === "DNA" ? "Mathews 2004" : "Turner 2004",
@@ -100,12 +137,12 @@ for (const [type, seq] of [
   assert(result.structures.length <= 10);
 }
 for (const windowKcal of [-1, 0.001, Infinity, NaN, 2.1])
-  assert(eng.validate({ ...req, windowKcal }));
+  assert(vienna.validate({ ...req, windowKcal }));
 for (const type of ["DNA", "RNA"]) {
   const seq = type === "RNA" ? "GGGGUUUUCCCC" : req.seq;
-  const base = await eng.predict({ ...req, seq, type }, bytes);
+  const base = await vienna.predict({ ...req, seq, type }, bytes);
   for (const windowKcal of [0, 0.01, 1, 2]) {
-    const band = await eng.predict({ ...req, seq, type, windowKcal }, bytes);
+    const band = await vienna.predict({ ...req, seq, type, windowKcal }, bytes);
     assert.equal(band.provenance.alternatives, "Wuchty");
     assert.deepEqual(band.structures[0], base.structures[0]);
     assert.equal(band.ensemble, base.ensemble);
@@ -118,7 +155,7 @@ for (const type of ["DNA", "RNA"]) {
   }
 }
 await assert.rejects(
-  eng.predict(
+  vienna.predict(
     { ...req, windowKcal: 2, seq: "GCGTTGCGAGATATGCAT".repeat(8) },
     bytes,
   ),

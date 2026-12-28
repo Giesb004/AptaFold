@@ -1,7 +1,8 @@
 import React from "react";
-import { arrange, rotate, NucleobaseMock } from "@rnacanvas/layout";
+import { rotate, NucleobaseMock } from "@rnacanvas/layout";
 import { parseDotBracket, Stems } from "@rnacanvas/base-pairs";
-export type Point = { x: number; y: number };
+export type { Point } from "./radial";
+import type { Point } from "./radial";
 export function bonds(db: string): [number, number][] {
   return [
     ...parseDotBracket(
@@ -11,17 +12,7 @@ export function bonds(db: string): [number, number][] {
   ];
 }
 const base = (centerPoint: Point) => new NucleobaseMock({ centerPoint });
-export function layout(db: string): Point[] {
-  const b = [...db].map((_, x) => base({ x, y: 0 }));
-  if (b.length > 1)
-    arrange(b, [...parseDotBracket(b, db)], {
-      spacing: 34,
-      basePairSpacing: 23,
-      hairpinLoopSpacing: 24,
-      terminiGap: 50,
-    });
-  return b.map((x) => x.getCenterPoint());
-}
+export { radial as layout } from "./radial";
 export function turn(points: Point[], sel: number[]) {
   const b = points.map(base);
   rotate(

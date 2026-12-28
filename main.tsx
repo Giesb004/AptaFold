@@ -18,6 +18,7 @@ import {
   type Draft,
 } from "./model";
 import { save } from "./export";
+import { defaultEngine as engine } from "./engines";
 const key = "aptafold-1";
 function Icon({
   icon: Icon,
@@ -424,8 +425,10 @@ function App() {
         inferred. Zuker (2003), doi:10.1093/nar/gkg595.
       </p>
       <p>
-        ViennaRNA 2.8.0 · {params(a?.type || d.type)} · nearest-neighbor model.
-        DNA uses Mathews 2004 and RNA uses Turner 2004.
+        {engine.id} {engine.version} · {params(a?.type || d.type)} ·
+        nearest-neighbor model. Parameters are the unified SantaLucia DNA set,
+        compiled from freely licensed sources and cross-checked against two
+        independent implementations.
       </p>
       <p>
         Minimum free energy does not establish biological activity. Predictions
@@ -434,16 +437,17 @@ function App() {
         to the engine’s standard pairs and wobble model.
       </p>
       <p>
-        Centroid minimizes expected base-pair distance. Alternatives use Zuker
-        or Wuchty energy-window enumeration. Energies shown for individual
-        structures are evaluated at the selected conditions.
+        Centroid minimizes expected base-pair distance. Energies shown for
+        individual structures are evaluated at the selected conditions. G·T
+        pairs are confined to helix interiors, the furthest the measured
+        stacking data reach. The loop layer rests on a single source and is not
+        independently cross-checked.
       </p>
       <p>
-        RNAcanvas layout by P. Zhao and contributors. ViennaRNA by the authors
-        and Institute for Theoretical Chemistry, University of Vienna. Lorenz et
-        al., 2011, doi:10.1186/1748-7188-6-26.
+        RNAcanvas layout by P. Zhao and contributors. Parameter values taken
+        from seqfold (MIT) and confirmed against Biopython (BSD-3-Clause).
+        SantaLucia, 2004, doi:10.1146/annurev.biophys.32.110601.141800.
       </p>
-      <a href="./ViennaRNA-LICENSE.txt">ViennaRNA license</a> ·{" "}
       <a href="./notices.txt">Third-party notices</a> ·{" "}
       <a href="./additional-notices.txt">Additional licenses</a>
     </>
@@ -558,7 +562,7 @@ function App() {
               ) : null}
               <label>Molecule type</label>
               <div className="segment">
-                {["DNA", "RNA"].map((v) => (
+                {engine.capabilities.chemistry.map((v) => (
                   <button
                     key={v}
                     className={v === d.type ? "on" : ""}
@@ -612,7 +616,7 @@ function App() {
                 )}
               </div>
               <div className="segment sources" aria-label="Folding source">
-                {["ViennaRNA", "mfold"].map((name, i) => (
+                {[engine.id, "mfold"].map((name, i) => (
                   <button
                     key={name}
                     aria-pressed={external === !!i}
@@ -672,6 +676,8 @@ function App() {
                       M
                     </div>
                   </div>
+                  {engine.capabilities.alternatives && (
+                  <>
                   <label htmlFor="alternatives">Alternative structures</label>
                   <select
                     id="alternatives"
@@ -708,7 +714,11 @@ function App() {
                       <p>0–2 kcal/mol. Search stops above 200 structures.</p>
                     </>
                   )}
-                  <p>{params(d.type)} · ViennaRNA 2.8.0</p>
+                  </>
+                  )}
+                  <p>
+                    {params(d.type)} · {engine.id} {engine.version}
+                  </p>
                   <details>
                     <summary>G-rich candidates</summary>
                     <p>
@@ -766,7 +776,8 @@ function App() {
             </section>
             <button className="engine" onClick={() => show("About AptaFold")}>
               <I.Cpu />
-              {external ? "mfold · CT import" : "ViennaRNA 2.8.0"} <I.Info />
+              {external ? "mfold · CT import" : engine.id + " " + engine.version}{" "}
+              <I.Info />
             </button>
           </aside>
         )}

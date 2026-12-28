@@ -213,11 +213,32 @@ export function dna(
     ionContrast: null as null | { monoM: number; mgM: number; perPair: number },
   };
 }
-export type Model = ReturnType<typeof dna>;
+// The contract that the recursions in fold.ts and evaluate() actually consume.
+// Stating it structurally lets a second parameter set drive the same code:
+// dna() supplies far more on `p`, and a narrower model such as the freely
+// licensed DNA set supplies only what is listed here.
+export type Model = {
+  seq: string;
+  n: number;
+  p: { rt: number; close: number; unpaired: number; branch: number };
+  valid: (i: number, j: number) => boolean;
+  hairpin: (i: number, j: number) => number;
+  inner: (i: number, j: number, k: number, l: number) => number;
+  end: (i: number, j: number, cyclic: boolean) => number;
+  extra: (cyclic: boolean, e: End, term: Term, next?: End) => number;
+  allowCoax: (cyclic: boolean) => boolean;
+  micro: boolean;
+  ionContrast: null | { perPair: number };
+};
+export type ViennaModel = ReturnType<typeof dna>;
 
 // Historical sensitivity analysis only. Fornace et al. (2020), SI S5–S8.
 // Always contrast against the same 1 M reference, never a salt-adjusted fold.
-export function pairContrast(model: Model, monoM: number, mgM: number): Model {
+export function pairContrast(
+  model: ViennaModel,
+  monoM: number,
+  mgM: number,
+): ViennaModel {
   if (model.p.saltM !== 1 || model.ionContrast)
     throw Error("Requires unmodified 1 M reference");
   if (
