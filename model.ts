@@ -62,6 +62,23 @@ function request(d: Draft): Request {
     windowKcal: d.windowKcal,
   };
 }
+// A project saved under another engine can hold a temperature or a salt
+// concentration this one will not accept. Bring those back inside the range
+// rather than leaving the aptamer stuck on an error nobody asked for.
+export function fit<T extends Draft>(d: T): T {
+  const { monovalentM, temperatureC } = defaultEngine.capabilities;
+  const clamp = (value: string, { min, max }: { min: number; max: number }) => {
+    const n = Number(value);
+    if (!Number.isFinite(n)) return value;
+    return String(Math.min(max, Math.max(min, n)));
+  };
+  return {
+    ...d,
+    temp: clamp(d.temp, temperatureC),
+    salt: clamp(d.salt, monovalentM),
+  };
+}
+
 export function check(d: Draft) {
   if (!d.db) return defaultEngine.validate(request(d));
   const issue = sequenceIssue(

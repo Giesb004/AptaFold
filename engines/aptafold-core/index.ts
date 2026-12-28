@@ -54,8 +54,10 @@ export const core: Engine = {
     maxBases: maxLength,
     ensemble: true,
     probabilities: true,
-    alternatives: false,
+    alternatives: true,
     magnesium: true,
+    monovalentM: { min: 0.05, max: 1 },
+    temperatureC: { min: 0, max: 80 },
   },
   validate,
   async predict(r): Promise<Prediction> {
@@ -78,6 +80,15 @@ export const core: Engine = {
         // Barred by the model, so it carries no energy to report.
         e: Number.isFinite(e) ? e : NaN,
       });
+    }
+    // Zuker alternatives: for each pair the sequence could make, the cheapest
+    // structure that makes it. Kept within five kcal/mol of the minimum,
+    // because past that they are noise rather than competing folds.
+    const seen = new Set(structures.map((s) => s.db));
+    for (const a of got.alternatives(8, 5)) {
+      if (seen.has(a.db)) continue;
+      seen.add(a.db);
+      structures.push({ db: a.db, kind: "Alternative", e: a.e });
     }
     const pairs: Record<string, number> = {};
     for (let i = 0; i < r.seq.length; i++)
@@ -108,7 +119,7 @@ export const core: Engine = {
           "DNA only",
           "G·T pairs confined to helix interiors",
           "No coaxial stacking",
-          "No energy-window enumeration",
+          "Alternatives are Zuker suboptimals, not a Wuchty enumeration",
           "Loop layer not independently cross-checked",
         ],
       },

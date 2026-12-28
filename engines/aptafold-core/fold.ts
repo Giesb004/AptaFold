@@ -10,6 +10,11 @@ type Cell = {
   min: number;
   log: number;
   outside: number;
+  // Cheapest completion of everything this cell does not cover, and the
+  // production that achieved it. Together with min they give the best
+  // structure that uses this cell at all.
+  outMin: number;
+  from: { parent: Cell; siblings: Cell[] } | null;
   trace: Cell[];
 };
 type Emit = (cost: number, a?: Cell, b?: Cell, c?: Cell) => void;
@@ -146,6 +151,8 @@ export function fold(m: Model) {
       min: Infinity,
       log: -Infinity,
       outside: -Infinity,
+      outMin: Infinity,
+      from: null,
       trace: [],
     };
     edges(cell, (cost, a, b, c) => {
@@ -178,14 +185,14 @@ export function fold(m: Model) {
   }
   const root = get("X", 0, n - 1);
   const result = Array(n).fill(".");
-  function traceback(cell: Cell) {
+  function traceInto(cell: Cell, into: string[]) {
     if (cell.kind === "B") {
-      result[cell.i] = "(";
-      result[cell.j] = ")";
+      into[cell.i] = "(";
+      into[cell.j] = ")";
     }
-    cell.trace.forEach(traceback);
+    for (const child of cell.trace) traceInto(child, into);
   }
-  traceback(root);
+  traceInto(root, result);
   const db = result.join(""),
     mfe = root.min / 100;
   const fixed = evaluate(m, db);
@@ -219,9 +226,73 @@ export function fold(m: Model) {
       throw Error("Probability normalization failed");
     return Math.max(0, v);
   });
+  // The same reverse sweep as the partition function, carrying a minimum
+  // instead of a sum. A cell's outMin plus its min is the energy of the best
+  // structure that uses it, which is what a Zuker alternative asks for.
+  root.outMin = 0;
+  for (let k = cells.length - 1; k >= 0; k--) {
+    const cell = cells[k];
+    if (cell.outMin === Infinity) continue;
+    edges(cell, (cost, a, b, c) => {
+      const relax = (child?: Cell, one?: Cell, two?: Cell) => {
+        if (!child) return;
+        const energy = cell.outMin + cost + (one?.min ?? 0) + (two?.min ?? 0);
+        if (energy < child.outMin) {
+          child.outMin = energy;
+          child.from = {
+            parent: cell,
+            siblings: [one, two].filter((x): x is Cell => !!x),
+          };
+        }
+      };
+      relax(a, b, c);
+      relax(b, a, c);
+      relax(c, a, b);
+    });
+  }
+
+  // For every pair the structure could make, the cheapest structure making it.
+  // Distinct pairs often lead to the same structure, so the list is deduplicated
+  // and the minimum itself heads it.
+  function alternatives(limit: number, windowKcal: number) {
+    const found = new Map<string, number>([[db, mfe]]);
+    const ranked = cells
+      .filter((c) => c.kind === "B" && c.outMin !== Infinity)
+      .map((c) => ({ cell: c, e: (c.outMin + c.min) / 100 }))
+      .filter((v) => v.e <= mfe + windowKcal + 1e-9)
+      .sort((x, y) => x.e - y.e);
+    for (const { cell, e } of ranked) {
+      if (found.size > limit) break;
+      const into: string[] = Array(n).fill(".");
+      traceInto(cell, into);
+      for (let c: Cell = cell; c.from; c = c.from.parent) {
+        for (const sibling of c.from.siblings) traceInto(sibling, into);
+        // The ancestor carries a pair of its own whenever it encloses one, and
+        // a stacking production has no sibling to carry it instead.
+        const { parent } = c.from;
+        if (parent.kind === "B") {
+          into[parent.i] = "(";
+          into[parent.j] = ")";
+        }
+      }
+      const text = into.join("");
+      if (found.has(text)) continue;
+      // The reconstruction must carry the energy the sweep predicted for it.
+      const check = evaluate(m, text).minimum;
+      if (Math.abs(check - e) > 1e-8)
+        throw Error("Alternative structure energy mismatch");
+      found.set(text, e);
+    }
+    return [...found]
+      .map(([text, e]) => ({ db: text, e }))
+      .sort((x, y) => x.e - y.e)
+      .slice(0, limit + 1);
+  }
+
   return {
     db,
     mfe,
+    alternatives,
     structureFree: fixed.free,
     ensemble: -p.rt * root.log,
     logZ: root.log,

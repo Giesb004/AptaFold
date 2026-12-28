@@ -37,6 +37,10 @@ export interface Engine {
     alternatives: boolean;
     maxWindowKcal?: number;
     magnesium: boolean;
+    // The conditions the engine accepts, so the interface can offer exactly
+    // those and a stored project can be brought back inside them.
+    monovalentM: { min: number; max: number };
+    temperatureC: { min: number; max: number };
   };
   validate: (request: Request) => string;
   // bytes carry a WebAssembly module for engines that need one; an engine

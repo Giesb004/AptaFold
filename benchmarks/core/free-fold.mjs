@@ -69,7 +69,8 @@ let runs = 0,
   worstMfe = 0,
   worstZ = 0,
   worstPair = 0,
-  barred = 0;
+  barred = 0,
+  altsChecked = 0;
 
 for (const { tempC, mono, mg } of conditions) {
   const tables = at(set, tempC);
@@ -129,6 +130,25 @@ for (const { tempC, mono, mg } of conditions) {
     assert.equal(got.db.length, seq.length);
     assert.ok(got.ensemble <= got.mfe + 1e-8, "ensemble above minimum");
 
+    // Zuker alternatives: each one must be a structure this sequence can
+    // actually take, must carry the energy the recursion claims for it, must
+    // come out sorted, and the minimum must head the list.
+    const alternatives = got.alternatives(8, 1e9);
+    assert.ok(Math.abs(alternatives[0].e - best) < 1e-9, "minimum is not first");
+    const names = new Set();
+    for (let x = 0; x < alternatives.length; x++) {
+      const { db: text, e } = alternatives[x];
+      assert.ok(all.includes(text), `${seq}: ${text} is not a valid structure`);
+      assert.ok(!names.has(text), `${seq}: ${text} listed twice`);
+      names.add(text);
+      assert.ok(
+        Math.abs(evaluate(model, text).minimum - e) < 1e-9,
+        `${seq}: ${text} does not re-evaluate to ${e}`,
+      );
+      if (x) assert.ok(e >= alternatives[x - 1].e - 1e-9, "not sorted");
+    }
+    altsChecked += alternatives.length;
+
     for (let a = 0; a < seq.length; a++)
       for (let b = a + 1; b < seq.length; b++) {
         const hits = pairWeight.get(a * seq.length + b);
@@ -173,6 +193,7 @@ console.log(
     worstMfe: Number(worstMfe.toExponential(2)),
     worstLogZ: Number(worstZ.toExponential(2)),
     barredStructures: barred,
+    alternativesChecked: altsChecked,
     worstPair: Number(worstPair.toExponential(2)),
   }),
 );

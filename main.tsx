@@ -9,6 +9,7 @@ import { Drawing, bonds, layout, turn, stem, colors, bounds } from "./figure";
 import {
   initial,
   check,
+  fit as inRange,
   predict,
   box,
   params,
@@ -57,6 +58,7 @@ function App() {
   const [project, set] = useState<Project>(() => {
     const saved: Project = JSON.parse(localStorage.getItem(key) || "null");
     if (!saved) return { list: [], style };
+    saved.list = saved.list.map(inRange);
     if (!saved.style.palette) {
       saved.style.palette = colors;
       if (
@@ -128,7 +130,7 @@ function App() {
     const entry = p.list[i];
     source(!!entry.ctFile);
     setCTInput(null);
-    draft(entry.ctFile ? { ...entry, temp: "25", salt: "1" } : entry);
+    draft(entry.ctFile ? { ...entry, temp: "25", salt: "1" } : inRange(entry));
     reset();
   }
   function commit(p: Project, prev = project) {
@@ -437,7 +439,9 @@ function App() {
         to the engine’s standard pairs and wobble model.
       </p>
       <p>
-        Centroid minimizes expected base-pair distance. Energies shown for
+        Alternatives are Zuker suboptimals: for every pair the sequence could
+        make, the cheapest structure that makes it, within five kcal/mol of the
+        minimum. Centroid minimizes expected base-pair distance. Energies shown for
         individual structures are evaluated at the selected conditions. G·T
         pairs are confined to helix interiors, the furthest the measured
         stacking data reach. The loop layer rests on a single source and is not
@@ -652,10 +656,14 @@ function App() {
                   Folding settings
                 </h3>
                 <div className="row setting">
-                  <label>Temperature</label>
+                  <label htmlFor="temp">Temperature</label>
                   <div>
                     <input
+                      id="temp"
                       type="number"
+                      step="1"
+                      min={engine.capabilities.temperatureC.min}
+                      max={engine.capabilities.temperatureC.max}
                       value={d.temp}
                       onChange={(e) => edit({ temp: e.target.value })}
                     />
@@ -665,18 +673,27 @@ function App() {
                 <details>
                   <summary>Advanced settings</summary>
                   <div className="row setting">
-                    <label>Monovalent salt</label>
+                    <label htmlFor="salt">Monovalent salt</label>
                     <div>
                       <input
+                        id="salt"
                         type="number"
                         step=".01"
+                        min={engine.capabilities.monovalentM.min}
+                        max={engine.capabilities.monovalentM.max}
                         value={d.salt}
                         onChange={(e) => edit({ salt: e.target.value })}
                       />{" "}
                       M
                     </div>
                   </div>
-                  {engine.capabilities.alternatives && (
+                  <p className="conditions">
+                    {engine.capabilities.temperatureC.min}–
+                    {engine.capabilities.temperatureC.max} °C ·{" "}
+                    {engine.capabilities.monovalentM.min}–
+                    {engine.capabilities.monovalentM.max} M monovalent
+                  </p>
+                  {engine.capabilities.maxWindowKcal !== undefined && (
                   <>
                   <label htmlFor="alternatives">Alternative structures</label>
                   <select

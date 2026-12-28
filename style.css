@@ -821,3 +821,9 @@ input[type="number"] {
   color: var(--accent);
   background: var(--mint);
 }
+
+aside p.conditions {
+  opacity: 0.65;
+  font-size: 0.8rem;
+  margin: 0.15rem 0 0.5rem;
+}

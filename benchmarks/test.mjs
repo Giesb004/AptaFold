@@ -105,6 +105,22 @@ assert.equal(eng.validate({ ...req, magnesiumM: 0.01 }), "");
   // Too short to pair at all.
   const tiny = await eng.predict({ ...req, seq: "ACG" });
   assert.equal(tiny.structures[0].db, "...");
+  assert.equal(tiny.structures.length, 1);
+  // Alternatives are distinct, sorted, and never better than the minimum.
+  const many = await eng.predict({
+    ...req,
+    seq: "GGGACGACCAAAATGGGAGCATTGGTCGTTGTAAAACTGCTTGGTCGTCCC",
+  });
+  assert(many.structures.length > 1 && many.structures.length <= 10);
+  assert.equal(
+    new Set(many.structures.map((s) => s.db)).size,
+    many.structures.length,
+  );
+  for (const s of many.structures.slice(1)) {
+    assert(s.e >= many.structures[0].e - 1e-9, "alternative below the minimum");
+    assert(s.e <= many.structures[0].e + 5 + 1e-9, "outside the window");
+    assert.equal(s.db.length, many.structures[0].db.length);
+  }
 }
 
 // ViennaRNA is kept for cross-checks and for RNA, outside the released build.

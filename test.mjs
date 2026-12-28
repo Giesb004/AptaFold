@@ -47,9 +47,17 @@ try {
   assert.deepEqual((await state()).points, old.points);
   await click("Redo");
   assert.deepEqual((await state()).points, after.points);
-  // This engine reports the minimum and, when it differs, the centroid; it
-  // enumerates no Zuker alternatives, so one card is the normal case.
-  assert.equal(await p.locator(".card").count(), 1);
+  // The minimum, the centroid when it differs, then Zuker alternatives.
+  const cards = await p.locator(".card").count();
+  assert(cards > 1 && cards <= 10, "unexpected card count " + cards);
+  assert.equal(
+    (await p.locator(".card").allInnerTexts()).filter((t) =>
+      t.startsWith("Alternative"),
+    ).length,
+    cards - 1,
+  );
+  await p.locator(".card").nth(2).click();
+  assert.equal((await state()).index, 2);
   await p.locator(".card").first().click();
   assert.deepEqual((await state()).points, after.points);
   await click("Style");
@@ -77,6 +85,11 @@ try {
   await p.context().setOffline(true);
   await p.reload();
   assert.equal(await p.locator("#alternatives").count(), 0);
+  await p.getByText("Advanced settings", { exact: true }).click();
+  assert.equal(await p.locator("#salt").getAttribute("max"), "1");
+  assert.equal(await p.locator("#salt").getAttribute("min"), "0.05");
+  assert.equal(await p.locator("#temp").getAttribute("max"), "80");
+  await p.getByText("Advanced settings", { exact: true }).click();
   await p.locator("textarea").first().fill("GGGGTTTTCCCC");
   await click("Predict structure");
   await p.locator(".energy strong").getByText("−4.42").waitFor();
@@ -156,7 +169,7 @@ try {
   await p.locator("textarea").first().fill("GCGTAGATCGAGGCTATTAGGAGGTGGGATGCGTCAGGGC");
   await click("Predict structure");
   await p.getByText("Centroid", { exact: true }).waitFor();
-  assert.equal(await p.locator(".card").count(), 2);
+  assert(await p.locator(".card").count() >= 2);
   const minimum = await p.locator(".db").textContent();
   await p.locator(".card").nth(1).click();
   assert.notEqual(await p.locator(".db").textContent(), minimum);

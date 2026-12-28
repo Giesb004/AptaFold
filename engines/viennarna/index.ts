@@ -43,6 +43,8 @@ export const vienna: Engine = {
     alternatives: true,
     maxWindowKcal: 2,
     magnesium: false,
+    monovalentM: { min: 0.01, max: 2 },
+    temperatureC: { min: 0, max: 80 },
   },
   validate,
   async predict(r, bytes) {
