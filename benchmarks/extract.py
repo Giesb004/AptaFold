@@ -50,5 +50,6 @@ def extract(row):
         reference='contact-proxy', pairs=sorted(ref), models=n,
         source='https://www.rcsb.org/structure/'+code,
         sha256=hashlib.sha256(path.read_bytes()).hexdigest())
-for name,rows in [('development',development),('heldout',heldout)]:
-    print(name,json.dumps(list(map(extract,rows))))
+if __name__ == '__main__':
+    for name,rows in [('development',development),('heldout',heldout)]:
+        print(name,json.dumps(list(map(extract,rows))))

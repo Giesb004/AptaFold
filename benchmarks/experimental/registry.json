@@ -1,0 +1,183 @@
+[
+  {
+    "id": "2JWV",
+    "chain": "A",
+    "type": "RNA",
+    "family": "nfkb",
+    "state": "free",
+    "group": "pilot",
+    "ligands": [],
+    "method": "SOLUTION NMR",
+    "models": 10,
+    "temperatureK": "298",
+    "pH": "7.0",
+    "doi": "10.1093/nar/gkm1141",
+    "sha256": "4ade6041ec0753b499b3b02000af2f899389a4fec4b6902cb7aa3a77177e82d6"
+  },
+  {
+    "id": "7QB3",
+    "chain": "A",
+    "type": "DNA",
+    "family": "lanthanide",
+    "state": "bound",
+    "group": "pilot",
+    "ligands": [
+      "LU"
+    ],
+    "method": "SOLUTION NMR",
+    "models": 20,
+    "temperatureK": "298; 298",
+    "pH": "6.2; 6.2",
+    "doi": "10.1002/chem.202202114",
+    "sha256": "fd0bf0f1b7b9d905d68f3ba3621af57a8643bc491ad112e4ed2acae1e1ded518"
+  },
+  {
+    "id": "1DB6",
+    "chain": "A",
+    "type": "DNA",
+    "family": "argininamide",
+    "state": "bound",
+    "group": "pilot",
+    "ligands": [
+      "AAR"
+    ],
+    "method": "SOLUTION NMR",
+    "models": 10,
+    "temperatureK": "293; 278",
+    "pH": "6.2; 6.2",
+    "doi": "10.1021/bi9915061",
+    "sha256": "8f593e1d1ceecb4f40e5aae5010bfe434ef5c58a57df542e35a4bdd3a4361695"
+  },
+  {
+    "id": "2ARG",
+    "chain": "A",
+    "type": "DNA",
+    "family": "argininamide",
+    "state": "bound",
+    "group": "pilot",
+    "ligands": [
+      "AAR"
+    ],
+    "method": "SOLUTION NMR",
+    "models": 9,
+    "temperatureK": "277",
+    "pH": "6.35",
+    "doi": "10.1016/s1074-5521(98)90114-4",
+    "sha256": "085bf7a7d04a6f89b6eee12d5487cb00bf2187d8646348988b203b0b589dd6fb"
+  },
+  {
+    "id": "8IF5",
+    "chain": "A",
+    "type": "DNA",
+    "family": "af26",
+    "state": "bound",
+    "group": "reserve",
+    "ligands": [
+      "AFT"
+    ],
+    "method": "SOLUTION NMR",
+    "models": 10,
+    "temperatureK": "278",
+    "pH": "7.5",
+    "doi": "10.1093/nar/gkad541",
+    "sha256": "8dc3ba809f5ded4523224869e3efa13d1d55152a1245c6c8f5704be6cdebfd7a"
+  },
+  {
+    "id": "1TOB",
+    "chain": "A",
+    "type": "RNA",
+    "family": "tobramycin",
+    "state": "bound",
+    "group": "reserve",
+    "ligands": [
+      "TOA",
+      "TOB",
+      "TOC"
+    ],
+    "method": "SOLUTION NMR",
+    "models": 7,
+    "temperatureK": "298",
+    "pH": "6.8",
+    "doi": "10.1016/s1074-5521(97)90235-0",
+    "sha256": "454d6d1105dd0e54933125260aa5151fa70d22aa99e533ce9ea92d3b522f4a59"
+  },
+  {
+    "id": "8Y0F",
+    "chain": "A",
+    "type": "DNA",
+    "family": "sgc8c",
+    "state": "free",
+    "group": "short-loop",
+    "ligands": [],
+    "method": "SOLUTION NMR",
+    "models": 10,
+    "temperatureK": "277",
+    "pH": "7",
+    "doi": "10.1073/pnas.2404060121",
+    "sha256": "1a866ee365bbbec0ecc094e9bd4cfed9677201235af5e728184853f621295341"
+  },
+  {
+    "id": "22QK",
+    "chain": "A",
+    "type": "DNA",
+    "family": "apt38",
+    "state": "free",
+    "group": "quadruplex",
+    "ligands": [],
+    "method": "SOLUTION NMR",
+    "models": 10,
+    "temperatureK": "298",
+    "pH": "7.4",
+    "doi": "10.1002/anie.8380078",
+    "sha256": "409865c8297ede25f1204be5d24504e4d1c97a1c3fa69da8bf1ca08982c5f7da"
+  },
+  {
+    "id": "21IL",
+    "chain": "A",
+    "type": "DNA",
+    "family": "apt38",
+    "state": "bound",
+    "group": "quadruplex",
+    "ligands": [
+      "SRO"
+    ],
+    "method": "SOLUTION NMR",
+    "models": 10,
+    "temperatureK": "298",
+    "pH": "7.3",
+    "doi": "10.1002/anie.8380078",
+    "sha256": "ac2b4f2d39352f6e1544c8ab792b8a6923b5bf787efa41036be28f05b5ec080f"
+  },
+  {
+    "id": "9HIO",
+    "chain": "A",
+    "type": "DNA",
+    "family": "rkec1",
+    "state": "bound",
+    "group": "noncanonical",
+    "ligands": [
+      "LDP"
+    ],
+    "method": "SOLUTION NMR",
+    "models": 15,
+    "temperatureK": "278; 298",
+    "pH": "7.4; 7.4",
+    "doi": "10.1038/s41467-026-78792-3",
+    "sha256": "21416b3914e5f2e988145d5a2675af389e1e5cc2daa41e8607cf3a455eddd8ea"
+  },
+  {
+    "id": "2L5K",
+    "chain": "A",
+    "type": "DNA",
+    "family": "muc1",
+    "state": "unknown",
+    "group": "incomplete",
+    "ligands": [],
+    "method": "SOLUTION NMR",
+    "models": 20,
+    "temperatureK": "298; 264.5",
+    "pH": "6.5; 6.5",
+    "doi": "10.1111/j.1742-4658.2011.08440.x",
+    "sha256": "a10a57171c79ada13061210bbc0c9abfd55b9c97964226e49583d4c60b7af879"
+  }
+]
