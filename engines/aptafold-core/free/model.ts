@@ -11,9 +11,30 @@ import { mirror, type FreeTables } from "./index.ts";
 export const maxLength = 100;
 const watson: Record<string, string> = { A: "T", T: "A", C: "G", G: "C" };
 
-export function freeDna(seq: string, f: FreeTables) {
+// A fitted correction to the hairpin loop term, off by default. offset shifts
+// every hairpin, steepness adds offset + steepness * R * T * ln(len / ref) so
+// the length dependence can be made steeper than the tabulated series allows.
+// These are NOT published values: they are fitted, and anything using them must
+// say so. See benchmarks/experimental/free-melting.md.
+export type HairpinShape = {
+  offset: number;
+  steepness: number;
+  ref?: number;
+};
+
+export function freeDna(
+  seq: string,
+  f: FreeTables,
+  shape?: HairpinShape,
+) {
   if (!seq.length || seq.length > maxLength || /[^ACGT]/.test(seq))
     throw Error("Expected 1-" + maxLength + " DNA bases");
+  if (shape) {
+    if (!Number.isFinite(shape.offset) || !Number.isFinite(shape.steepness))
+      throw Error("Hairpin shape needs finite offset and steepness");
+    if (shape.ref !== undefined && !(shape.ref >= 3))
+      throw Error("Hairpin shape reference length must be at least 3");
+  }
   const n = seq.length;
   const t = f.tables;
   // Energies cross into fold.ts in hundredths of a kcal/mol, as integers.
@@ -64,6 +85,13 @@ export function freeDna(seq: string, f: FreeTables) {
     const len = j - i - 1;
     if (len < 3) return Infinity;
     let g = loop("hairpinLoop", len);
+    if (shape)
+      g +=
+        shape.offset +
+        shape.steepness *
+          1.9872e-3 *
+          f.kelvin *
+          Math.log(len / (shape.ref ?? 3));
     const special = get("specialHairpin", seq.slice(i, j + 1));
     if (special !== undefined) g += special;
     if (len > 3) g += terminal(i, i + 1, j, j - 1);
@@ -109,6 +137,7 @@ export function freeDna(seq: string, f: FreeTables) {
   return {
     seq,
     n,
+    shape: shape ?? null,
     p: {
       rt: f.rt,
       tempC: f.tempC,

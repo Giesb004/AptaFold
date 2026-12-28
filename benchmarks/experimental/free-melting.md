@@ -42,3 +42,34 @@ node benchmarks/experimental/free-melting.mjs "$par"               # inclusief c
 ```
 
 Het parameterbestand komt uit de [voorbereiding voor Core](../core/README.md#reproductie). Zonder argument draait de proef volledig op wat de repository meelevert.
+
+## Een geijkte luscorrectie, en waarom hij uit staat
+
+`freeDna(seq, tables, shape)` accepteert een optionele correctie op de haarspeldterm: `offset + steepness × R × T × ln(lengte / 3)`. De standaard blijft ongewijzigd; zonder `shape` is elke uitkomst hierboven exact reproduceerbaar. **Dit zijn geijkte waarden, geen gepubliceerde parameters.** [Fit](free-fit.mjs), [toets buiten de reeks](free-holdout.mjs).
+
+| Variant | offset | steepness | RMSE °C | MAE | Bias | Spreiding | ΔG₃₇-span |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Ongewijzigd | 0 | 0 | 7,60 | 6,72 | +2,76 | 19,8 | 2,20 |
+| Alleen steilheid | 0 | 1,16 | 5,18 | 3,96 | −2,64 | 12,8 | 3,35 |
+| Offset en steilheid | −2,25 | 3,50 | **0,59** | 0,44 | +0,16 | 1,7 | 5,67 |
+
+De tweeparametervariant haalt alle vijf de temperaturen binnen 1,1 °C, bij een gerapporteerde meetonzekerheid van ±1 °C. Verder dan de meting toelaat is niet te komen. De fit is analytisch uitgevoerd op een basiscurve, omdat de correctie additief is op een vaste structuur met één haarspeld; de gekozen waarden zijn daarna door `freeDna` zelf gehaald en komen bij 25, 37 en 55 °C overeen.
+
+Let op dat de ΔG₃₇-span met 5,67 nu boven de gemeten 4,63 uitschiet terwijl de temperaturen wel kloppen. De smelttemperatuur hangt van stam én lus af, dus die twee grootheden worden niet tegelijk vastgelegd. Dat alleen al laat zien dat twee parameters op vijf punten de fysica niet vastpinnen.
+
+### Buiten de reeks
+
+Dezelfde correctie toegepast op de 26 gepubliceerde constructen, bij 25 °C:
+
+| | Gemiddelde paar-F1 | Exacte treffers | Haarspelden |
+|---|---:|---:|---:|
+| Ongewijzigd | 0,3854 | 0 | 36 |
+| Geijkt | 0,4366 | 0 | **56** |
+
+8 constructen verbeteren, 5 verslechteren, 13 blijven gelijk. De tweezijdige tekentoets over de 13 discordante gevallen geeft **p = 0,58**: niet te onderscheiden van toeval. Het aantal haarspelden stijgt wel met 56 procent, wat precies het te verwachten gevolg is van een vaste stabilisatie van 2,25 kcal/mol per haarspeld. De winst in F1 is dus geen aangetoonde verbetering en gaat samen met een duidelijk artefact.
+
+Bovendien zijn die 26 referenties zelf computervoorspellingen. Onder de gekozen koers — toetsen aan metingen in plaats van aan een ander programma — zijn ze niet de juiste maatstaf. De enige experimentele DNA-structuren die hier liggen zijn twee ligandgebonden NMR-complexen, en het model kent geen ligand. Dat is geen toets.
+
+### Conclusie
+
+De correctie reproduceert de reeks waarop zij is geijkt en is daarbuiten niet te valideren. Zij blijft daarom uit en geldt als hypothese, niet als modelwijziging. Wat nodig is om haar te toetsen of te verwerpen: smeltmetingen aan haarspelden met **andere stammen en andere luscomposities** dan poly(dT), bij voorkeur met gerapporteerde onzekerheid en buffer, en experimenteel bepaalde structuren van vrije ssDNA-aptameren. Zonder die gegevens is elke verdere verfijning van de lusterm niet van overfitting te onderscheiden.
