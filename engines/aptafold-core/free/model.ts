@@ -59,6 +59,14 @@ export function freeDna(
   const terminal = (a: number, b: number, c: number, d: number) =>
     get("terminalMismatch", quad(a, b, c, d)) ?? 0;
 
+  // A mismatch stacked on a closing pair. Never falls back to the canonical
+  // table: two bases that would pair are still unpaired inside a loop, so they
+  // earn no stacking. seqfold's 1x1 branch reaches the canonical value through
+  // stack_e and skips the mismatched bases entirely, which makes a fabricated
+  // 1x1 loop cheaper than a continuous helix. Not followed here.
+  const mismatch = (a: number, b: number, c: number, d: number) =>
+    get("internalMismatch", quad(a, b, c, d)) ?? 0;
+
   // Watson-Crick only. The set carries no canonical GT parameters, so unlike
   // dna.ts this model does not pair G with T at all.
   const valid = (i: number, j: number) =>
@@ -112,7 +120,8 @@ export function freeDna(
       return cents(g);
     }
     if (left === 1 && right === 1)
-      return cents(stack(i, k, j, l) + stack(k - 1, k, l + 1, l));
+      // The single mismatched pair (i+1, j-1) stacked on each closing pair.
+      return cents(mismatch(i, i + 1, j, j - 1) + mismatch(k - 1, k, l + 1, l));
     return cents(
       loop("internalLoop", left + right) +
         t.constants.asymmetry * Math.abs(left - right) +

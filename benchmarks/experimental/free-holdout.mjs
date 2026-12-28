@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import { at, validate } from "../../engines/aptafold-core/free/index.ts";
 import { freeDna } from "../../engines/aptafold-core/free/model.ts";
 import { fold } from "../../engines/aptafold-core/fold.ts";
+import { dna, parameters } from "../../engines/aptafold-core/dna.ts";
 
 const shape = { offset: -2.25, steepness: 3.5, ref: 3 };
 const set = validate(
@@ -55,6 +56,13 @@ const countHairpins = (db) => {
   return n;
 };
 
+const vienna = process.argv[2]
+  ? dna.bind(null)
+  : null;
+const viennaTables = process.argv[2]
+  ? await parameters(readFileSync(process.argv[2]), 25, 1)
+  : null;
+let viennaF1 = 0;
 let baseF1 = 0,
   shapeF1 = 0,
   baseExact = 0,
@@ -77,6 +85,8 @@ for (const r of list) {
   shapeExact += cb.exact ? 1 : 0;
   baseHp += countHairpins(a.db);
   shapeHp += countHairpins(b.db);
+  if (viennaTables)
+    viennaF1 += compare(predicted(fold(dna(r.seq, viennaTables)).db), Rset).f1;
   if (cb.f1 > ca.f1 + 1e-9) better++;
   else if (cb.f1 < ca.f1 - 1e-9) worse++;
   n++;
@@ -97,6 +107,7 @@ console.log(
       exact: shapeExact,
       hairpins: shapeHp,
     },
+    vienna: viennaTables ? { meanF1: +(viennaF1 / n).toFixed(4) } : null,
     improved: better,
     degraded: worse,
     unchanged: n - better - worse,
@@ -113,8 +124,10 @@ function signTest(k, m) {
     for (let i = 0; i < b; i++) r = (r * (a - i)) / (i + 1);
     return r;
   };
+  // Smaller tail, doubled. Taking the upper tail regardless of which side k
+  // falls on reports p = 1 for every result in the lower half.
+  const lo = Math.min(k, m - k);
   let tail = 0;
-  for (let i = Math.min(k, m - k) === k ? k : k; i <= m; i++)
-    tail += choose(m, i);
+  for (let i = 0; i <= lo; i++) tail += choose(m, i);
   return Math.min(1, (2 * tail) / 2 ** m);
 }

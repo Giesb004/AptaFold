@@ -59,17 +59,22 @@ Let op dat de ΔG₃₇-span met 5,67 nu boven de gemeten 4,63 uitschiet terwijl
 
 ### Buiten de reeks
 
-Dezelfde correctie toegepast op de 26 gepubliceerde constructen, bij 25 °C:
+Dezelfde correctie toegepast op de 26 gepubliceerde constructen, bij 25 °C, naast de ViennaRNA-route als ijkpunt:
 
 | | Gemiddelde paar-F1 | Exacte treffers | Haarspelden |
 |---|---:|---:|---:|
-| Ongewijzigd | 0,3854 | 0 | 36 |
-| Geijkt | 0,4366 | 0 | **56** |
+| Vrije set, ongewijzigd | **0,6231** | 0 | 33 |
+| Vrije set, geijkt | 0,5312 | 1 | 58 |
+| ViennaRNA, Mathews 2004 | 0,5766 | 0 | — |
 
-8 constructen verbeteren, 5 verslechteren, 13 blijven gelijk. De tweezijdige tekentoets over de 13 discordante gevallen geeft **p = 0,58**: niet te onderscheiden van toeval. Het aantal haarspelden stijgt wel met 56 procent, wat precies het te verwachten gevolg is van een vaste stabilisatie van 2,25 kcal/mol per haarspeld. De winst in F1 is dus geen aangetoonde verbetering en gaat samen met een duidelijk artefact.
+De correctie **verslechtert** de voorspelling: 5 constructen verbeteren, 14 verslechteren, 7 blijven gelijk, tweezijdige tekentoets p = 0,064. Het aantal voorspelde haarspelden stijgt van 33 naar 58, het te verwachten gevolg van een vaste stabilisatie van 2,25 kcal/mol per haarspeld. Een correctie die de reeks waarop zij geijkt is binnen de meetonzekerheid reproduceert en daarbuiten de uitkomst bederft, is overfitting.
 
-Bovendien zijn die 26 referenties zelf computervoorspellingen. Onder de gekozen koers — toetsen aan metingen in plaats van aan een ander programma — zijn ze niet de juiste maatstaf. De enige experimentele DNA-structuren die hier liggen zijn twee ligandgebonden NMR-complexen, en het model kent geen ligand. Dat is geen toets.
+Merk op dat de ongewijzigde vrije set hier bóven de ViennaRNA-route uitkomt, 0,6231 tegen 0,5766. Die 26 referenties zijn echter zelf computervoorspellingen, grotendeels met NUPACK gemaakt. Dichter bij die tekeningen komen is dus geen bewijs van betere biologie; het meet overeenkomst met een ander programma. Onder de gekozen koers blijft dit een regressiecontrole en geen einddoel.
 
 ### Conclusie
 
-De correctie reproduceert de reeks waarop zij is geijkt en is daarbuiten niet te valideren. Zij blijft daarom uit en geldt als hypothese, niet als modelwijziging. Wat nodig is om haar te toetsen of te verwerpen: smeltmetingen aan haarspelden met **andere stammen en andere luscomposities** dan poly(dT), bij voorkeur met gerapporteerde onzekerheid en buffer, en experimenteel bepaalde structuren van vrije ssDNA-aptameren. Zonder die gegevens is elke verdere verfijning van de lusterm niet van overfitting te onderscheiden.
+De correctie reproduceert de reeks waarop zij is geijkt en bederft de uitkomst daarbuiten. Zij blijft uit, en niet alleen bij gebrek aan bewijs: er is tegenbewijs. Wat nodig is om de lusterm überhaupt te kunnen verbeteren: smeltmetingen aan haarspelden met **andere stammen en andere luscomposities** dan poly(dT), met gerapporteerde onzekerheid en buffer, en experimenteel bepaalde structuren van vrije ssDNA-aptameren. Zonder die gegevens is elke verdere verfijning van de lusterm niet van overfitting te onderscheiden.
+
+### Correctie op eerdere cijfers
+
+De eerste versie van deze meting bevatte een fout in [model.ts](../../engines/aptafold-core/free/model.ts). Bij een 1×1 interne lus werden de twee sluitende paren aan elkaar gekoppeld alsof zij op elkaar stapelen, met de ongepaarde basen overgeslagen. Als die paren complementair waren, leverde de opzoeking de volle canonieke stapelingsenergie op en was een verzonnen 1×1-lus goedkoper dan een doorlopende helix: voor `GGGACGACC…GGTCGTCCC` gaf dat −4,25 tegen −3,30 kcal/mol, zodat perfecte stammen werden opgebroken. De branch gebruikt nu de interne-mismatchtabel voor beide sluitende paren en valt nooit terug op de canonieke waarde, omdat twee basen die zouden kunnen paren binnen een lus nog steeds ongepaard zijn. De eerder gerapporteerde gemiddelde paar-F1 van 0,3854 voor de ongewijzigde set en 0,4366 voor de geijkte variant zijn daarmee vervallen. De smeltreeks verandert niet, omdat die constructen geen 1×1 interne lus bevatten. Dezelfde indexkeuze staat in seqfold `src/core/fold.rs` en wordt hier niet gevolgd.
