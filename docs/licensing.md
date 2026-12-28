@@ -40,3 +40,7 @@ Alleen controlecode en afgeleide energieresultaten zijn opgenomen. De externe br
 De [structuurregistratie](../benchmarks/experimental/registry.json) verwijst naar openbare [wwPDB-archiefgegevens onder CC0](https://www.rcsb.org/pages/policies). Bronvermelding per depositie via PDB-ID en primaire DOI. De PDB-bestanden blijven buiten de repository. De contactaantallen zijn lokaal afgeleid. De teksten, figuren en supplementen van de publicaties zijn niet overgenomen.
 
 [Biotite 1.5.0](https://pypi.org/project/biotite/1.5.0/) is uitsluitend een lokaal analysehulpmiddel. Het geïnstalleerde pakket vermeldt BSD-3-Clause, © 2017 The Biotite contributors. Bij herdistributie van de software copyright, voorwaarden en disclaimer behouden en geen aanbeveling door auteurs suggereren. Er zijn geen Biotite-code, bibliotheken of modeltabellen in de PWA opgenomen.
+
+## DNA-prototype van AptaFold Core
+
+De [lokale lezer](../engines/aptafold-core/dna.ts) accepteert uitsluitend het ongewijzigde [dna_mathews2004.par](https://github.com/ViennaRNA/ViennaRNA/blob/v2.8.0/misc/dna_mathews2004.par) uit ViennaRNA 2.8.0. De [controlebeschrijving](../benchmarks/core/) vermeldt SHA-256, schaalconventies, constanten en zoutcontrole. Met dank aan de ViennaRNA-auteurs en het Institute for Theoretical Chemistry, University of Vienna. De voorwaarden en onzekerheid over afzonderlijke tabelrechten uit fase 1 blijven gelden. Geen opname van dit bestand in Git, app of offlinecache. Geen vrijgave voor herdistributie van een nieuwe parameterset.

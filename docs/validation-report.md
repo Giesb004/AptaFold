@@ -72,3 +72,7 @@ Deze tests gebruiken de bestaande WASM en een lokale Chromium-sessie. Geen herbo
 ## Fase 6 • Experimentele bronnen
 
 De [NMR-pilot](../benchmarks/experimental/README.md) registreert elf deposities, annoteert vier en vergelijkt drie met de native referentie en de appadapter. Het protocol en de afgeleide paarsets zijn vóór voorspelling vastgelegd in e7346fb. De twee DNA-vergelijkingen betreffen gebonden complexen, de RNA-vergelijking een vrij aptameer. De reserves zijn ongescoord. Er is nog geen onafhankelijk beoordeelde vrije ssDNA-testset. De primaire vergelijking uit het [protocol](../benchmarks/experimental/protocol.md) blijft open.
+
+## Zelfstandig DNA-onderzoeksprototype
+
+De [vergelijking van AptaFold Core](../benchmarks/core/) omvat volledige opsomming op korte strengen, vaste motieven, vier combinaties van temperatuur en zout en de CSr3-selectie. Alle 524 MFE-waarden voor A en B100 komen overeen met native ViennaRNA 2.8.0 bij gedeelde parameters. De partitie- en kansberekeningen vertonen meetbare verschillen. Expliciete coaxiale stapeling is alleen algoritmisch getoetst. De experimentele validatie en rechtencontrole blijven open. ViennaRNA blijft de enige actieve engine.
