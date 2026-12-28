@@ -17,6 +17,7 @@ export type FreeSet = {
     internalLoop: Record<string, Pair>;
     multibranch: { close: number; branch: number; unpaired: number; tight: number };
     specialHairpin: Record<string, Pair>;
+    constants: { closingA: number; asymmetry: number };
   };
 };
 
@@ -47,8 +48,13 @@ export function validate(set: FreeSet) {
       if (!(String(k) in table)) throw Error(name + " length " + k);
     if (Object.keys(table).length !== 30) throw Error(name + " size");
   }
+  for (const key of ["close", "branch", "unpaired", "tight"] as const)
+    if (!Number.isFinite(t.multibranch[key]))
+      throw Error("multibranch " + key);
+  for (const key of ["closingA", "asymmetry"] as const)
+    if (!Number.isFinite(t.constants[key])) throw Error("constants " + key);
   for (const [name, table] of Object.entries(t))
-    if (name !== "multibranch")
+    if (name !== "multibranch" && name !== "constants")
       for (const [key, value] of Object.entries(table as Record<string, Pair>)) {
         if (!Array.isArray(value) || value.length !== 2)
           throw Error(name + " " + key + " is not [dH, dS]");
@@ -82,6 +88,10 @@ export function at(set: FreeSet, tempC: number) {
     bulgeLoop: convert(t.bulgeLoop),
     internalLoop: convert(t.internalLoop),
     specialHairpin: convert(t.specialHairpin),
+    // Plain kcal/mol upstream, with no enthalpy, so these do not move with
+    // temperature. Passed through unchanged rather than silently scaled.
+    constants: { ...t.constants },
+    multibranch: { ...t.multibranch },
   };
   const look = (name: keyof typeof tables, key: string) => {
     const table = tables[name] as Record<string, number>;

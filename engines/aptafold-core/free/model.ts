@@ -1,0 +1,156 @@
+// Energy model on the freely licensed parameter set. Produces the same Model
+// shape that fold.ts and evaluate() already consume, so the existing Zuker and
+// McCaskill recursions run unchanged with no ViennaRNA tables present.
+//
+// The loop rules follow seqfold 0.10.2 src/core/fold.rs, the MIT reference
+// implementation these tables belong to, so the numbers are used as their
+// authors use them. Differences from the ViennaRNA-based model in dna.ts are
+// listed in benchmarks/core/free.md.
+import { mirror, type FreeTables } from "./index.ts";
+
+export const maxLength = 100;
+const watson: Record<string, string> = { A: "T", T: "A", C: "G", G: "C" };
+
+export function freeDna(seq: string, f: FreeTables) {
+  if (!seq.length || seq.length > maxLength || /[^ACGT]/.test(seq))
+    throw Error("Expected 1-" + maxLength + " DNA bases");
+  const n = seq.length;
+  const t = f.tables;
+  // Energies cross into fold.ts in hundredths of a kcal/mol, as integers.
+  const cents = (kcal: number) => Math.round(kcal * 100);
+
+  const get = (name: keyof typeof t, k: string) => {
+    const table = t[name] as Record<string, number>;
+    const other = mirror(k);
+    return table[k] ?? (other === undefined ? undefined : table[other]);
+  };
+  const need = (name: keyof typeof t, k: string) => {
+    const v = get(name, k);
+    if (v === undefined) throw Error("No " + name + " for " + k);
+    return v;
+  };
+  const quad = (a: number, b: number, c: number, d: number) =>
+    seq[a] + seq[b] + "/" + seq[c] + seq[d];
+
+  // Terminal mismatch stabilisation. The table holds no entry when the two
+  // flanking bases would themselves form a canonical pair; upstream treats that
+  // as no contribution, since in a loop those bases are unpaired by definition.
+  const terminal = (a: number, b: number, c: number, d: number) =>
+    get("terminalMismatch", quad(a, b, c, d)) ?? 0;
+
+  // Watson-Crick only. The set carries no canonical GT parameters, so unlike
+  // dna.ts this model does not pair G with T at all.
+  const valid = (i: number, j: number) =>
+    j - i >= 4 && watson[seq[i]] === seq[j];
+
+  // A stack resolves through the nearest-neighbour table, falling back to the
+  // internal mismatch table when one of the two pairs is not Watson-Crick.
+  const stack = (a: number, b: number, c: number, d: number) => {
+    const k = quad(a, b, c, d);
+    const v = get("stack", k) ?? get("internalMismatch", k);
+    if (v === undefined) throw Error("No stack or mismatch for " + k);
+    return v;
+  };
+
+  // Jacobson-Stockmayer extrapolation above the tabulated length of 30.
+  const jacobson = (name: keyof typeof t, len: number) => {
+    const base = need(name, "30");
+    return base + 2.44 * 1.9872e-3 * f.kelvin * Math.log(len / 30);
+  };
+  const loop = (name: keyof typeof t, len: number) =>
+    len <= 30 ? need(name, String(len)) : jacobson(name, len);
+
+  function hairpin(i: number, j: number) {
+    const len = j - i - 1;
+    if (len < 3) return Infinity;
+    let g = loop("hairpinLoop", len);
+    const special = get("specialHairpin", seq.slice(i, j + 1));
+    if (special !== undefined) g += special;
+    if (len > 3) g += terminal(i, i + 1, j, j - 1);
+    // Hardcoded upstream, not a tabulated value. See free.md.
+    else if (seq[i] === "A" || seq[j] === "A") g += t.constants.closingA;
+    return cents(g);
+  }
+
+  function inner(i: number, j: number, k: number, l: number) {
+    const left = k - i - 1,
+      right = j - l - 1;
+    if (left === 0 && right === 0) return cents(stack(i, k, j, l));
+    if (left === 0 || right === 0) {
+      const len = Math.max(left, right);
+      let g = loop("bulgeLoop", len);
+      if (len === 1) g += stack(i, k, j, l);
+      if ([i, k, j, l].some((x) => seq[x] === "A")) g += t.constants.closingA;
+      return cents(g);
+    }
+    if (left === 1 && right === 1)
+      return cents(stack(i, k, j, l) + stack(k - 1, k, l + 1, l));
+    return cents(
+      loop("internalLoop", left + right) +
+        t.constants.asymmetry * Math.abs(left - right) +
+        terminal(i, i + 1, j, j - 1) +
+        terminal(k - 1, k, l + 1, l),
+    );
+  }
+
+  // Terminal penalty for an A-T closing pair, plus the per-branch cost inside a
+  // multibranch loop. No dangling-end term: the set has one, but seqfold only
+  // applies it at the two sequence termini, and adding it to every helix end
+  // would be this project's invention rather than the published model.
+  function end(i: number, j: number, cyclic: boolean) {
+    const at = seq[i] === "A" || seq[i] === "T" ? need("init", "init_A/T") : 0;
+    return cents(at) + (cyclic ? cents(t.multibranch.branch) : 0);
+  }
+
+  function extra(): number {
+    throw Error("No microstate model on the free set");
+  }
+
+  return {
+    seq,
+    n,
+    p: {
+      rt: f.rt,
+      tempC: f.tempC,
+      saltM: f.monovalentM,
+      // close + branch * branches + unpaired * bases. The upstream `tight`
+      // case for zero unpaired bases is dropped: it is not linear in the loop
+      // contents and the recursions in fold.ts assume linearity.
+      close: cents(t.multibranch.close),
+      unpaired: cents(t.multibranch.unpaired),
+      branch: cents(t.multibranch.branch),
+    },
+    valid,
+    hairpin,
+    inner,
+    end,
+    extra,
+    allowCoax: () => false,
+    micro: false,
+    ionContrast: null as null | { monoM: number; mgM: number; perPair: number },
+  };
+}
+
+export type FreeModel = ReturnType<typeof freeDna>;
+
+// Monovalent and magnesium handling, as a shift per base pair on the 1 M NaCl
+// reference the set is reported at. This is the relation given by Fornace et
+// al. supplement S1.2 over the SantaLucia 1998 salt coefficient, and it is the
+// whole of the published mixed-ion treatment: no free-versus-total magnesium,
+// no site binding, no effect on junction geometry.
+export function freeSalt(model: FreeModel, monoM: number, mgM: number) {
+  if (model.ionContrast) throw Error("Ion model already applied");
+  if (
+    !Number.isFinite(monoM) ||
+    !Number.isFinite(mgM) ||
+    monoM < 0.05 ||
+    monoM > 1 ||
+    mgM < 0 ||
+    mgM > 0.2
+  )
+    throw Error("Expected 0.05-1 M monovalent and 0-0.2 M magnesium");
+  const perPair =
+    (-0.114 * Math.log(monoM + 3.3 * Math.sqrt(mgM)) * (model.p.tempC + 273.15)) /
+    310.15;
+  return { ...model, ionContrast: { monoM, mgM, perPair } };
+}

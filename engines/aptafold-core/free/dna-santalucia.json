@@ -65,6 +65,11 @@
    "primary": "attributed by seqfold to SantaLucia & Hicks 2004 tri/tetraloop bonuses",
    "crosschecked": "NONE",
    "rights": "per-number provenance undocumented upstream"
+  },
+  "constants": {
+   "primary": "Hardcoded in seqfold src/core/fold.rs, not in any table and with no citation given upstream",
+   "crosschecked": "NONE",
+   "rights": "MIT as code. Scientific provenance unknown: closingA stands in for the A-T closing penalty on triloops and bulges, asymmetry for the internal-loop asymmetry term. Neither matches a published value traced so far."
   }
  },
  "tables": {
@@ -1556,6 +1561,11 @@
     -0.5,
     -1.6
    ]
+  },
+  "constants": {
+   "closingA": 0.5,
+   "asymmetry": 0.3,
+   "note": "kcal/mol, temperature independent. closingA applies to a triloop or bulge touching an A; asymmetry is charged per unit of internal-loop imbalance."
   }
  }
 }
