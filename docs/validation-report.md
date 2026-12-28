@@ -116,3 +116,17 @@ De [vergelijking](../benchmarks/core/free-vs-vienna.md) voert G·T in. Alle twin
 ## Spiegelfout in de mismatchtabellen
 
 Bij het nalopen van de G·T-dekking bleek de opzoeking in de terminale- en interne-mismatchtabel op spiegeling terug te vallen. Dat is daar onjuist: het eerste paar is het sluitende paar van de helix en het tweede de ongepaarde mismatch, en spiegelen verwisselt die rollen. Acht van de 32 G·T-sluitende haarspeldgevallen kregen daardoor een waarde die bij een Watson-Crick sluiting met G·T-mismatch hoort. De opzoeking is nu exact voor beide mismatchtabellen; in `stack()` blijft spiegelen geldig, omdat beide paren daar in de helix zitten. De terminale-mismatchtabel blijkt bovendien nul G·T-sluitende ingangen te bevatten, bij geen enkele bron: dat is een datavraag en geen rechtenvraag. Na de correctie blijven 7 van de 26 structuren gelijk aan ViennaRNA bij 25 °C, daalt de onderlinge paar-F1 van 0,6254 naar 0,5857 en gaat de wobbletelling van 47 naar 48. De app blijft ongewijzigd.
+
+## Core wordt de uitgeleverde engine
+
+De applicatie draait nu op [AptaFold Core](../engines/aptafold-core/README.md) met de [vrije parameterset](../benchmarks/core/free.md). ViennaRNA blijft in de repository voor kruiscontroles en voor RNA, maar wordt alleen door een ontwikkelbouw geladen; de productiebundel haalt geen WebAssembly-bestand meer op en de browsertest dwingt dat af. Daarmee verviel de laatste reden dat AptaFold zelf geen vrije licentie kon krijgen en staat de repository onder MIT. De voorraad gepubliceerde bestanden gaat van 31 naar 29 en van ongeveer 6,5 MB naar 1,63 MB.
+
+Wat de engine levert: minimum, partitiefunctie, paarkansen, centroïde, monovalent zout en magnesium, voor één lineaire DNA-streng van 1 tot 100 nucleotiden. Wat zij niet levert: RNA, Wuchty-enumeratie van alternatieven, coaxiale stapeling en meerstrengscomplexen.
+
+## G·T binnen de helix
+
+G·T is toegelaten als paartype, maar uitsluitend binnen een helix: nooit als sluitend paar van een haarspeld, bulge, interne lus of multilus, en nooit aan een helixuiteinde. Daar reikt de meetdata, en niet verder: alle twintig stapelingscombinaties met een G·T-paar staan in de interne-mismatchtabel, terwijl de terminale-mismatchtabel nul G·T-sluitingen bevat. De begrenzing is uitgedrukt als oneindige kosten in `hairpin`, `inner` en `end`, zodat de recursie en de evaluator dezelfde structuren uitsluiten; de opsommingstest bevestigt dat met 500 uitgesloten van 2.152 structuren en overeenstemming tot 10⁻¹⁵. Op de 26 constructen daalt het aantal voorspelde wobbleparen van 48 naar 10, tegen 34 bij ViennaRNA.
+
+## Tekenlaag
+
+De diagramopbouw is vervangen door een eigen [radiale layout](../radial.ts) in de trant van RNAplot en VARNA. Elke helix is een rechte ladder, elke lus een cirkel waarvan de straal volgt uit de koordelengtes, en de buitenlus een grondlijn die 5′ en 3′ onderaan zet. De layout rekent in één doorgang en simuleert niets, dus dezelfde structuur geeft altijd hetzelfde diagram. De [toets](../radial.test.mjs) controleert op negen structuren dat paren even breed zijn, gestapelde paren evenwijdig lopen met gelijke stijging, en geen twee basen elkaar naderen tot minder dan anderhalve letterhoogte. Dat laatste geldt ook voor een multilus van 78 nucleotiden en een vierweg-junctie.

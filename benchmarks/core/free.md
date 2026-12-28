@@ -1,6 +1,8 @@
 # Vrij te gebruiken DNA-parameterset
 
-**Besluit.** De set is samengesteld en geverifieerd. De stapelings- en mismatchlaag is kruisgecontroleerd tegen twee onafhankelijk gelicentieerde implementaties zonder één afwijking. Eén punt blokkeert een vrije licentie voor de set als geheel: de luslaag rust op één bron zonder herkomst per getal. De terminale mismatches golden eerder als tweede blokkade wegens een octrooiaanvraag; die is vervallen, zie hieronder.
+**Besluit.** De set is samengesteld, geverifieerd en **vrijgegeven**: hij drijft sinds [AptaFold Core](../../engines/aptafold-core/README.md) de uitgeleverde applicatie aan. De stapelings- en mismatchlaag is kruisgecontroleerd tegen twee onafhankelijk gelicentieerde implementaties zonder één afwijking.
+
+Er is geen rechtenblokkade meer. Twee punten golden eerder als zodanig en zijn allebei van aard veranderd. De terminale mismatches stonden op naam van een octrooiaanvraag; die is vervallen. De luslaag heeft één bron zonder herkomst per getal, maar die bron is seqfold onder MIT, en MIT staat herdistributie toe. Dat is dus **geen rechtenvraag maar een verifieerbaarheidsvraag**: de getallen mogen mee, ze zijn alleen niet onafhankelijk bevestigd. Dat staat hieronder als zodanig gemarkeerd en in de applicatie zelf vermeld.
 
 Dit is de eerste parameterset die de repository zelf meelevert. Alle eerdere tabellen blijven buiten Git omdat de ViennaRNA-voorwaarden betaalde herdistributie verbieden. MIT en BSD-3 staan herdistributie met bronvermelding juist wel toe. Daarom staat [dna-santalucia.json](../../engines/aptafold-core/free/dna-santalucia.json) wel in de repository en de Mathews 2004-tabellen niet.
 
@@ -27,7 +29,7 @@ De compilatie komt uit [seqfold](https://github.com/Lattice-Automation/seqfold) 
 
 **De tabel dekt alleen Watson-Crick sluitende paren.** Dat is een datavraag, geen rechtenvraag: er staan nul G·T-sluitende ingangen in, bij geen enkele bron. Zie de [G·T-vergelijking](free-vs-vienna.md).
 
-**Waarschuwing bij de luslaag.** Voor hairpinLoop, bulgeLoop, internalLoop, multibranch en specialHairpin is geen tweede vrij gelicentieerde implementatie gevonden. De getallen zijn dus niet onafhankelijk bevestigd en seqfold documenteert de herkomst niet per getal. Dit is precies de laag die de [smeltreeks](../experimental/melting.md) als zwak aanwijst.
+**Let op bij de luslaag.** Voor hairpinLoop, bulgeLoop, internalLoop, multibranch en specialHairpin is geen tweede vrij gelicentieerde implementatie gevonden. De getallen zijn dus niet onafhankelijk bevestigd en seqfold documenteert de herkomst niet per getal. Herdistributie is toegestaan, want seqfold staat onder MIT; wat ontbreekt is bevestiging, niet toestemming. Dit is precies de laag die de [smeltreeks](../experimental/melting.md) als zwak aanwijst.
 
 ## Controles
 
@@ -56,7 +58,7 @@ De bestaande [vaste-structuurevaluator](../../engines/aptafold-core/dna.ts) verw
 4. **Temperatuurafhankelijke vertakking.** `multibranch` is een viertal gewone ΔG-waarden zonder enthalpie: `close + branch × n + unpaired × k`, of `close + tight` bij nul ongepaarde basen. Deze term **volgt de temperatuur niet**. De loader markeert dat expliciet met `temperatureDependent: false`. Voor smelt- en temperatuurreeksen is dit onbruikbaar en moet een eigen term komen.
 5. **Zout.** De referentie is 1 M NaCl, niet de interne 1,021 M van ViennaRNA. De twee referentiepunten zijn niet uitwisselbaar. Het bestaande [zoutmodel](salt.md) is op de ViennaRNA-geometrie geijkt en mag niet zonder meer op deze set worden toegepast.
 
-Punten 1 tot en met 3 maken de set grover maar laten hem werken. Punt 4 is een echte blokkade voor een deel van het bestaande onderzoek. Punt 5 vraagt een aparte keuze.
+Punten 1 tot en met 3 maken de set grover maar laten hem werken. Punt 4 is een echte blokkade voor een deel van het bestaande onderzoek. Punt 5 vraagt een aparte keuze. Voor punt 1 is apart nagegaan welke gemeten data vrij beschikbaar is; zie de [inventarisatie van interne lussen](internal-loops.md).
 
 ## Reproductie
 
