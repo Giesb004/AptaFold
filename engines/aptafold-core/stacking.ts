@@ -82,6 +82,43 @@ function fits(a: Choice, b: Choice, gap: number) {
 
 // Transfer over helix ends. A coaxial edge is charged only at its source.
 export function stacking(loop: Junction, score: Score, allowCoax = true) {
+  return transfer(loop, score, allowCoax);
+}
+
+// Conditional on this junction. Force one edge at a time to avoid subtracting
+// almost equal partition functions for low-probability contacts.
+export function contactProfile(loop: Junction, score: Score) {
+  const full = stacking(loop, score);
+  const none = stacking(loop, score, false);
+  const probability = (logZ: number) => {
+    const delta = logZ - full.logZ;
+    if (!Number.isFinite(delta) || delta > 1e-9)
+      throw Error("Invalid contact partition");
+    return Math.exp(Math.min(0, delta));
+  };
+  const contacts = loop.ends.flatMap((end, i) => {
+    const next = (i + 1) % loop.ends.length;
+    if ((!loop.cyclic && !next) || loop.gaps[i + Number(!loop.cyclic)] !== 0)
+      return [];
+    const forced = transfer(loop, score, true, i);
+    return [
+      {
+        end,
+        next: loop.ends[next],
+        ...forced,
+        probability: probability(forced.logZ),
+      },
+    ];
+  });
+  return { full, none, noCoaxProbability: probability(none.logZ), contacts };
+}
+
+function transfer(
+  loop: Junction,
+  score: Score,
+  allowCoax: boolean,
+  forced?: number,
+) {
   const { cyclic, ends, gaps } = loop,
     n = ends.length;
   if (
@@ -101,6 +138,8 @@ export function stacking(loop: Junction, score: Score, allowCoax = true) {
     if (allowCoax && !r && (cyclic || i < n - 1))
       states.set("coax", finite(score(loop, i, "coax")));
     if (allowCoax && !l && (cyclic || i > 0)) states.set("incoming", 0);
+    if (i === forced)
+      return new Map<Choice, number>([["coax", states.get("coax")!]]);
     return states;
   });
   let total: Sum | undefined;

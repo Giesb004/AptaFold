@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   junctions,
+  contactProfile,
   stacking,
   structure,
   ensemble,
@@ -17,6 +18,8 @@ const testScore = (_, i, k) =>
 function enumerate(loop, score) {
   const n = loop.ends.length,
     flags = Array(n).fill(0);
+  const mass = Array(n).fill(0);
+  let none = 0;
   let count = 0n,
     min = Infinity,
     z = 0;
@@ -34,6 +37,10 @@ function enumerate(loop, score) {
       count++;
       min = Math.min(min, e);
       z += Math.exp(-e);
+      if (!flags.includes(4)) none += Math.exp(-e);
+      flags.forEach((f, i) => {
+        if (f === 4) mass[i] += Math.exp(-e);
+      });
       return;
     }
     const a = loop.cyclic ? k : k - 1,
@@ -70,7 +77,7 @@ function enumerate(loop, score) {
     }
   }
   walk(0);
-  return { count, min, z };
+  return { count, min, z, mass, none };
 }
 
 let cases = 0,
@@ -94,6 +101,16 @@ for (const cyclic of [false, true])
       near(result.minimum, expected.min);
       near(result.logZ, Math.log(expected.z));
       near(result.free, -result.logZ);
+      const profile = contactProfile(loop, testScore);
+      near(profile.noCoaxProbability, expected.none / expected.z);
+      const edges = expected.mass.flatMap((w, i) => (w ? [i] : []));
+      assert.equal(profile.contacts.length, edges.length);
+      profile.contacts.forEach(({ end, next, probability }, k) => {
+        const i = edges[k];
+        assert.equal(end, loop.ends[i]);
+        assert.equal(next, loop.ends[(i + 1) % n]);
+        near(probability, expected.mass[i] / expected.z);
+      });
       cases++;
       states += expected.count;
     }

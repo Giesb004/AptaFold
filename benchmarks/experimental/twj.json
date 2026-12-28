@@ -1,0 +1,80 @@
+{
+  "geometry": {
+    "1SNJ": {
+      "models": 12,
+      "midpointAngstrom": {
+        "AC": [
+          4.345,
+          4.925,
+          5.438
+        ],
+        "AB": [
+          15.958,
+          17.171,
+          18.908
+        ],
+        "BC": [
+          16.986,
+          18.241,
+          19.216
+        ]
+      }
+    },
+    "1EZN": {
+      "models": 26,
+      "midpointAngstrom": {
+        "AC": [
+          15.917,
+          16.818,
+          17.87
+        ],
+        "AB": [
+          4.796,
+          5.328,
+          5.933
+        ],
+        "BC": [
+          14.018,
+          15.119,
+          15.624
+        ]
+      }
+    }
+  },
+  "temperatureC": 25,
+  "saltM": 1,
+  "results": [
+    {
+      "id": "TWJ1",
+      "reported": "AB",
+      "pAC": 0.233267,
+      "pAB": 0.7260941,
+      "pNone": 0.0406389,
+      "deltaG_AC_minus_AB": 0.6727526
+    },
+    {
+      "id": "TWJ10",
+      "reported": "AC",
+      "pAC": 0.7109324,
+      "pAB": 0.2436006,
+      "pNone": 0.045467,
+      "deltaG_AC_minus_AB": -0.6345683
+    },
+    {
+      "id": "TWJ11",
+      "reported": "AC",
+      "pAC": 0.7109324,
+      "pAB": 0.2436006,
+      "pNone": 0.045467,
+      "deltaG_AC_minus_AB": -0.6345683
+    },
+    {
+      "id": "TWJ12",
+      "reported": "AC",
+      "pAC": 0.5510358,
+      "pAB": 0.3783473,
+      "pNone": 0.0706169,
+      "deltaG_AC_minus_AB": -0.222763
+    }
+  ]
+}

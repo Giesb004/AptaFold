@@ -80,3 +80,7 @@ De [vergelijking van AptaFold Core](../benchmarks/core/) omvat volledige opsommi
 ## Vervolgproef met coaxiale stapeling
 
 De [vergelijking van drie modellen](../benchmarks/core/junction.md) laat vier extra exacte treffers zien binnen één publicatie. Buiten die reeks daalt de gemiddelde paar-F1 bij het toevoegen van coaxiale contacten van 0,5597 naar 0,5182. Bij CSr3 blijft het aantal exacte treffers tussen beide proefvarianten gelijk op 18 van 100. De duplexbenadering blijft beperkt tot onderzoek.
+
+## NMR-controle van de armkeuze
+
+De [lokale driewegproef](../benchmarks/experimental/twj.md) reproduceert de gerapporteerde voorkeur voor A/B in TWJ1 en A/C in TWJ10–12 bij opgegeven lussen. Eén verwante ontwikkelreeks, afwijkende zoutcondities en ontbrekende gemeten populaties beperken de interpretatie. De bestaande vouwregels, parameterkeuze en productiestandaard blijven behouden.

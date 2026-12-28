@@ -30,3 +30,7 @@ Het zelfstandige [DNA-onderzoeksprototype](../../benchmarks/core/) gebruikt een 
 Bronnen en toepassingsgrenzen staan in het [register](../../docs/scientific-sources.md). Geen waarden uit de bestaande binaire module terugwinnen. Geen materiaal uit beperkte modellen gebruiken.
 
 **Taalkeuze.** Rust biedt gecontroleerde indexering, ownership en een kleine wasm32-kern zonder Python. Controleer panics, geheugenallocatie en verschillen in wiskundebibliotheken. C++ via WASI of Emscripten is aantrekkelijk bij hergebruik van toegestane bestaande bibliotheken. Het vereist controle op pointers, exceptions, bestandstoegang en toolchainlicenties. Vergelijk beide eerst op dezelfde korte evaluator met native referentie, modulaire grootte, piekgeheugen en looptijd. Het eerste wiskundige prototype gebruikt TypeScript voor rechtstreekse tests in Node. Rust blijft een kandidaat voor een latere WASM-versie. Er is nog geen prestatiemeting van deze opties.
+
+## Contactkansen bij een vaste lus
+
+`contactProfile(loop, score)` in [stacking.ts](stacking.ts) gebruikt ééngebaseerde uiteinden en een pure scorefunctie in G/(RT). Het geeft de volledige som, de som zonder coaxiale contacten, de kans daarop en per toegestane contactrand de voorwaardelijk beperkte som en marginale kans. De looptijd is kwadratisch in het aantal uiteinden. Zie [NMR-controle](../../benchmarks/experimental/twj.md).
