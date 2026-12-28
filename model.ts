@@ -1,6 +1,6 @@
-import { defaultEngine, parameterName } from "./engines";
-const wasmEngine = defaultEngine.id === "ViennaRNA";
-export { parameterName as params };
+import { defaultEngine, engineFor, parameterName } from "./engines";
+export const params = (d: { engine?: string; type: string }) =>
+  parameterName(engineFor(d.engine), d.type);
 import {
   sequenceIssue,
   type Provenance,
@@ -17,6 +17,8 @@ export type Draft = {
   temp: string;
   salt: string;
   windowKcal?: number;
+  // Which prediction engine this aptamer was, or will be, folded with.
+  engine?: string;
   db: string;
   meta: Record<string, string>;
 };
@@ -26,6 +28,7 @@ export const initial: Draft = {
   type: "DNA",
   temp: "25",
   salt: "1",
+  engine: defaultEngine.id,
   db: "",
   meta: {},
 };
@@ -62,11 +65,12 @@ function request(d: Draft): Request {
     windowKcal: d.windowKcal,
   };
 }
+export const engineOf = (d: { engine?: string }) => engineFor(d.engine);
 // A project saved under another engine can hold a temperature or a salt
 // concentration this one will not accept. Bring those back inside the range
 // rather than leaving the aptamer stuck on an error nobody asked for.
 export function fit<T extends Draft>(d: T): T {
-  const { monovalentM, temperatureC } = defaultEngine.capabilities;
+  const { monovalentM, temperatureC } = engineOf(d).capabilities;
   const clamp = (value: string, { min, max }: { min: number; max: number }) => {
     const n = Number(value);
     if (!Number.isFinite(n)) return value;
@@ -80,12 +84,8 @@ export function fit<T extends Draft>(d: T): T {
 }
 
 export function check(d: Draft) {
-  if (!d.db) return defaultEngine.validate(request(d));
-  const issue = sequenceIssue(
-    d.seq,
-    d.type,
-    defaultEngine.capabilities.maxBases,
-  );
+  if (!d.db) return engineOf(d).validate(request(d));
+  const issue = sequenceIssue(d.seq, d.type, engineOf(d).capabilities.maxBases);
   if (issue) return issue;
   if (d.db) {
     if (d.db.length !== d.seq.length)
@@ -122,14 +122,16 @@ export async function predict(d: Draft): Promise<Apt> {
       };
       worker.onerror = () => {
         finish();
-        reject(Error("Could not load " + defaultEngine.id));
+        reject(Error("Could not load " + engineOf(d).id));
       };
       worker.postMessage({
-        // Only an engine built on WebAssembly needs a module alongside it.
-        url: wasmEngine
+        // Only an engine built on WebAssembly needs a module alongside it,
+        // and it is fetched here rather than up front so that choosing
+        // AptaFold Core never downloads it.
+        url: engineOf(d).capabilities.webAssembly
           ? new URL("fold.wasm", document.baseURI).href
           : undefined,
-        engine: defaultEngine.id,
+        engine: engineOf(d).id,
         request: request(d),
       });
     });
@@ -138,7 +140,7 @@ export async function predict(d: Draft): Promise<Apt> {
     if (s.db.length !== d.seq.length) throw Error("Invalid prediction length");
     bonds(s.db);
   }
-  const { name, seq, type, temp, salt, db, meta } = d;
+  const { name, seq, type, temp, salt, db, meta, engine } = d;
   return {
     name,
     seq,
@@ -146,6 +148,7 @@ export async function predict(d: Draft): Promise<Apt> {
     temp,
     salt,
     windowKcal: d.db ? undefined : d.windowKcal,
+    engine,
     db,
     meta,
     ...result,

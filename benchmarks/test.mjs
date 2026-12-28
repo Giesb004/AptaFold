@@ -37,11 +37,10 @@ assert.throws(() =>
   ),
 );
 assert.throws(() => parsePairs(")(..", 4));
-// Resolution is asynchronous now that ViennaRNA is imported only in a
-// development build, and AptaFold Core is a real engine rather than a name to
-// reject.
-await assert.rejects(() => resolveEngine("No Such Engine"));
-assert.equal((await resolveEngine("AptaFold Core")).id, "AptaFold Core");
+// Both engines resolve by name; anything else is refused.
+assert.throws(() => resolveEngine("No Such Engine"));
+for (const id of ["AptaFold Core", "ViennaRNA"])
+  assert.equal(resolveEngine(id).id, id);
 const row = {
   id: "a",
   source: "s",
@@ -123,8 +122,8 @@ assert.equal(eng.validate({ ...req, magnesiumM: 0.01 }), "");
   }
 }
 
-// ViennaRNA is kept for cross-checks and for RNA, outside the released build.
-const { vienna } = await import("../engines/viennarna/index.ts");
+// ViennaRNA, the second selectable engine.
+const vienna = resolveEngine("ViennaRNA");
 for (const patch of [
   { seq: "N" },
   { saltM: NaN },
@@ -133,7 +132,7 @@ for (const patch of [
   { seq: "G".repeat(301) },
 ])
   assert(vienna.validate({ ...req, ...patch }));
-const bytes = readFileSync("dev/fold.wasm");
+const bytes = readFileSync("public/fold.wasm");
 for (const [type, seq] of [
   ["DNA", "GGGGTTTTCCCC"],
   ["RNA", "GGGGUUUUCCCC"],

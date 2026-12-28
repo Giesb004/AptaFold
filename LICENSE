@@ -19,3 +19,19 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+The MIT terms above cover AptaFold's own source code.
+
+A build of this application also carries ViennaRNA 2.8.0, which has its own
+terms: research, educational and commercial use and modification are
+permitted so long as the package and any derived works are not redistributed
+for any fee other than media costs, and credit is given to the authors and
+the Institute for Theoretical Chemistry of the University of Vienna. A
+distributed build of AptaFold therefore may be given away but not sold. See
+public/ViennaRNA-LICENSE.txt, THIRD-PARTY.txt and public/additional-notices.txt.
+
+AptaFold Core, the default engine, carries no such restriction: its parameter
+set comes from seqfold (MIT) and was confirmed against Biopython
+(BSD-3-Clause). A build with ViennaRNA removed is MIT throughout.

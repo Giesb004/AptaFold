@@ -45,6 +45,7 @@ export const vienna: Engine = {
     magnesium: false,
     monovalentM: { min: 0.01, max: 2 },
     temperatureC: { min: 0, max: 80 },
+    webAssembly: true,
   },
   validate,
   async predict(r, bytes) {

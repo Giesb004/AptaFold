@@ -41,6 +41,8 @@ export interface Engine {
     // those and a stored project can be brought back inside them.
     monovalentM: { min: number; max: number };
     temperatureC: { min: number; max: number };
+    // True when predict() needs a WebAssembly module handed to it.
+    webAssembly: boolean;
   };
   validate: (request: Request) => string;
   // bytes carry a WebAssembly module for engines that need one; an engine

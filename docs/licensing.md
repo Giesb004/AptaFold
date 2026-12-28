@@ -62,8 +62,14 @@ Dit is de eerste parametertabel die de repository zelf meelevert. [Volledige her
 - **Vervallen, geen blokkade meer.** De terminale mismatches zijn door Biopython toegeschreven aan octrooiaanvraag SantaLucia & Peyret 2001, WO 01/94611. Die aanvraag is vervallen: prioriteit 7 juni 2000, indiening 7 juni 2001, publicatie 13 december 2001, verval omstreeks 7 december 2002; twintig jaar vanaf indiening liep in juni 2021 af. Een octrooi beschermt een methode, niet gemeten getallen. De tabel wordt als vrij bruikbaar behandeld. Geen juridisch oordeel; de status is buiten deze repository vastgesteld en vanuit de sessie niet te verifiëren.
 - **Geen blokkade, wel een open punt.** Voor de lustabellen, de vertakkingsconstanten en de speciale haarspelden is geen tweede vrij gelicentieerde implementatie gevonden en documenteert seqfold de herkomst niet per getal. Dat raakt de verifieerbaarheid, niet de rechten: seqfold staat onder MIT en staat herdistributie toe. De applicatie vermeldt dit punt zelf onder het vouwmodel. Terugkoppeling naar de oorspronkelijke publicatie per tabel blijft wenselijk.
 
-## AptaFold staat onder MIT
+## AptaFolds eigen code staat onder MIT
 
-De uitgeleverde applicatie bevat ViennaRNA niet meer. De voorwaarden daarvan verbieden betaalde herdistributie, en zolang die engine meegeleverd werd kon AptaFold zelf geen vrije licentie krijgen. De engine blijft in de repository voor kruiscontroles en voor RNA, maar wordt alleen door een ontwikkelbouw geladen, via een dynamische import; `dev/fold.wasm` staat buiten de gepubliceerde bestanden en de productiebundel haalt geen enkel WebAssembly-bestand op. Dat wordt door de browsertest afgedwongen.
+[LICENSE](../LICENSE) is MIT en `package.json` navenant. Dat dekt de broncode van AptaFold zelf.
 
-Daarmee is [LICENSE](../LICENSE) MIT geworden en `package.json` navenant. De parameterset is geen vervanging van Mathews 2004 of NUPACK dna04 en pretendeert dat niet.
+**De uitgeleverde bundel draagt daarnaast de voorwaarden van ViennaRNA 2.8.0**, dat als tweede engine naast AptaFold Core te kiezen is. De letterlijke voorwaarde: onderzoek, onderwijs en commercieel *gebruik* en wijziging zijn toegestaan, mits het pakket en afgeleide werken niet worden herverspreid tegen een vergoeding boven mediakosten, en mits de auteurs en het Institute for Theoretical Chemistry van de Universiteit van Wenen worden vermeld. **Gratis weggeven mag dus wel, verkopen niet.** Die vermelding staat in het paneel Over AptaFold, met een verwijzing naar [de licentietekst](../public/ViennaRNA-LICENSE.txt).
+
+Een bouw zonder ViennaRNA is volledig MIT en kent die beperking niet. AptaFold Core draagt haar niet: de parameterset komt uit seqfold onder MIT en is bevestigd tegen Biopython onder BSD-3. De keuze is dus omkeerbaar zonder de standaardengine aan te tasten.
+
+`public/fold.wasm` is 5 MB en staat bewust niet in de precache van de service worker. Het bestand wordt pas opgehaald zodra iemand ViennaRNA kiest en daarna in de runtimecache bewaard, dus die engine heeft één verbinding nodig voordat hij offline werkt. De browsertest legt beide helften vast: niets opgehaald bij het starten, en na één keer ophalen werkt hij offline.
+
+De parameterset is geen vervanging van Mathews 2004 of NUPACK dna04 en pretendeert dat niet.

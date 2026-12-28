@@ -10,6 +10,7 @@ import {
   initial,
   check,
   fit as inRange,
+  engineOf,
   predict,
   box,
   params,
@@ -19,7 +20,7 @@ import {
   type Draft,
 } from "./model";
 import { save } from "./export";
-import { defaultEngine as engine } from "./engines";
+import { engines } from "./engines";
 const key = "aptafold-1";
 function Icon({
   icon: Icon,
@@ -111,8 +112,29 @@ function App() {
     T("Results");
     if (innerWidth <= 900) L(false);
   }
+  const engine = engineOf(d);
   function edit(p: Partial<Draft>) {
     draft({ ...d, ...p });
+    error("");
+  }
+  // Switching engine can leave the conditions or the molecule type outside what
+  // the new one accepts, so they are brought along rather than left to fail.
+  function pickEngine(id: string) {
+    const next = engineOf({ engine: id });
+    const type = next.capabilities.chemistry.includes(d.type as "DNA")
+      ? d.type
+      : next.capabilities.chemistry[0];
+    draft(
+      inRange({
+        ...d,
+        engine: id,
+        type,
+        windowKcal:
+          next.capabilities.maxWindowKcal === undefined
+            ? undefined
+            : d.windowKcal,
+      }),
+    );
     error("");
   }
   function fit() {
@@ -427,10 +449,11 @@ function App() {
         inferred. Zuker (2003), doi:10.1093/nar/gkg595.
       </p>
       <p>
-        {engine.id} {engine.version} · {params(a?.type || d.type)} ·
-        nearest-neighbor model. Parameters are the unified SantaLucia DNA set,
-        compiled from freely licensed sources and cross-checked against two
-        independent implementations.
+        {engine.id} {engine.version} · {params({ ...d, type: a?.type || d.type })} ·
+        nearest-neighbor model. AptaFold Core uses the unified SantaLucia DNA
+        set, compiled from freely licensed sources and cross-checked against two
+        independent implementations. ViennaRNA uses Mathews 2004 for DNA and
+        Turner 2004 for RNA, and is fetched the first time you select it.
       </p>
       <p>
         Minimum free energy does not establish biological activity. Predictions
@@ -448,10 +471,16 @@ function App() {
         independently cross-checked.
       </p>
       <p>
-        RNAcanvas layout by P. Zhao and contributors. Parameter values taken
-        from seqfold (MIT) and confirmed against Biopython (BSD-3-Clause).
-        SantaLucia, 2004, doi:10.1146/annurev.biophys.32.110601.141800.
+        RNAcanvas layout by P. Zhao and contributors. AptaFold Core parameter
+        values taken from seqfold (MIT) and confirmed against Biopython
+        (BSD-3-Clause); SantaLucia, 2004,
+        doi:10.1146/annurev.biophys.32.110601.141800. ViennaRNA by the authors
+        and the Institute for Theoretical Chemistry, University of Vienna;
+        Lorenz et al., 2011, doi:10.1186/1748-7188-6-26. Its terms permit
+        research, educational and commercial use, and redistribution of this
+        application at no charge beyond media costs.
       </p>
+      <a href="./ViennaRNA-LICENSE.txt">ViennaRNA license</a> ·{" "}
       <a href="./notices.txt">Third-party notices</a> ·{" "}
       <a href="./additional-notices.txt">Additional licenses</a>
     </>
@@ -566,10 +595,11 @@ function App() {
               ) : null}
               <label>Molecule type</label>
               <div className="segment">
-                {engine.capabilities.chemistry.map((v) => (
+                {["DNA", "RNA"].map((v) => (
                   <button
                     key={v}
                     className={v === d.type ? "on" : ""}
+                    disabled={!engine.capabilities.chemistry.includes(v as "DNA")}
                     onClick={() => edit({ type: v })}
                   >
                     {v}
@@ -620,20 +650,27 @@ function App() {
                 )}
               </div>
               <div className="segment sources" aria-label="Folding source">
-                {[engine.id, "mfold"].map((name, i) => (
-                  <button
-                    key={name}
-                    aria-pressed={external === !!i}
-                    className={external === !!i ? "on" : ""}
-                    onClick={() => {
-                      source(!!i);
-                      error("");
-                      if (!i) setCTInput(null);
-                    }}
-                  >
-                    {name}
-                  </button>
-                ))}
+                {[...engines.map((v) => v.id), "mfold"].map((name) => {
+                  const isExternal = name === "mfold";
+                  const on = isExternal ? external : !external && name === engine.id;
+                  return (
+                    <button
+                      key={name}
+                      aria-pressed={on}
+                      className={on ? "on" : ""}
+                      onClick={() => {
+                        source(isExternal);
+                        if (isExternal) error("");
+                        else {
+                          setCTInput(null);
+                          pickEngine(name);
+                        }
+                      }}
+                    >
+                      {name}
+                    </button>
+                  );
+                })}
               </div>
               {!external && (
                 <details open={!!d.db || undefined}>
@@ -734,7 +771,7 @@ function App() {
                   </>
                   )}
                   <p>
-                    {params(d.type)} · {engine.id} {engine.version}
+                    {params(d)} · {engine.id} {engine.version}
                   </p>
                   <details>
                     <summary>G-rich candidates</summary>
@@ -1105,7 +1142,7 @@ function App() {
                       Base pairs<b>{bonds(s.db).length}</b>
                     </div>
                     <div className="row metric">
-                      Parameters<b>{params(a.type)}</b>
+                      Parameters<b>{a.provenance?.parameters ?? params(a)}</b>
                     </div>
                     <div className="row metric">
                       Conditions

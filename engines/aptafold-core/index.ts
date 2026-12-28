@@ -58,6 +58,7 @@ export const core: Engine = {
     magnesium: true,
     monovalentM: { min: 0.05, max: 1 },
     temperatureC: { min: 0, max: 80 },
+    webAssembly: false,
   },
   validate,
   async predict(r): Promise<Prediction> {

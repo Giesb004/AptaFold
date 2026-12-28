@@ -1,36 +1,10 @@
-import { readFileSync } from "node:fs";
 import tailwind from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
-
-// ViennaRNA is kept for cross-checks and for RNA while developing, but its
-// licence forbids redistribution for a fee, so the module is served from dev/
-// by the dev server alone and never copied into a build.
-const viennaForDev = {
-  name: "vienna-dev-only",
-  apply: "serve",
-  configureServer(server) {
-    server.middlewares.use((req, res, next) => {
-      const name = (req.url ?? "").split("?")[0].replace(/^.*\//, "");
-      if (name !== "fold.wasm" && name !== "ViennaRNA-LICENSE.txt")
-        return next();
-      try {
-        res.setHeader(
-          "Content-Type",
-          name.endsWith(".wasm") ? "application/wasm" : "text/plain",
-        );
-        res.end(readFileSync(new URL("dev/" + name, import.meta.url)));
-      } catch {
-        next();
-      }
-    });
-  },
-};
 
 export default {
   base: "./",
   plugins: [
     tailwind(),
-    viennaForDev,
     VitePWA({
       registerType: "autoUpdate",
       manifest: {
@@ -45,7 +19,21 @@ export default {
       },
       workbox: {
         maximumFileSizeToCacheInBytes: 4000000,
+        // The ViennaRNA module is deliberately left out of the precache: it is
+        // 5 MB and only the people who select that engine ever need it. The
+        // runtime rule below keeps it available offline once fetched.
         globPatterns: ["**/*.{html,js,css,svg,png,woff2,txt}"],
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.endsWith("fold.wasm"),
+            handler: "CacheFirst",
+            options: {
+              cacheName: "viennarna-module",
+              expiration: { maxEntries: 1 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+        ],
       },
     }),
   ],

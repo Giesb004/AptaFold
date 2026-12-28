@@ -23,10 +23,15 @@ try {
   await p.screenshot({ path: "/tmp/test.png" });
   const state = () =>
     p.evaluate(() => JSON.parse(localStorage["aptafold-1"]).list[0]);
+  // ViennaRNA ships but is not downloaded until somebody picks it.
   assert.equal(
     fetched.filter((u) => u.endsWith(".wasm")).length,
     0,
-    "the released build must not fetch a WebAssembly module",
+    "the module must not be fetched before the engine is selected",
+  );
+  assert.deepEqual(
+    await p.locator(".sources button").allInnerTexts(),
+    ["AptaFold Core", "ViennaRNA", "mfold"],
   );
   const old = await state();
   assert.equal(old.provenance.engine, "AptaFold Core");
@@ -81,9 +86,42 @@ try {
     if (f === "SVG")
       assert.equal((buf.toString().match(/data-i=/g) || []).length, 51);
   }
+  // Selecting ViennaRNA fetches its module and widens what the form offers.
+  await click("ViennaRNA");
+  assert.equal(await p.locator("#salt").getAttribute("max"), "2");
+  assert.equal(await p.locator("#alternatives").count(), 1);
+  await click("Predict structure");
+  const folded = (name) =>
+    p.waitForFunction(
+      (want) =>
+        JSON.parse(localStorage["aptafold-1"]).list[0].provenance?.engine ===
+        want,
+      name,
+      { timeout: 30000 },
+    );
+  await folded("ViennaRNA");
+  assert.equal((await state()).provenance.parameters, "Mathews 2004");
+  assert.equal(
+    fetched.filter((u) => u.endsWith(".wasm")).length,
+    1,
+    "the module is fetched once, when the engine is first used",
+  );
+  await click("AptaFold Core");
+  assert.equal(await p.locator("#salt").getAttribute("max"), "1");
+  await click("Predict structure");
+  await folded("AptaFold Core");
+  // Once fetched the module is cached at runtime, so the engine keeps
+  // working offline even though it is deliberately not precached.
   await p.evaluate(() => navigator.serviceWorker.ready.then(() => true));
   await p.context().setOffline(true);
   await p.reload();
+  await p.locator(".energy strong").waitFor();
+  await click("ViennaRNA");
+  await click("Predict structure");
+  await folded("ViennaRNA");
+  await click("AptaFold Core");
+  await click("Predict structure");
+  await folded("AptaFold Core");
   assert.equal(await p.locator("#alternatives").count(), 0);
   await p.getByText("Advanced settings", { exact: true }).click();
   assert.equal(await p.locator("#salt").getAttribute("max"), "1");

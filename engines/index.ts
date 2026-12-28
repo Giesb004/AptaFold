@@ -1,27 +1,33 @@
 import { core } from "./aptafold-core/index.ts";
+import { vienna } from "./viennarna/index.ts";
 import type { Engine } from "./shared/index.ts";
 
-// AptaFold Core carries the freely licensed parameter set, so it is the engine
-// the released application ships with. ViennaRNA stays reachable while
-// developing, for cross-checks and for RNA, but its licence forbids
-// redistribution for a fee and it is therefore loaded only in a dev build:
-// the import is dynamic so the bundler drops it, and public/fold.wasm lives
-// outside the published assets.
-export const developmentOnly = !!(import.meta as { env?: { DEV?: boolean } })
-  .env?.DEV;
+// Both engines are selectable. Their JavaScript is small; what is large is the
+// WebAssembly module ViennaRNA needs, and that is a separate asset the worker
+// fetches only when ViennaRNA is actually asked to fold something. The service
+// worker caches it once fetched, so it stays available offline afterwards.
+export const engines: Engine[] = [core, vienna];
 export const defaultEngine = core;
-export const engines: Engine[] = [core];
 
-export async function resolveEngine(id: string) {
-  if (id === core.id) return core;
-  if (developmentOnly) {
-    const { vienna } = await import("./viennarna/index.ts");
-    if (id === vienna.id) return vienna;
-  }
-  throw Error("Unavailable prediction engine");
+const registry = new Map(engines.map((e) => [e.id, e]));
+
+export function resolveEngine(id: string) {
+  const engine = registry.get(id);
+  if (!engine) throw Error("Unavailable prediction engine");
+  return engine;
+}
+
+// Which engine a draft asks for, falling back to the default for a project
+// saved before there was a choice.
+export function engineFor(id: string | undefined) {
+  return (id && registry.get(id)) || defaultEngine;
 }
 
 // Shown in the interface before a prediction exists, so it cannot be read off
 // a provenance record yet.
-export const parameterName = (type: string) =>
-  type === "DNA" ? "SantaLucia unified DNA" : "Turner 2004";
+export const parameterName = (engine: Engine, type: string) =>
+  engine.id === "ViennaRNA"
+    ? type === "DNA"
+      ? "Mathews 2004"
+      : "Turner 2004"
+    : "SantaLucia unified DNA";
