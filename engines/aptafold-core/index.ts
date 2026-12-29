@@ -57,6 +57,7 @@ export const core: Engine = {
     alternatives: true,
     magnesium: true,
     monovalentM: { min: 0.05, max: 1 },
+    magnesiumM: { min: 0, max: 0.2 },
     temperatureC: { min: 0, max: 80 },
     webAssembly: false,
   },

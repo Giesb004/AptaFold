@@ -33,6 +33,49 @@ try {
     await p.locator(".sources button").allInnerTexts(),
     ["AptaFold Core", "ViennaRNA", "mfold"],
   );
+  await p.getByText("Advanced settings").first().click();
+  assert.equal(await p.locator("#mg").count(), 1, "no magnesium input");
+  assert.equal(await p.locator("#mg").getAttribute("max"), "0.2");
+  await p.locator("#mg").fill("0.002");
+  await p.getByRole("button", { name: /Predict structure/ }).click();
+  await p.waitForFunction(
+    () => JSON.parse(localStorage["aptafold-1"]).list[0].mg === "0.002",
+    null,
+    { timeout: 60000 },
+  );
+  assert.equal((await state()).provenance.magnesiumM, 0.002);
+  await p.getByRole("button", { name: "Example", exact: true }).click();
+  await p.getByRole("button", { name: /Predict structure/ }).click();
+  await p.waitForFunction(
+    () => JSON.parse(localStorage["aptafold-1"]).list[0].mg === "0",
+    null,
+    { timeout: 60000 },
+  );
+  // Reset clears the form and leaves the saved aptamers alone; Example puts
+  // the reference sequence back at the conditions it is reported under. One
+  // copy button only: a second with the same label was added here by mistake.
+  const seqBox = p.locator('textarea[placeholder="Paste sequence or FASTA"]');
+  const demo = await seqBox.inputValue();
+  assert.equal(
+    await p.getByRole("button", { name: "Copy sequence" }).count(),
+    1,
+    "duplicate Copy sequence button",
+  );
+  await p.getByRole("button", { name: "Reset", exact: true }).click();
+  assert.equal(await seqBox.inputValue(), "");
+  assert.equal(await p.locator("#temp").inputValue(), "25");
+  assert.ok(
+    await p.getByRole("button", { name: "Reset", exact: true }).isDisabled(),
+    "Reset stays enabled with nothing to clear",
+  );
+  assert.ok(
+    (await p.evaluate(() => JSON.parse(localStorage["aptafold-1"]).list.length)) >= 1,
+    "Reset discarded a saved aptamer",
+  );
+  await p.getByRole("button", { name: "Example", exact: true }).click();
+  assert.equal(await seqBox.inputValue(), demo);
+  assert.equal(await p.locator("#salt").inputValue(), "1");
+
   const old = await state();
   assert.equal(old.provenance.engine, "AptaFold Core");
   assert.equal(old.provenance.parameters, "SantaLucia unified DNA, freely licensed set");

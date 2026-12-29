@@ -16,6 +16,9 @@ export type Draft = {
   type: string;
   temp: string;
   salt: string;
+  // Divalent ions, as a string so the field behaves like the others while
+  // being typed. Absent in projects saved before it existed; read as "0".
+  mg?: string;
   windowKcal?: number;
   // Which prediction engine this aptamer was, or will be, folded with.
   engine?: string;
@@ -28,6 +31,7 @@ export const initial: Draft = {
   type: "DNA",
   temp: "25",
   salt: "1",
+  mg: "0",
   engine: defaultEngine.id,
   db: "",
   meta: {},
@@ -57,12 +61,16 @@ export const style = {
 };
 export type Project = { list: Apt[]; style: typeof style };
 function request(d: Draft): Request {
+  // An engine that does not model divalent ions rejects the key outright, so
+  // it is sent only where the capability says it is read.
+  const { magnesiumM } = engineOf(d).capabilities;
   return {
     seq: d.seq,
     type: d.type as Request["type"],
     tempC: String(d.temp ?? "").trim() ? Number(d.temp) : NaN,
     saltM: Number(d.salt),
     windowKcal: d.windowKcal,
+    ...(magnesiumM ? { magnesiumM: Number(d.mg ?? "0") } : {}),
   };
 }
 export const engineOf = (d: { engine?: string }) => engineFor(d.engine);
@@ -70,7 +78,7 @@ export const engineOf = (d: { engine?: string }) => engineFor(d.engine);
 // concentration this one will not accept. Bring those back inside the range
 // rather than leaving the aptamer stuck on an error nobody asked for.
 export function fit<T extends Draft>(d: T): T {
-  const { monovalentM, temperatureC } = engineOf(d).capabilities;
+  const { monovalentM, temperatureC, magnesiumM } = engineOf(d).capabilities;
   const clamp = (value: string, { min, max }: { min: number; max: number }) => {
     const n = Number(value);
     if (!Number.isFinite(n)) return value;
@@ -80,6 +88,7 @@ export function fit<T extends Draft>(d: T): T {
     ...d,
     temp: clamp(d.temp, temperatureC),
     salt: clamp(d.salt, monovalentM),
+    mg: magnesiumM ? clamp(d.mg ?? "0", magnesiumM) : d.mg,
   };
 }
 
@@ -140,13 +149,14 @@ export async function predict(d: Draft): Promise<Apt> {
     if (s.db.length !== d.seq.length) throw Error("Invalid prediction length");
     bonds(s.db);
   }
-  const { name, seq, type, temp, salt, db, meta, engine } = d;
+  const { name, seq, type, temp, salt, mg, db, meta, engine } = d;
   return {
     name,
     seq,
     type,
     temp,
     salt,
+    mg,
     windowKcal: d.db ? undefined : d.windowKcal,
     engine,
     db,

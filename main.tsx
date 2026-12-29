@@ -8,6 +8,7 @@ import "./style.css";
 import { Drawing, bonds, layout, turn, stem, colors, bounds } from "./figure";
 import {
   initial,
+  demo,
   check,
   fit as inRange,
   engineOf,
@@ -211,6 +212,18 @@ function App() {
   useEffect(() => {
     if (!a) calculate();
   }, []);
+  // Ctrl/Cmd+Enter folds from anywhere, including from inside the sequence
+  // box, where Enter itself has to stay a newline.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Enter" || !(e.metaKey || e.ctrlKey)) return;
+      if (external || busy || invalid) return;
+      e.preventDefault();
+      calculate();
+    };
+    addEventListener("keydown", onKey);
+    return () => removeEventListener("keydown", onKey);
+  });
   useEffect(() => {
     if (list.length)
       try {
@@ -227,6 +240,25 @@ function App() {
     draft({ ...initial, name: "Aptamer " + (list.length + 1), seq: "" });
     reset();
     C(false);
+    L(true);
+    show("");
+  }
+  // Empty the form without disturbing the saved aptamers: anything already
+  // predicted stays in the list and can be reopened from the selector. Matches
+  // Add, which likewise asks for no confirmation.
+  function blank() {
+    source(false);
+    setCTInput(null);
+    draft({ ...initial, name: d.name, seq: "", mg: "0" });
+    reset();
+    show("");
+  }
+  // The fentanyl aptamer E2-5-1, at the conditions it is reported under.
+  function example() {
+    source(false);
+    setCTInput(null);
+    draft({ ...initial, engine: d.engine });
+    reset();
     L(true);
     show("");
   }
@@ -578,6 +610,13 @@ function App() {
                 <button title="Add aptamer" disabled={busy} onClick={add}>
                   <I.Plus /> Add
                 </button>
+                <button
+                  title="Clear the form"
+                  disabled={busy || (!d.seq && !d.db)}
+                  onClick={blank}
+                >
+                  <I.RotateCcw /> Reset
+                </button>
               </div>
               <input
                 value={d.name}
@@ -616,6 +655,10 @@ function App() {
                 <button onClick={() => file.current.click()}>
                   <I.Upload />
                   Import
+                </button>
+                <button title="Load the E2-5-1 example" onClick={example}>
+                  <I.FlaskConical />
+                  Example
                 </button>
               </div>
               <textarea
@@ -727,11 +770,35 @@ function App() {
                       M
                     </div>
                   </div>
+                  {engine.capabilities.magnesiumM && (
+                    <div className="row setting">
+                      <label htmlFor="mg">Magnesium</label>
+                      <div>
+                        <input
+                          id="mg"
+                          type="number"
+                          step=".001"
+                          min={engine.capabilities.magnesiumM.min}
+                          max={engine.capabilities.magnesiumM.max}
+                          value={d.mg ?? "0"}
+                          onChange={(e) => edit({ mg: e.target.value })}
+                        />{" "}
+                        M
+                      </div>
+                    </div>
+                  )}
                   <p className="conditions">
                     {engine.capabilities.temperatureC.min}–
                     {engine.capabilities.temperatureC.max} °C ·{" "}
                     {engine.capabilities.monovalentM.min}–
                     {engine.capabilities.monovalentM.max} M monovalent
+                    {engine.capabilities.magnesiumM
+                      ? " · " +
+                        engine.capabilities.magnesiumM.min +
+                        "–" +
+                        engine.capabilities.magnesiumM.max +
+                        " M Mg²⁺"
+                      : ""}
                   </p>
                   {engine.capabilities.maxWindowKcal !== undefined && (
                   <>

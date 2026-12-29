@@ -40,6 +40,8 @@ export interface Engine {
     // The conditions the engine accepts, so the interface can offer exactly
     // those and a stored project can be brought back inside them.
     monovalentM: { min: number; max: number };
+    // Present only where the engine models divalent ions at all.
+    magnesiumM?: { min: number; max: number };
     temperatureC: { min: number; max: number };
     // True when predict() needs a WebAssembly module handed to it.
     webAssembly: boolean;
