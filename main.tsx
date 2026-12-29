@@ -5,11 +5,23 @@ import { createRoot } from "react-dom/client";
 import * as I from "lucide-react";
 import "@fontsource-variable/inter";
 import "./style.css";
-import { Drawing, bonds, layout, turn, stem, colors, bounds } from "./figure";
+import {
+  Drawing,
+  bonds,
+  layout,
+  turn,
+  stem,
+  colors,
+  bounds,
+  agree,
+  only,
+  absent,
+} from "./figure";
 import {
   initial,
   demo,
   check,
+  agreement,
   fit as inRange,
   engineOf,
   predict,
@@ -97,7 +109,8 @@ function App() {
     [color, paint] = useState("#0a9186"),
     [label, write] = useState(""),
     [anchor, at] = useState("Selection"),
-    [saved, status] = useState(true);
+    [saved, status] = useState(true),
+    [reference, refer] = useState("");
   const history = useRef<Project[]>([]),
     future = useRef<Project[]>([]),
     drag = useRef<any>(null),
@@ -105,6 +118,23 @@ function App() {
   const [external, source] = useState(!!a?.ctFile);
   const [ctInput, setCTInput] = useState<File | null>(null);
   const invalid = check(external ? { ...d, db: "", temp: "25", salt: "1" } : d);
+  // A reference only counts once it is the right length and parses; until then
+  // the diagram is left alone and the field explains itself.
+  const refIssue = !reference
+    ? ""
+    : !a
+      ? ""
+      : reference.length !== a.seq.length
+        ? "Needs " + a.seq.length + " characters, this has " + reference.length + "."
+        : (() => {
+            try {
+              bonds(reference);
+              return "";
+            } catch {
+              return "Use dots and balanced parentheses only.";
+            }
+          })();
+  const match = a && reference && !refIssue ? agreement(s.db, reference) : null;
   function saveCT(v: Apt) {
     const p = { ...project, list: [...list, v] };
     commit(p);
@@ -147,6 +177,17 @@ function App() {
     select([]);
     mode("Select");
     error("");
+  }
+  // Show structure j of the current aptamer, keeping the layout the user may
+  // have arranged for the one being left.
+  function pickStructure(j: number) {
+    const layouts = { ...a.layouts, [s.db]: a.points };
+    update({
+      layouts,
+      index: j,
+      points: layouts[a.structures[j].db] || layout(a.structures[j].db),
+    });
+    reset();
   }
   function open(i: number, p = project) {
     choose(i);
@@ -212,6 +253,9 @@ function App() {
   useEffect(() => {
     if (!a) calculate();
   }, []);
+  useEffect(() => {
+    refer("");
+  }, [a?.seq]);
   // Ctrl/Cmd+Enter folds from anywhere, including from inside the sequence
   // box, where Enter itself has to stay a newline.
   useEffect(() => {
@@ -1041,6 +1085,7 @@ function App() {
                           }
                         >
                           <Drawing
+                            compare={match}
                             a={v}
                             style={look}
                             sel={compare ? [] : sel}
@@ -1162,7 +1207,7 @@ function App() {
               />
             </h2>
             <nav>
-              {["Results", "Style", "Annotate"].map((v) => (
+              {["Results", "Compare", "Style", "Annotate"].map((v) => (
                 <button
                   key={v}
                   className={tab === v ? "on" : ""}
@@ -1248,15 +1293,7 @@ function App() {
                       <button
                         className={"card " + (j === a.index ? "on" : "")}
                         key={j}
-                        onClick={() => {
-                          const layouts = { ...a.layouts, [s.db]: a.points };
-                          update({
-                            layouts,
-                            index: j,
-                            points: layouts[v.db] || layout(v.db),
-                          });
-                          reset();
-                        }}
+                        onClick={() => pickStructure(j)}
                       >
                         <Mini db={v.db} />
                         <div>
@@ -1274,6 +1311,11 @@ function App() {
                                   : v.kind}
                             </b>
                             {j === a.index && <I.CircleCheck />}
+                            {reference && !refIssue && (
+                              <span className="badge" title="F1 against the reference">
+                                {agreement(v.db, reference).f1.toFixed(2)}
+                              </span>
+                            )}
                           </div>
                           {v.e != null && (
                             <small>
@@ -1300,6 +1342,122 @@ function App() {
                   <code className="db">{s.db}</code>
                 </section>
               </>
+            ) : tab === "Compare" ? (
+              <section>
+                <h3>
+                  <I.GitCompareArrows />
+                  Reference structure
+                </h3>
+                <p>
+                  Paste the dot-bracket of a published or measured structure.
+                  Scoring reads base pairs only, so the same pairs drawn in
+                  another orientation count as identical.
+                </p>
+                <textarea
+                  value={reference}
+                  spellCheck={false}
+                  placeholder={"Dot-bracket · " + a.seq.length + " characters"}
+                  onChange={(e) => refer(e.target.value.replace(/\s/g, ""))}
+                />
+                <div className="row">
+                  <small>
+                    {reference.length} of {a.seq.length}
+                  </small>
+                  <div className="grow" />
+                  <button disabled={!reference} onClick={() => refer("")}>
+                    Clear
+                  </button>
+                </div>
+                {refIssue && <p role="alert">{refIssue}</p>}
+                {match && (
+                  <>
+                    <div className="row metric">
+                      F1 score<b>{match.f1.toFixed(3)}</b>
+                    </div>
+                    <div className="row metric">
+                      Precision<b>{match.precision.toFixed(3)}</b>
+                    </div>
+                    <div className="row metric">
+                      Recall<b>{match.recall.toFixed(3)}</b>
+                    </div>
+                    <div className="row metric">
+                      Base-pair distance<b>{match.distance}</b>
+                    </div>
+                    <div className="row metric">
+                      Shared pairs
+                      <b>
+                        {match.shared.size} of {match.reference}
+                      </b>
+                    </div>
+                    <div className="legend">
+                      <span>
+                        <i style={{ background: agree }} />
+                        {match.shared.size} in both
+                      </span>
+                      <span>
+                        <i style={{ background: only }} />
+                        {match.predicted - match.shared.size} only here
+                      </span>
+                      <span>
+                        <i style={{ background: absent }} />
+                        {match.missing.length} only in the reference
+                      </span>
+                    </div>
+                    {a.structures.length > 1 && (
+                      <>
+                        <h3>
+                          <I.Layers />
+                          Every structure, in energy order
+                        </h3>
+                        <div className="ranked">
+                          {a.structures.map((v, j) => {
+                            const f1 = agreement(v.db, reference).f1;
+                            const top = Math.max(
+                              ...a.structures.map(
+                                (w) => agreement(w.db, reference).f1,
+                              ),
+                            );
+                            return (
+                              <button
+                                key={j}
+                                className={j === a.index ? "on" : ""}
+                                onClick={() => pickStructure(j)}
+                              >
+                                <b>{v.kind}</b>
+                                <small>
+                                  {v.e != null && j > 0
+                                    ? "+" +
+                                      (v.e - a.structures[0].e).toFixed(2)
+                                    : v.e != null
+                                      ? v.e.toFixed(2)
+                                      : ""}
+                                </small>
+                                <code
+                                  className={
+                                    f1 === top && f1 > 0 ? "best" : undefined
+                                  }
+                                >
+                                  {f1.toFixed(3)}
+                                </code>
+                              </button>
+                            );
+                          })}
+                        </div>
+                        <p>
+                          F1 per structure, energy in kcal/mol above the
+                          minimum. A better match ranked below the minimum is a
+                          ranking problem, not a search problem.
+                        </p>
+                      </>
+                    )}
+                    {match.exact && <p>Identical base pairs.</p>}
+                  </>
+                )}
+                <p>
+                  A reference taken from another prediction program is itself a
+                  prediction. Agreement with it is not experimental validation.
+                </p>
+              </section>
             ) : tab === "Style" ? (
               <section>
                 <h3>

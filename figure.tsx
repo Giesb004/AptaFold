@@ -48,11 +48,25 @@ export function bounds(points: Point[]) {
     h = Math.max(...y) - t;
   return { x: l + w / 2, y: t + h / 2, w: w + 84, h: h + 110 };
 }
-export function Drawing({ a, style, sel = [], mini = false }: any) {
+// Colours for a comparison against a reference structure. Blue for a pair both
+// agree on, amber for one only this structure makes, grey and dashed for one
+// only the reference makes. Blue against amber stays legible without relying on
+// red and green being told apart.
+export const agree = "#0068b4",
+  only = "#b45b00",
+  absent = "#6b7785";
+
+export function Drawing({
+  a,
+  style,
+  sel = [],
+  mini = false,
+  compare = null,
+}: any) {
   const { points: p, seq, labels, structures, index } = a,
     pairs = bonds(structures[index].db);
   const { size, width, mode, backbone, nodes } = style;
-  const line = (i, j, back = false) => {
+  const line = (i, j, back = false, paint?: string, dash = false) => {
     let { x, y } = p[i],
       dx = p[j].x - x,
       dy = p[j].y - y,
@@ -61,13 +75,14 @@ export function Drawing({ a, style, sel = [], mini = false }: any) {
         : Math.min(0.49, (nodes ? 11 : size * 0.63) / Math.hypot(dx, dy));
     return (
       <line
-        key={i}
+        key={(dash ? "r" : "") + i}
         x1={x + k * dx}
         y1={y + k * dy}
         x2={x + (1 - k) * dx}
         y2={y + (1 - k) * dy}
-        stroke={mini ? "#0068b4" : back ? "#9ca8af" : "black"}
+        stroke={paint ?? (mini ? "#0068b4" : back ? "#9ca8af" : "black")}
         strokeWidth={mini ? 10 : back ? 1 : width}
+        strokeDasharray={dash ? "5 4" : undefined}
       />
     );
   };
@@ -79,7 +94,19 @@ export function Drawing({ a, style, sel = [], mini = false }: any) {
       fill="black"
     >
       {(backbone || mini) && p.slice(1).map((_, i) => line(i, i + 1, true))}
-      <g>{pairs.map(([i, j]) => line(i, j))}</g>
+      <g>
+        {pairs.map(([i, j]) =>
+          line(
+            i,
+            j,
+            false,
+            compare ? (compare.shared.has(i + "-" + j) ? agree : only) : undefined,
+          ),
+        )}
+      </g>
+      {compare && (
+        <g>{compare.missing.map(([i, j]) => line(i, j, false, absent, true))}</g>
+      )}
       {!mini &&
         p.map(({ x, y }, i) => {
           const pair = pairs.find((v) => v.includes(i)),

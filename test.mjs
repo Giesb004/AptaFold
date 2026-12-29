@@ -114,6 +114,57 @@ try {
   assert.equal((await state()).index, 2);
   await p.locator(".card").first().click();
   assert.deepEqual((await state()).points, after.points);
+
+  // Compare scores base pairs, not the drawing. A structure against itself is
+  // exact; dropping one pair from the reference leaves it to be ghosted in.
+  await click("Compare");
+  const ref = p.locator('textarea[placeholder^="Dot-bracket"]');
+  const shown = (await state()).structures[(await state()).index].db;
+  const metric = async (label) =>
+    (await p.locator(".metric", { hasText: label }).first().innerText())
+      .replace(/\s+/g, " ")
+      .split(" ")
+      .pop();
+  await ref.fill("((..))");
+  assert.match(
+    await p.locator('[role="alert"]').innerText(),
+    new RegExp(shown.length + " characters"),
+  );
+  await ref.fill("(".repeat(shown.length));
+  assert.match(await p.locator('[role="alert"]').innerText(), /balanced/);
+  await ref.fill(shown);
+  await p.waitForTimeout(200);
+  assert.equal(await metric("F1 score"), "1.000");
+  assert.equal(await metric("Base-pair distance"), "0");
+  assert.equal(await p.locator("#art line[stroke-dasharray]").count(), 0);
+  assert.equal(
+    await p.locator('#art line[stroke="#b45b00"]').count(),
+    0,
+    "an exact match must show no pairs of its own",
+  );
+  // Drop a pair from the reference and the prediction now carries one the
+  // reference does not, so it must be tinted amber with nothing ghosted in.
+  const cut = shown.replace("(", ".");
+  const last = cut.lastIndexOf(")");
+  await ref.fill(cut.slice(0, last) + "." + cut.slice(last + 1));
+  await p.waitForTimeout(200);
+  assert.equal(await p.locator("#art line[stroke-dasharray]").count(), 0);
+  assert.ok(Number(await metric("F1 score")) < 1, "F1 stayed at 1 after a cut");
+  assert.ok(
+    (await p.locator('#art line[stroke="#b45b00"]').count()) > 0,
+    "the extra pair is not tinted",
+  );
+  const ranked = await p.locator(".ranked button code").allInnerTexts();
+  assert.equal(
+    ranked.length,
+    (await state()).structures.length,
+    "ranked list does not cover every structure",
+  );
+  assert.equal(await p.locator(".ranked code.best").count(), 1);
+  await click("Clear");
+  assert.equal(await p.locator("#art line[stroke-dasharray]").count(), 0);
+  assert.equal(await p.locator(".ranked").count(), 0);
+
   await click("Style");
   const base = p.locator("#art [data-i] text").first();
   assert.equal(await base.getAttribute("fill"), "#b45b00");

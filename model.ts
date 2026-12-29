@@ -170,6 +170,42 @@ export async function predict(d: Draft): Promise<Apt> {
     layouts: {},
   };
 }
+export type Agreement = {
+  shared: Set<string>;
+  missing: [number, number][];
+  precision: number;
+  recall: number;
+  f1: number;
+  distance: number;
+  exact: boolean;
+  predicted: number;
+  reference: number;
+};
+
+// Compare two structures by the pairs they make. Nothing here reads a
+// coordinate, so the same pairs laid out differently score as identical, which
+// is the whole point: a figure mirrored or rotated is not a disagreement.
+export function agreement(db: string, ref: string): Agreement {
+  const mine = bonds(db),
+    theirs = bonds(ref);
+  const key = ([i, j]: [number, number]) => i + "-" + j;
+  const wanted = new Set(theirs.map(key));
+  const shared = new Set(mine.map(key).filter((k) => wanted.has(k)));
+  const hits = shared.size,
+    total = mine.length + theirs.length;
+  return {
+    shared,
+    missing: theirs.filter((p) => !shared.has(key(p))),
+    precision: mine.length ? hits / mine.length : 0,
+    recall: theirs.length ? hits / theirs.length : 0,
+    f1: total ? (2 * hits) / total : 0,
+    distance: total - 2 * hits,
+    exact: total === 2 * hits,
+    predicted: mine.length,
+    reference: theirs.length,
+  };
+}
+
 export function box(a: Apt) {
   const pts = [...a.points];
   for (const { i, label, dx, dy } of a.labels)
