@@ -103,3 +103,7 @@ Er is bovendien een argument dat los van elke dataset staat. De vertakkingsterm 
 De onafhankelijke smeltreeks beweegt niet: 6,72 gemiddelde fout, +2,76 bias, luslengte-effect 2,20 kcal/mol, byte-identiek aan daarvoor. Die constructen zijn kale stam-lussen zonder vrije buur en zonder junctie, dus ze raken geen van beide wijzigingen. Ze bevestigen noch weerleggen dus iets.
 
 Prestatie: de extra toestanden verdubbelen de rekentijd, van 293 naar 616 ms bij 100 nt.
+
+### Coaxiale stapeling
+
+Nu Core vertakkingen vindt, wordt het ontbreken van coaxiale stapeling relevanter: dat is juist de term die twee helices in een vertakking tegen elkaar stabiliseert. Of daar vrije meetdata voor bestaat, is apart uitgezocht en vastgelegd in [coaxial.md](coaxial.md). Kort: nee, niet bruikbaar. Geen vrije implementatie bevat DNA-coaxparameters, ViennaRNA zelf evenmin, en het hele DNA-coaxmodel van de Nearest Neighbor Database bestaat uit één getal dat uit de RNA-set is overgenomen. De benadering die Core al kent, de stapelterm van een doorlopende duplex, is precies wat die referentie voorschrijft.
