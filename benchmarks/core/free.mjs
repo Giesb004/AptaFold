@@ -74,8 +74,17 @@ for (const name of ["hairpinLoop", "bulgeLoop", "internalLoop"]) {
         `${name} ${k}`,
       );
 }
-assert.equal(p37.multibranch.temperatureDependent, false);
-assert.deepEqual(p25.multibranch, p37.multibranch);
+// The junction term is taken as purely entropic: dG37 is the published value
+// and the cost grows with temperature, the way closing a loop should.
+assert.equal(p37.multibranch.temperatureDependent, true);
+for (const key of ["close", "branch", "unpaired", "tight"]) {
+  assert.ok(
+    Math.abs(p37.multibranch[key] - { close: 2.6, branch: 0.2, unpaired: 0.2, tight: 2 }[key]) < 1e-6,
+    `multibranch ${key} at 37 C`,
+  );
+  assert.ok(p25.multibranch[key] < p37.multibranch[key], `${key} must grow with temperature`);
+  assert.ok(Math.abs(p25.multibranch[key] / p37.multibranch[key] - 298.15 / 310.15) < 1e-9);
+}
 for (const t of [NaN, -1, 100.1]) assert.throws(() => at(set, t));
 assert.throws(() => p37.look("stack", "AA/GG"));
 

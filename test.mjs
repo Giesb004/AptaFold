@@ -55,12 +55,18 @@ try {
   // The minimum, the centroid when it differs, then Zuker alternatives.
   const cards = await p.locator(".card").count();
   assert(cards > 1 && cards <= 10, "unexpected card count " + cards);
-  assert.equal(
-    (await p.locator(".card").allInnerTexts()).filter((t) =>
-      t.startsWith("Alternative"),
-    ).length,
-    cards - 1,
+  const kinds = (await p.locator(".card").allInnerTexts()).map(
+    (t) => t.split("\n")[0],
   );
+  // The first card is the minimum, which also carries the centroid when the two
+  // coincide. Everything after it is a centroid or a Zuker alternative.
+  assert.ok(kinds[0].startsWith("MFE"), kinds[0]);
+  for (const kind of kinds.slice(1))
+    assert.ok(
+      kind === "Centroid" || kind === "Alternative",
+      "unexpected card " + kind,
+    );
+  assert.ok(kinds.includes("Alternative"), "no alternatives shown");
   await p.locator(".card").nth(2).click();
   assert.equal((await state()).index, 2);
   await p.locator(".card").first().click();

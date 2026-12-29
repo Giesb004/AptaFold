@@ -74,3 +74,32 @@ node benchmarks/core/free.mjs "$work/data.rs" "$work/MeltingTemp.py"
 ```
 
 De eerste opdracht controleert uitsluitend wat de repository meelevert. De tweede voegt de kruiscontrole toe. Beide moeten `"disagree":0` geven. Let op dat seqfold `main` volgt: bij een wijziging stroomopwaarts verandert de SHA-256 in het `attribution`-veld van de set en moet de kruiscontrole opnieuw worden beoordeeld.
+
+## Dangling ends en de vertakkingsterm
+
+Twee ontbrekende stukken zijn alsnog ingebouwd, en de uitkomst is niet wat de doorlichting verwachtte.
+
+**Dangling ends.** De tabel van Bommarito, Peyret & SantaLucia 2000 lag ingelezen en omgerekend klaar maar werd nergens gebruikt: `extra()` gooide een fout en `micro` stond op `false`, dus geen enkel helixuiteinde kreeg een bijdrage. Dat is nu verholpen. Een base naast een helixuiteinde mag erop stapelen, en de recursies behandelen dat als een toestand van de lus: de base wordt door precies één helix opgenomen, zodat een dangle alleen wordt aangerekend waar werkelijk een ongepaarde base ligt en een junctie die strak tegen haar helices aan ligt niets krijgt.
+
+Dat laatste is het hele punt. Een eerste poging kende de bijdrage onvoorwaardelijk toe, zoals ViennaRNA bij dangles=2 doet, en las de buur uit de sequentie zonder te vragen of die zelf gepaard was. Dat liep aantoonbaar mis: het aantal vertakkingen schoot van 1 naar 22 van de 26 en de eenzame basenparen verdrievoudigden van 9 naar 25. Met beide zijden opgeteld was het nog erger dan met één. De toestandsversie houdt de eenzame basenparen op 9, onder de 12 van ViennaRNA, en brengt het aantal basenparen op 369 tegen 366 in de tekeningen.
+
+Eén base op één streng is een dangling end, twee bases, één op elke streng, een terminale mismatch. Beide tabellen hebben het sluitende paar in kolom 1, geverifieerd op alle 48 respectievelijk 32 ingangen; wat verschilt is aan welke kant de ongepaarde bases liggen. De sleutelopbouw is met de hand gecontroleerd tegen seqfold `src/core/fold.rs` regels 485–507 en vastgelegd in [free-fold.mjs](free-fold.mjs), omdat een verkeerd om gebouwde sleutel stil nul zou opleveren terwijl elke consistentietoets blijft slagen.
+
+**Enthalpie voor de vertakkingsterm.** `close`, `branch`, `unpaired` en `tight` stonden als kale ΔG zonder enthalpie, dus een drieweg-junctie kostte evenveel bij 25 als bij 95 °C terwijl de rest van de set uit ΔH/ΔS-paren bestaat. Ze staan nu als [ΔH, ΔS] met ΔH = 0: de term wordt als zuiver entropisch opgevat, waardoor ΔG₃₇ de gepubliceerde waarde houdt en de kosten met de temperatuur meegroeien. Dat is dezelfde natuurkunde als de Jacobson-Stockmayer-term die de set al voor luslengte gebruikt. **Het is een aanname over lussluiting, geen meting**, en staat als zodanig in het herkomstblok.
+
+### Wat het oplevert, en wat niet
+
+| | zonder | met toestanden | tekening | ViennaRNA |
+|---|---:|---:|---:|---:|
+| Vertakkingen gevonden | 1/26 | 9/26 | 5/26 | 5/26 |
+| Basenparen | 361 | **369** | 366 | — |
+| Eenzame basenparen | 9 | 9 | — | 12 |
+| Gemiddelde paar-F1 | 0,6288 | 0,5433 | — | 0,5766 |
+
+De paar-F1 tegen de tekeningen **daalt**. Dat is eerlijk te melden en niet weg te praten. Twee dingen daarbij. Die F1 is circulair: de tekeningen zijn zelf voorspellingen, meestal bij 37 °C met een ander programma, en de randvoorwaarde van dit project is om ze te gebruiken om verschillen toe te rekenen en niet om te scoren. En de reden om de term in te bouwen is dat hij gemeten, geciteerd en kruisgecontroleerd is, niet dat hij een getal verbetert.
+
+Er is bovendien een argument dat los van elke dataset staat. De vertakkingsterm komt uit seqfold, en seqfold past dangling ends wél toe in multiloops, onder precies de voorwaarde dat er ongepaarde bases liggen (`fold.rs` regels 689–725). De set werd dus geijkt mét die term. Hem weglaten terwijl de vertakkingsterm wel werd overgenomen, was de inconsistentie; nu staan beide er.
+
+De onafhankelijke smeltreeks beweegt niet: 6,72 gemiddelde fout, +2,76 bias, luslengte-effect 2,20 kcal/mol, byte-identiek aan daarvoor. Die constructen zijn kale stam-lussen zonder vrije buur en zonder junctie, dus ze raken geen van beide wijzigingen. Ze bevestigen noch weerleggen dus iets.
+
+Prestatie: de extra toestanden verdubbelen de rekentijd, van 293 naar 616 ms bij 100 nt.

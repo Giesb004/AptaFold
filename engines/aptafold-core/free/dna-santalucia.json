@@ -59,7 +59,7 @@
   "multibranch": {
    "primary": "seqfold only; no citation given upstream",
    "crosschecked": "NONE",
-   "rights": "unknown. Plain dG at 37 C with no enthalpy, so this term cannot follow temperature."
+   "rights": "unknown. Upstream gives plain dG at 37 C with no citation. AptaFold treats it as purely entropic (dH = 0) so that it moves with temperature; the dG37 values are unchanged. The split into dH and dS is an assumption, not measured, and is flagged as such wherever the term is used."
   },
   "specialHairpin": {
    "primary": "attributed by seqfold to SantaLucia & Hicks 2004 tri/tetraloop bonuses",
@@ -1030,11 +1030,23 @@
    ]
   },
   "multibranch": {
-   "close": 2.6,
-   "branch": 0.2,
-   "unpaired": 0.2,
-   "tight": 2.0,
-   "note": "e = close + branch*n + unpaired*k, or close + tight when k = 0"
+   "close": [
+    0.0,
+    -8.38304
+   ],
+   "branch": [
+    0.0,
+    -0.644849
+   ],
+   "unpaired": [
+    0.0,
+    -0.644849
+   ],
+   "tight": [
+    0.0,
+    -6.448493
+   ],
+   "note": "e = close + branch*n + unpaired*k, or close + tight when k = 0. [dH, dS] with dH = 0: the term is taken as purely entropic, so dG37 reproduces the upstream value and the term scales with temperature. That is an assumption about loop closure, not a measurement."
   },
   "specialHairpin": {
    "AGAAT": [

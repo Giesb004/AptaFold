@@ -14,6 +14,48 @@ const set = validate(
   ),
 );
 
+// Dangling ends and terminal mismatches have to reach their tables. A key built
+// the wrong way round would silently contribute nothing, and every consistency
+// check below would still pass, so the values are checked by hand here. In both
+// tables column one is the closing pair; what differs is which side the two
+// unpaired bases sit on.
+{
+  const tables = at(set, 25);
+  const de = tables.tables.danglingEnd;
+  const tmm = tables.tables.terminalMismatch;
+  //                  seq                a   b   left     right    both
+  const cases = [
+    ["AGGGGTTTTCCCC", 1, 12, "AG/.C", null, null],
+    ["GGGGTTTTCCCCA", 0, 11, null, ".G/AC", null],
+    ["AGGGGTTTTCCCCA", 1, 12, "AG/.C", ".G/AC", "CA/GA"],
+  ];
+  for (const [seq, a, b, left, right, both] of cases) {
+    const m = freeDna(seq, tables);
+    assert.equal(seq[a] + seq[b], "GC", seq);
+    // The terminal penalty alone: a dangle is a state of the loop, not of the end.
+    assert.equal(m.end(a, b, false), 0, `${seq} end carries no dangle`);
+    for (const [term, key, table] of [
+      ["left", left, de],
+      ["right", right, de],
+      ["both", both, tmm],
+    ]) {
+      if (!key) continue;
+      assert.ok(table[key] < 0, `${key} must be stabilising for this to mean anything`);
+      assert.equal(
+        m.extra(false, [a, b], term),
+        Math.round(table[key] * 100),
+        `${seq} ${term}`,
+      );
+    }
+  }
+  // Coaxial stacking has no model here and must say so rather than return zero.
+  const m = freeDna("AGGGGTTTTCCCCA", tables);
+  assert.throws(() => m.extra(true, [1, 12], "coax", [2, 11]));
+  // And the whole term can be switched off to reproduce the earlier model.
+  assert.equal(freeDna("AGGGGTTTTCCCCA", tables, undefined, { dangles: "none" }).micro, false);
+  assert.equal(m.micro, true);
+}
+
 // Every nested Watson-Crick structure on a sequence, minimum hairpin 3.
 function structures(model, n) {
   const memo = new Map();
@@ -88,7 +130,12 @@ for (const { tempC, mono, mg } of conditions) {
     const weights = [];
     const pairWeight = new Map();
     for (const db of all) {
-      const e = evaluate(model, db).minimum;
+      const scored = evaluate(model, db);
+      const e = scored.minimum;
+      // The minimum picks the best way to stack the bases at each helix end;
+      // the partition function sums over all of them, which is what free is.
+      // With no dangle states the two coincide.
+      const z = scored.free;
       // An infinite cost is how the model bars a structure it has no measured
       // parameters for, such as a G-T pair at a helix end. Log-sum-exp gives it
       // weight zero and the minimum search skips it, so the recursion and this
@@ -96,14 +143,14 @@ for (const { tempC, mono, mg } of conditions) {
       if (e === Infinity) barred++;
       else assert.ok(Number.isFinite(e), db);
       if (e < best - 1e-9) (best = e), (bestDb = db);
-      weights.push(-e / rt);
+      weights.push(-z / rt);
       const stackArr = [];
       for (let x = 0; x < db.length; x++) {
         if (db[x] === "(") stackArr.push(x);
         else if (db[x] === ")") {
           const y = stackArr.pop();
           const key = y * db.length + x;
-          pairWeight.set(key, [...(pairWeight.get(key) ?? []), -e / rt]);
+          pairWeight.set(key, [...(pairWeight.get(key) ?? []), -z / rt]);
         }
       }
       counted++;

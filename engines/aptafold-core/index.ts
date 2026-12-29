@@ -120,6 +120,7 @@ export const core: Engine = {
           "DNA only",
           "G·T pairs confined to helix interiors",
           "No coaxial stacking",
+          "Ensemble sums over dangling-end states as well as structures",
           "Alternatives are Zuker suboptimals, not a Wuchty enumeration",
           "Loop layer not independently cross-checked",
         ],

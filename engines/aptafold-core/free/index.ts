@@ -15,7 +15,12 @@ export type FreeSet = {
     hairpinLoop: Record<string, Pair>;
     bulgeLoop: Record<string, Pair>;
     internalLoop: Record<string, Pair>;
-    multibranch: { close: number; branch: number; unpaired: number; tight: number };
+    multibranch: {
+      close: Pair;
+      branch: Pair;
+      unpaired: Pair;
+      tight: Pair;
+    };
     specialHairpin: Record<string, Pair>;
     constants: { closingA: number; asymmetry: number };
   };
@@ -48,9 +53,19 @@ export function validate(set: FreeSet) {
       if (!(String(k) in table)) throw Error(name + " length " + k);
     if (Object.keys(table).length !== 30) throw Error(name + " size");
   }
-  for (const key of ["close", "branch", "unpaired", "tight"] as const)
-    if (!Number.isFinite(t.multibranch[key]))
-      throw Error("multibranch " + key);
+  for (const key of ["close", "branch", "unpaired", "tight"] as const) {
+    const v = t.multibranch[key];
+    if (!Array.isArray(v) || v.length !== 2 || !v.every(Number.isFinite))
+      throw Error("multibranch " + key + " is not [dH, dS]");
+  }
+  // Every dangling end Bommarito et al. measured: four bases on each side of
+  // four closing pairs. The model reads them by exact key, so a missing one
+  // would silently contribute nothing.
+  for (const base of "ACGT")
+    for (const [a, b] of [["A", "T"], ["T", "A"], ["C", "G"], ["G", "C"]]) {
+      for (const key of [base + a + "/." + b, "." + a + "/" + base + b])
+        if (!(key in t.danglingEnd)) throw Error("Missing danglingEnd " + key);
+    }
   for (const key of ["closingA", "asymmetry"] as const)
     if (!Number.isFinite(t.constants[key])) throw Error("constants " + key);
   for (const [name, table] of Object.entries(t))
@@ -91,7 +106,7 @@ export function at(set: FreeSet, tempC: number) {
     // Plain kcal/mol upstream, with no enthalpy, so these do not move with
     // temperature. Passed through unchanged rather than silently scaled.
     constants: { ...t.constants },
-    multibranch: { ...t.multibranch },
+    multibranch: convert(t.multibranch),
   };
   const look = (name: keyof typeof tables, key: string) => {
     const table = tables[name] as Record<string, number>;
@@ -107,10 +122,10 @@ export function at(set: FreeSet, tempC: number) {
     monovalentM: set.reference.monovalentM,
     tables,
     look,
-    // The multibranch term carries no enthalpy upstream, so it does not move
-    // with temperature. Callers that need a temperature-dependent junction
-    // must supply their own term instead of this one.
-    multibranch: { ...t.multibranch, temperatureDependent: false },
+    // Taken as purely entropic, so the junction cost grows with temperature
+    // the way loop closure should. dG37 is the published value; the split into
+    // enthalpy and entropy is an assumption, not a measurement.
+    multibranch: { ...tables.multibranch, temperatureDependent: true },
   };
 }
 

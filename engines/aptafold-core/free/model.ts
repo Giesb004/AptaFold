@@ -7,6 +7,8 @@
 // authors use them. Differences from the ViennaRNA-based model in dna.ts are
 // listed in benchmarks/core/free.md.
 import { mirror, type FreeTables } from "./index.ts";
+import type { Term } from "../stacking.ts";
+import type { End } from "../dna.ts";
 
 export const maxLength = 100;
 const watson: Record<string, string> = { A: "T", T: "A", C: "G", G: "C" };
@@ -34,6 +36,9 @@ export type FreeOptions = {
   // reach that far and no further, so beyond it the model is bounded rather
   // than extrapolated. Switch off only to study the effect.
   wobbleInHelixOnly?: boolean;
+  // Whether a base next to a helix end may stack on it. Off reproduces the
+  // model as it stood before dangling ends were read at all.
+  dangles?: "stacked" | "none";
 };
 
 export function freeDna(
@@ -44,6 +49,9 @@ export function freeDna(
 ) {
   const wobble = options?.wobble ?? true;
   const confine = options?.wobbleInHelixOnly ?? true;
+  const dangles = options?.dangles ?? "stacked";
+  if (dangles !== "stacked" && dangles !== "none")
+    throw Error("Expected dangles stacked or none");
   if (!seq.length || seq.length > maxLength || /[^ACGT]/.test(seq))
     throw Error("Expected 1-" + maxLength + " DNA bases");
   if (shape) {
@@ -165,17 +173,15 @@ export function freeDna(
     );
   }
 
-  // Terminal penalty for an A-T closing pair, plus the per-branch cost inside a
-  // multibranch loop. No dangling-end term: the set has one, but seqfold only
-  // applies it at the two sequence termini, and adding it to every helix end
-  // would be this project's invention rather than the published model.
-  // Terminal penalty on every helix end that is not G-C. SantaLucia measured
-  // this for a terminal A-T; charging the same amount for a terminal G-T is an
-  // extension, taken because leaving a wobble end free would make it costless.
-  // It matches the terminal non-GC convention ViennaRNA uses. Flagged, not
-  // measured.
+  // Terminal penalty on every helix end that is not G-C, plus the per-branch
+  // cost of a multibranch loop. SantaLucia measured the penalty for a terminal
+  // A-T; charging the same amount for a terminal G-T is an extension, taken
+  // because leaving a wobble end free would make it costless, and it matches
+  // the terminal non-GC convention ViennaRNA uses. Flagged, not measured.
   function end(i: number, j: number, cyclic: boolean) {
-    // Every branch of a multiloop or of the exterior loop is a helix end.
+    // Every branch of a multiloop or of the exterior loop is a helix end. The
+    // pair arrives oriented so that i - 1 and j + 1 both face the loop: a
+    // branch is passed as (5', 3') and a closing pair reversed.
     if (isWobble(i, j)) return barred;
     const gc =
       (seq[i] === "G" && seq[j] === "C") || (seq[i] === "C" && seq[j] === "G");
@@ -183,8 +189,32 @@ export function freeDna(
     return cents(penalty) + (cyclic ? cents(t.multibranch.branch) : 0);
   }
 
-  function extra(): number {
-    throw Error("No microstate model on the free set");
+  // A base at a helix end, stacked on it rather than merely unpaired. The
+  // recursions offer this as a state of the loop: the base is consumed by one
+  // helix and by one only, so a dangle is credited exactly where an unpaired
+  // base sits, and a junction packed tight against its helices gets none. That
+  // is the measured geometry, and it is why these do not simply hang off
+  // end(), which cannot see whether the neighbour is free.
+  //
+  // One base on one strand is a dangling end, which Bommarito et al. measured.
+  // One on each strand is a terminal mismatch, which is what that table was
+  // measured on; the hairpin and internal loops use the same table for the
+  // mirror geometry, with the two unpaired bases inside the loop instead.
+  // Nothing is ever charged: a base that would destabilise need not stack.
+  function extra(cyclic: boolean, e: End, term: Term, next?: End): number {
+    void cyclic;
+    if (term === "coax" || next)
+      throw Error("No coaxial stacking on the free set");
+    const [i, j] = e;
+    // Read with the closing pair first, which is column one in both tables.
+    const key =
+      term === "both"
+        ? quad(j, j + 1, i, i - 1)
+        : term === "left"
+          ? seq[i - 1] + seq[i] + "/." + seq[j]
+          : "." + seq[i] + "/" + seq[j + 1] + seq[j];
+    const table = term === "both" ? "terminalMismatch" : "danglingEnd";
+    return cents(Math.min(0, exact(table, key) ?? 0));
   }
 
   return {
@@ -193,6 +223,7 @@ export function freeDna(
     shape: shape ?? null,
     wobble,
     wobbleInHelixOnly: confine,
+    dangles,
     p: {
       rt: f.rt,
       tempC: f.tempC,
@@ -210,7 +241,7 @@ export function freeDna(
     end,
     extra,
     allowCoax: () => false,
-    micro: false,
+    micro: dangles !== "none",
     ionContrast: null as null | { monoM: number; mgM: number; perPair: number },
   };
 }

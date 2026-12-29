@@ -144,3 +144,17 @@ De applicatie biedt nu drie bronnen: AptaFold Core, ViennaRNA 2.8.0 en mfold via
 Het WebAssembly-bestand van 5 MB staat buiten de precache en wordt pas opgehaald bij de eerste keer dat ViennaRNA gekozen wordt, waarna de runtimecache het offline beschikbaar houdt. De precache blijft daarmee op 1,67 MB. Zonder verbinding en zonder eerdere ophaalactie meldt de applicatie dat met zoveel woorden.
 
 Dit heeft een licentiegevolg dat elders volledig staat beschreven: de uitgeleverde bundel mag gratis worden verspreid maar niet verkocht. AptaFolds eigen code blijft MIT en een bouw zonder ViennaRNA is dat overal.
+
+## Dangling ends ingebouwd, en een correctie op de doorlichting
+
+De doorlichting van Core wees uit dat de dangling-end-tabel wel werd ingelezen maar nergens gebruikt, terwijl die juist de best onderbouwde tabel van de set is: Bommarito, Peyret & SantaLucia 2000, 32 van 32 ingangen identiek aan Biopython. Die is nu ingebouwd, samen met een enthalpie voor de vertakkingsterm. De werking, de afwegingen en de meetresultaten staan in [benchmarks/core/free.md](../benchmarks/core/free.md).
+
+Twee dingen moeten hier recht worden gezet, omdat ze in de doorlichting verkeerd zijn voorgesteld.
+
+**ViennaRNA reproduceert de getekende juncties niet.** De doorlichting meldde "tekening 5/26, ViennaRNA 5/26" naast elkaar, wat de indruk wekt dat ViennaRNA de getekende vertakkingen terugvindt. Dat doet het niet. Het vindt hetzelfde *aantal* op grotendeels *andere* plaatsen: van de vijf overlapt er één, s25_Kana6-5. De vier fentanyl-aptameren worden alle vier met een drieweg-junctie getekend, en ViennaRNA voorspelt daar net zo goed een geneste structuur als Core. Het beeld dat Core als enige de juncties mist, klopt niet.
+
+**De verwachting dat dangling ends Core naar de tekeningen zouden bewegen, is getoetst en onjuist gebleken.** De doorlichting redeneerde dat de rangschikking ongeveer 1 à 2 kcal/mol scheef stond en dat de ontbrekende term van die orde van grootte was. Die redenering was gebouwd op afstanden tot de tekeningen, en die afstanden zijn circulair. Na inbouwen daalt de gemiddelde paar-F1 van 0,6288 naar 0,5433 en stijgt het aantal gevonden vertakkingen tot 9 van de 26. De structurele gezondheid gaat er wel op vooruit: het aantal basenparen komt op 369 tegen 366 in de tekeningen, en de eenzame basenparen blijven op 9, onder de 12 van ViennaRNA.
+
+De term blijft staan, om redenen die niet van die dataset afhangen: de getallen zijn gemeten, geciteerd en kruisgecontroleerd, ze staan op de geometrie waarvoor ze gemeten zijn, de implementatie is exact tegen volledige opsomming geverifieerd, en de vertakkingsterm die de set al gebruikte werd door seqfold mét deze term geijkt. Hem weglaten was de inconsistentie.
+
+De opsomming dekt nu ook de nieuwe toestanden: 2.152 structuren over vier condities, met afwijkingen van 4,4·10⁻¹⁶ op het minimum, 1,8·10⁻¹⁵ op de partitiefunctie en 3,6·10⁻¹⁵ op de paarkansen. Daarvoor moest de referentie in de opsommingstest wel worden bijgesteld: een structuur weegt in de partitiefunctie met haar som over stapeltoestanden, niet met haar beste toestand. De gerapporteerde ensemble-energie sluit die toestanden nu dus in, wat het paneel Over AptaFold vermeldt.

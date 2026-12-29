@@ -464,7 +464,10 @@ function App() {
       <p>
         Alternatives are Zuker suboptimals: for every pair the sequence could
         make, the cheapest structure that makes it, within five kcal/mol of the
-        minimum. Centroid minimizes expected base-pair distance. Energies shown for
+        minimum. Centroid minimizes expected base-pair distance. A base beside a
+        helix end may stack on it as a dangling end or terminal mismatch, which
+        the recursions treat as a state of the loop, so the ensemble sums over
+        those states as well as over structures. Energies shown for
         individual structures are evaluated at the selected conditions. G·T
         pairs are confined to helix interiors, the furthest the measured
         stacking data reach. The loop layer rests on a single source and is not

@@ -117,9 +117,16 @@ assert.equal(eng.validate({ ...req, magnesiumM: 0.01 }), "");
   );
   for (const s of many.structures.slice(1)) {
     assert(s.e >= many.structures[0].e - 1e-9, "alternative below the minimum");
-    assert(s.e <= many.structures[0].e + 5 + 1e-9, "outside the window");
     assert.equal(s.db.length, many.structures[0].db.length);
+    // Only the Zuker alternatives carry the window; the centroid is whatever
+    // the pair probabilities make it and may sit well above the minimum.
+    if (s.kind === "Alternative")
+      assert(s.e <= many.structures[0].e + 5 + 1e-9, "outside the window");
   }
+  assert(
+    many.structures.some((s) => s.kind === "Alternative"),
+    "no alternatives reported",
+  );
 }
 
 // ViennaRNA, the second selectable engine.
