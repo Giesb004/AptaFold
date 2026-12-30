@@ -23,6 +23,15 @@ try {
   await p.screenshot({ path: "/tmp/test.png" });
   const state = () =>
     p.evaluate(() => JSON.parse(localStorage["aptafold-1"]).list[0]);
+  // The mark in the header has to resolve; a renamed or missing icon file
+  // otherwise shows as a silent gap only a human would notice.
+  assert.ok(
+    await p.evaluate(() => {
+      const img = document.querySelector("header img");
+      return img && img.complete && img.naturalWidth > 0;
+    }),
+    "the header logo did not load",
+  );
   // ViennaRNA ships but is not downloaded until somebody picks it.
   assert.equal(
     fetched.filter((u) => u.endsWith(".wasm")).length,

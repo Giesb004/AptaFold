@@ -11,10 +11,19 @@ export default {
         name: "AptaFold Structure Editor",
         short_name: "AptaFold",
         theme_color: "#0068b4",
+        // The mark carries its own dark field, so the splash screen behind it
+        // is set to the same navy rather than the default white.
+        background_color: "#01385c",
         icons: [
           { src: "aptamer-192.png", sizes: "192x192", type: "image/png" },
           { src: "aptamer-512.png", sizes: "512x512", type: "image/png" },
           { src: "aptamer.svg", sizes: "any", type: "image/svg+xml" },
+          {
+            src: "aptamer-maskable-512.png",
+            sizes: "512x512",
+            type: "image/png",
+            purpose: "maskable",
+          },
         ],
       },
       workbox: {
